@@ -23,6 +23,8 @@ python3 scripts/site_bundle.py --validate-only
 
 동기화에는 Python 3.11 이상과 H.264·VP9·AAC·Opus 인코더를 포함한 FFmpeg가 필요합니다. 기본 입력은 이 저장소와 나란히 있는 `MineCraft_Server/dist/{official-site,class-skill-previews-v7}`입니다. 다른 위치에서는 `BELLORN_DIST`를 해당 `dist` 디렉터리로 지정하세요. 스크립트는 원본을 읽어 독립 파일을 만들고, 직업 자료를 `site/media/class-skills/`에 놓습니다. 시네마틱은 720p·30fps로 변환하며 두 매니페스트에 공개본의 크기와 해시를 기록합니다. 원본 SHA-256과 인코딩 옵션을 키로 사용해 `${XDG_CACHE_HOME:-~/.cache}/bellorn-chronicles/encodes`에서 결과를 재사용합니다.
 
+이 Mac의 작업 사본에는 배포 파일 전체가 있습니다. Git 이력 안의 큰 파일 사본은 필요할 때 GitHub에서 받도록 구성해 작업 공간을 절약합니다. 일반적인 전체 복제로도 같은 사이트를 배포할 수 있습니다.
+
 ## 조직 루트 주소로 이전
 
 1. GitHub에 `bellorn-chronicles` 조직을 만들고 저장소를 생성할 권한을 확인하세요.

@@ -38,7 +38,8 @@ def prepare_text(path, text):
             text = POLICY.sub(tag, text)
         else:
             text = text.replace("<head>", "<head>" + tag, 1)
-        text = text.replace("</head>", FAVICON + "</head>", 1)
+        if 'rel="icon"' not in text:
+            text = text.replace("</head>", FAVICON + "</head>", 1)
         if path.as_posix().endswith(SKILL_PATH + "index.html"):
             text = text.replace("추추서버", "벨로른 연대기")
     if path.name in MOVED_STYLES and path.parent == Path("."):
@@ -104,6 +105,8 @@ def validate(site):
             raise ValueError(f"Unexpected hidden file or symlink: {file}")
         if not file.is_file():
             continue
+        if "tools" in file.relative_to(site).parts or file.suffix in {".py", ".pyc", ".sh", ".cjs"}:
+            raise ValueError(f"Development file in public artifact: {file}")
         size = file.stat().st_size
         total += size
         maximum = max(maximum, size)
@@ -113,6 +116,8 @@ def validate(site):
         if file.suffix not in TEXT:
             continue
         text = file.read_text()
+        if re.search(r"""(?:["'`(=])/(?:media/|assets/|data/|[A-Za-z-]+\.html\b)""", text):
+            raise ValueError(f"Origin-root URL in {file.relative_to(site)}")
         if "../" in text or "/Users/" in text:
             raise ValueError(f"Unresolved parent or local path: {file.relative_to(site)}")
         if file.suffix == ".html":
@@ -134,8 +139,15 @@ def validate(site):
         path = folder / row["relativePath"]
         if path.stat().st_size != row["bytes"] or sha(path) != row["sha256"]:
             raise ValueError(f"Streaming manifest mismatch: {path.name}")
-    if total >= 600_000_000:
-        raise ValueError("Site exceeds the 600 MB budget")
+    tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
+    ancillary = {ROOT / os.fsdecode(item) for item in tracked.split(b"\\0") if item}
+    ancillary.update(p for name in ("scripts", ".github") for p in (ROOT / name).rglob("*")
+                     if p.is_file() and "__pycache__" not in p.parts)
+    ancillary.update([ROOT / "README.md", ROOT / ".gitignore"])
+    repository_bytes = total + sum(p.stat().st_size for p in ancillary
+                                   if not p.is_relative_to(PUBLIC) and p.is_file())
+    if repository_bytes >= 600_000_000:
+        raise ValueError("Repository content exceeds the 600 MB budget")
     print(f"{count} files, {total:,} bytes, largest {maximum:,} bytes; "
           f"{len(rows)} cinematic assets verified", flush=True)
 
