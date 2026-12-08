@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 7,
+  "id": "guardian",
+  "jobId": 13,
+  "family": "전사",
+  "name": "워로드",
+  "accent": "#b4c5ce",
+  "role": "방패로 공격을 버티며 돌격과 사슬로 거리를 좁힙니다. 모인 적을 회전베기로 압박하고 심판의 검으로 진입로를 장악합니다.",
+  "duration": 80.0,
+  "mp4": "guardian/overview.mp4",
+  "webm": "guardian/overview.webm",
+  "poster": "guardian/poster.jpg",
+  "captions": "guardian/captions.vtt",
+  "chapters": "guardian/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "잔혹한 일격",
+      "help": "전방을 세 번 연속 공격합니다. 대각 참격과 넓은 수평베기 뒤 좁은 전방을 곧게 찌릅니다.",
+      "conditions": [
+        "기본 공격을 이어 사용하면 다음 타격으로 진행합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "연계"
+      ],
+      "stages": [
+        {
+          "start": 0.956,
+          "end": 1.947,
+          "text": "대각 참격"
+        },
+        {
+          "start": 1.947,
+          "end": 2.956,
+          "text": "넓은 수평베기"
+        },
+        {
+          "start": 2.956,
+          "end": 3.987,
+          "text": "전방 마무리"
+        },
+        {
+          "start": 3.987,
+          "end": 4.986,
+          "text": "대각 참격"
+        },
+        {
+          "start": 4.986,
+          "end": 7.186,
+          "text": "넓은 수평베기"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "guardian/icons/basic.png",
+      "mp4": "guardian/skills/basic.mp4",
+      "webm": "guardian/skills/basic.webm",
+      "poster": "guardian/skills/basic.jpg",
+      "captions": "guardian/skills/basic.vtt",
+      "chapters": "guardian/skills/basic.chapters.vtt",
+      "posterTime": 1.236,
+      "start": 0,
+      "end": 10.4
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "광란",
+      "help": "HP가 6 이하일 때 받는 피해가 줄고 이동 속도가 증가합니다. 체력을 회복해 기준을 넘으면 강화가 끝납니다.",
+      "conditions": [
+        "HP 6 이하에서 활성화됩니다."
+      ],
+      "duration": 11.4,
+      "tags": [
+        "이동"
+      ],
+      "stages": [
+        {
+          "start": 0.161,
+          "end": 0.909,
+          "text": "낮은 체력 상태에서 시연"
+        },
+        {
+          "start": 0.909,
+          "end": 1.19,
+          "text": "패시브 발동"
+        },
+        {
+          "start": 1.19,
+          "end": 3.39,
+          "text": "낮은 체력에서 강화"
+        },
+        {
+          "start": 4.009,
+          "end": 6.2090000000000005,
+          "text": "이동 강화 · 첫 발걸음"
+        },
+        {
+          "start": 7.239,
+          "end": 8.895,
+          "text": "이동 강화 · 첫 발걸음"
+        },
+        {
+          "start": 8.895,
+          "end": 11.094999999999999,
+          "text": "강화 종료"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "guardian/icons/passive.png",
+      "mp4": "guardian/skills/passive.mp4",
+      "webm": "guardian/skills/passive.webm",
+      "poster": "guardian/skills/passive.jpg",
+      "captions": "guardian/skills/passive.vtt",
+      "chapters": "guardian/skills/passive.chapters.vtt",
+      "posterTime": 1.47,
+      "start": 10.4,
+      "end": 21.8
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "돌격",
+      "help": "앞으로 뛰어들며 이동 경로의 적을 타격합니다. 적중한 일반 적은 잠시 움직임이 봉쇄됩니다.",
+      "conditions": [
+        "장애물이 있으면 이동 거리가 줄어듭니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "제어"
+      ],
+      "stages": [
+        {
+          "start": 0.999,
+          "end": 3.199,
+          "text": "전방 도약"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 6초",
+      "icon": "guardian/icons/job13_0.png",
+      "mp4": "guardian/skills/skill-1.mp4",
+      "webm": "guardian/skills/skill-1.webm",
+      "poster": "guardian/skills/skill-1.jpg",
+      "captions": "guardian/skills/skill-1.vtt",
+      "chapters": "guardian/skills/skill-1.chapters.vtt",
+      "posterTime": 1.05,
+      "start": 21.8,
+      "end": 32.25
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "방패 장벽",
+      "help": "주변 적을 밀쳐내고 방패 4개를 펼칩니다. 방패는 받는 공격을 한 번씩 막으며 차례로 사라집니다.",
+      "conditions": [
+        "방패를 모두 소모하거나 지속시간이 끝나면 보호가 해제됩니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "방어",
+        "제어"
+      ],
+      "stages": [
+        {
+          "start": 0.898,
+          "end": 1.122,
+          "text": "방패 장벽 사용"
+        },
+        {
+          "start": 1.122,
+          "end": 2.866,
+          "text": "방패 4개 유지"
+        },
+        {
+          "start": 2.866,
+          "end": 4.353,
+          "text": "막을 때마다 하나 소모"
+        },
+        {
+          "start": 4.353,
+          "end": 5.882,
+          "text": "막을 때마다 하나 소모"
+        },
+        {
+          "start": 5.882,
+          "end": 8.082,
+          "text": "막을 때마다 하나 소모"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 16초",
+      "icon": "guardian/icons/job13_1.png",
+      "mp4": "guardian/skills/skill-2.mp4",
+      "webm": "guardian/skills/skill-2.webm",
+      "poster": "guardian/skills/skill-2.jpg",
+      "captions": "guardian/skills/skill-2.vtt",
+      "chapters": "guardian/skills/skill-2.chapters.vtt",
+      "posterTime": 1.7,
+      "start": 32.25,
+      "end": 42.7
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "회오리",
+      "help": "몸을 중심으로 계속 회전하며 가까운 적을 연속으로 벱니다. 방패 장벽을 먼저 사용하지 않아도 지정한 스킬 키로 바로 사용할 수 있습니다. 회전 중에도 이동하며 적을 따라갈 수 있습니다.",
+      "conditions": [
+        "가까운 범위 안에 있는 적에게 피해를 줍니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "방어",
+        "연계"
+      ],
+      "stages": [
+        {
+          "start": 0.882,
+          "end": 1.159,
+          "text": "회오리 사용"
+        },
+        {
+          "start": 1.159,
+          "end": 3.359,
+          "text": "주변 연속 베기"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 10초",
+      "icon": "guardian/icons/job13_2.png",
+      "mp4": "guardian/skills/skill-3.mp4",
+      "webm": "guardian/skills/skill-3.webm",
+      "poster": "guardian/skills/skill-3.jpg",
+      "captions": "guardian/skills/skill-3.vtt",
+      "chapters": "guardian/skills/skill-3.chapters.vtt",
+      "posterTime": 1.55,
+      "start": 42.7,
+      "end": 53.15
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "사슬 갈고리",
+      "help": "조준 방향으로 갈고리를 던집니다. 처음 붙잡은 적을 가까이 끌어오며, 벽에 막히거나 붙잡을 수 없는 적에게는 견인이 중단됩니다.",
+      "conditions": [
+        "사슬이 실제로 닿은 적을 붙잡습니다.",
+        "보스는 끌어올 수 없습니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "제어"
+      ],
+      "stages": [
+        {
+          "start": 0.92,
+          "end": 1.3,
+          "text": "사슬 갈고리 사용"
+        },
+        {
+          "start": 1.3,
+          "end": 1.461,
+          "text": "갈고리 발사"
+        },
+        {
+          "start": 1.461,
+          "end": 3.661,
+          "text": "적중 · 가까이 끌어오기"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 12초",
+      "icon": "guardian/icons/job13_3.png",
+      "mp4": "guardian/skills/skill-4.mp4",
+      "webm": "guardian/skills/skill-4.webm",
+      "poster": "guardian/skills/skill-4.jpg",
+      "captions": "guardian/skills/skill-4.vtt",
+      "chapters": "guardian/skills/skill-4.chapters.vtt",
+      "posterTime": 1.45,
+      "start": 53.15,
+      "end": 63.55
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "심판",
+      "help": "큰 방패를 앞세워 직접 돌진한 뒤 거대한 검을 내려꽂습니다. 진입과 착지가 적을 제어하며, 꽂힌 검은 주변에 주기적인 피해를 줍니다.",
+      "conditions": [
+        "방패는 시전자와 함께 이동합니다.",
+        "벽과 지형에 따라 돌진이 제한됩니다."
+      ],
+      "duration": 16.45,
+      "tags": [
+        "방어",
+        "이동"
+      ],
+      "stages": [
+        {
+          "start": 0.892,
+          "end": 1.825,
+          "text": "심판 사용"
+        },
+        {
+          "start": 1.825,
+          "end": 2.706,
+          "text": "방패 돌진"
+        },
+        {
+          "start": 2.706,
+          "end": 3.336,
+          "text": "거대한 검 낙하"
+        },
+        {
+          "start": 3.336,
+          "end": 5.256,
+          "text": "검 착지 · 유지"
+        },
+        {
+          "start": 5.256,
+          "end": 7.456,
+          "text": "검 주변 주기 파동"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "guardian/icons/job13_4.png",
+      "mp4": "guardian/skills/skill-5.mp4",
+      "webm": "guardian/skills/skill-5.webm",
+      "poster": "guardian/skills/skill-5.jpg",
+      "captions": "guardian/skills/skill-5.vtt",
+      "chapters": "guardian/skills/skill-5.chapters.vtt",
+      "posterTime": 3.65,
+      "start": 63.55,
+      "end": 80.0
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "direct-final-capture",
+    "sourceJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd",
+    "scope": "Actual capture of the final artifact; technical and fidelity validation remain separate."
+  },
+  "sourceVideoSha256": "4dc520bb1c867711069ff4b735dcac57c3960156bc618948607861c4c95b1ef2",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "강철 탱커",
+  "primaryStats": [
+    "VIT",
+    "STR"
+  ],
+  "builds": [
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "주력",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "보조",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "선택",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    },
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "선택",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "선택",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    }
+  ],
+  "tip": "사슬의 실제 적중 후 근접 견인 → 회오리. 방패 장벽은 주변 밀치기와 4회 방어. 심판은 시전자가 큰 방패로 돌진한 뒤 도약·검 낙하·지속 피해를 연결한다.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "reference_guardian_cast",
+      "label": "시전",
+      "variants": [
+        "guardian/sfx/guardian_cast_1.ogg",
+        "guardian/sfx/guardian_cast_2.ogg",
+        "guardian/sfx/guardian_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "hit",
+      "event": "reference_guardian_hit",
+      "label": "적중",
+      "variants": [
+        "guardian/sfx/guardian_hit_1.ogg",
+        "guardian/sfx/guardian_hit_2.ogg",
+        "guardian/sfx/guardian_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "ultimate",
+      "event": "reference_guardian_ultimate",
+      "label": "궁극기",
+      "variants": [
+        "guardian/sfx/guardian_ultimate_1.ogg",
+        "guardian/sfx/guardian_ultimate_2.ogg",
+        "guardian/sfx/guardian_ultimate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_guardian_buff_activate",
+      "label": "패시브 발동",
+      "variants": [
+        "guardian/sfx/reference_guardian_buff_activate_1.ogg",
+        "guardian/sfx/reference_guardian_buff_activate_2.ogg",
+        "guardian/sfx/reference_guardian_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_guardian_buff_ready",
+      "label": "패시브 준비",
+      "variants": [
+        "guardian/sfx/reference_guardian_buff_ready_1.ogg",
+        "guardian/sfx/reference_guardian_buff_ready_2.ogg",
+        "guardian/sfx/reference_guardian_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_guardian_buff_consume",
+      "label": "패시브 소모",
+      "variants": [
+        "guardian/sfx/reference_guardian_buff_consume_1.ogg",
+        "guardian/sfx/reference_guardian_buff_consume_2.ogg",
+        "guardian/sfx/reference_guardian_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "sprint_start",
+      "event": "reference_guardian_sprint_start",
+      "label": "질주 첫걸음",
+      "variants": [
+        "guardian/sfx/reference_guardian_sprint_start_1.ogg",
+        "guardian/sfx/reference_guardian_sprint_start_2.ogg",
+        "guardian/sfx/reference_guardian_sprint_start_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "reference_guardian_swing",
+      "label": "기본 공격",
+      "variants": [
+        "guardian/sfx/guardian_swing_1.ogg",
+        "guardian/sfx/guardian_swing_2.ogg",
+        "guardian/sfx/guardian_swing_3.ogg"
+      ]
+    },
+    {
+      "id": "loop",
+      "event": "reference_guardian_loop",
+      "label": "지속 효과",
+      "variants": [
+        "guardian/sfx/guardian_loop_1.ogg",
+        "guardian/sfx/guardian_loop_2.ogg",
+        "guardian/sfx/guardian_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "judgement_slam",
+      "event": "reference_guardian_judgement_slam",
+      "label": "심판 착지",
+      "variants": [
+        "guardian/sfx/guardian_judgement_slam_1.ogg",
+        "guardian/sfx/guardian_judgement_slam_2.ogg",
+        "guardian/sfx/guardian_judgement_slam_3.ogg"
+      ]
+    },
+    {
+      "id": "chain",
+      "event": "reference_guardian_chain",
+      "label": "사슬 발사",
+      "variants": [
+        "guardian/sfx/guardian_chain_1.ogg",
+        "guardian/sfx/guardian_chain_2.ogg",
+        "guardian/sfx/guardian_chain_3.ogg"
+      ]
+    },
+    {
+      "id": "judgement_pulse",
+      "event": "reference_guardian_judgement_pulse",
+      "label": "심판 파동",
+      "variants": [
+        "guardian/sfx/guardian_judgement_pulse_1.ogg",
+        "guardian/sfx/guardian_judgement_pulse_2.ogg",
+        "guardian/sfx/guardian_judgement_pulse_3.ogg"
+      ]
+    },
+    {
+      "id": "whirlwind_motion",
+      "event": "reference_guardian_whirlwind_motion",
+      "label": "회오리 회전",
+      "variants": [
+        "guardian/sfx/guardian_whirlwind_motion_1.ogg",
+        "guardian/sfx/guardian_whirlwind_motion_2.ogg",
+        "guardian/sfx/guardian_whirlwind_motion_3.ogg"
+      ]
+    },
+    {
+      "id": "chain_latch",
+      "event": "reference_guardian_chain_latch",
+      "label": "사슬 적중",
+      "variants": [
+        "guardian/sfx/guardian_chain_latch_1.ogg",
+        "guardian/sfx/guardian_chain_latch_2.ogg",
+        "guardian/sfx/guardian_chain_latch_3.ogg"
+      ]
+    },
+    {
+      "id": "chain_reel",
+      "event": "reference_guardian_chain_reel",
+      "label": "사슬 견인",
+      "variants": [
+        "guardian/sfx/guardian_chain_reel_1.ogg",
+        "guardian/sfx/guardian_chain_reel_2.ogg",
+        "guardian/sfx/guardian_chain_reel_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_guardian_buff_end",
+      "label": "패시브 종료",
+      "variants": [
+        "guardian/sfx/reference_guardian_buff_end_1.ogg",
+        "guardian/sfx/reference_guardian_buff_end_2.ogg",
+        "guardian/sfx/reference_guardian_buff_end_3.ogg"
+      ]
+    }
+  ],
+  "shortRole": "강철 탱커"
+}

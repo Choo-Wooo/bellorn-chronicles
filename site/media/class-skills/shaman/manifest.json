@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 7,
+  "id": "shaman",
+  "jobId": 15,
+  "family": "마법사",
+  "name": "샤먼",
+  "accent": "#86dfb3",
+  "role": "치유 토템으로 아군을 회복시키고 지면에 태양 광선을 내립니다.",
+  "duration": 79.95,
+  "mp4": "shaman/overview.mp4",
+  "webm": "shaman/overview.webm",
+  "poster": "shaman/poster.jpg",
+  "captions": "shaman/captions.vtt",
+  "chapters": "shaman/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "빛줄기",
+      "help": "전방 16블록에 황금빛 광선을 쏴 경로의 적들에게 마법 피해를 줍니다. 세 번째 광선은 더 넓습니다.",
+      "conditions": [
+        "장애물이 광선을 막습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "조건부"
+      ],
+      "stages": [
+        {
+          "start": 1.038,
+          "end": 2.02,
+          "text": "첫 번째 빛줄기"
+        },
+        {
+          "start": 2.02,
+          "end": 3.057,
+          "text": "두 번째 관통"
+        },
+        {
+          "start": 3.057,
+          "end": 4.02,
+          "text": "세 번째 넓은 광선"
+        },
+        {
+          "start": 4.02,
+          "end": 5.113,
+          "text": "첫 번째 빛줄기"
+        },
+        {
+          "start": 5.113,
+          "end": 6.813,
+          "text": "두 번째 관통"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "shaman/icons/basic.png",
+      "mp4": "shaman/skills/basic.mp4",
+      "webm": "shaman/skills/basic.webm",
+      "poster": "shaman/skills/basic.jpg",
+      "captions": "shaman/skills/basic.vtt",
+      "chapters": "shaman/skills/basic.chapters.vtt",
+      "posterTime": 3.1,
+      "start": 0,
+      "end": 10.45
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "자가 회복",
+      "help": "HP가 부족하면 5초마다 마력의 22%를 회복합니다. 단계마다 주기가 0.3초 짧아지고 회복량이 3% 증가합니다.",
+      "conditions": [
+        "HP가 가득 차면 회복과 효과음이 생략됩니다."
+      ],
+      "duration": 11.4,
+      "tags": [
+        "조건부"
+      ],
+      "stages": [
+        {
+          "start": 2.204,
+          "end": 3.204,
+          "text": "녹색 나선 · 자기 치유"
+        },
+        {
+          "start": 7.166,
+          "end": 8.166,
+          "text": "녹색 나선 · 자기 치유"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "shaman/icons/passive.png",
+      "mp4": "shaman/skills/passive.mp4",
+      "webm": "shaman/skills/passive.webm",
+      "poster": "shaman/skills/passive.jpg",
+      "captions": "shaman/skills/passive.vtt",
+      "chapters": "shaman/skills/passive.chapters.vtt",
+      "posterTime": 2.75,
+      "start": 10.45,
+      "end": 21.85
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "치유의 빛줄기",
+      "help": "18블록 앞까지 치유 광선을 쏴 경로의 부상 파티원에게 마력의 75%를 회복시킵니다. Shift를 누르거나 광선에 부상 파티원이 없으면 자신과 6블록 안의 가장 가까운 부상 파티원을 치유합니다.",
+      "conditions": [
+        "파티원과의 시야가 필요합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 1.122,
+          "end": 2.822,
+          "text": "전방 파티원 치유"
+        },
+        {
+          "start": 8.692,
+          "end": 10.392,
+          "text": "Shift · 자신과 가까운 아군 치유"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 7초",
+      "icon": "shaman/icons/job15_0.png",
+      "mp4": "shaman/skills/skill-1.mp4",
+      "webm": "shaman/skills/skill-1.webm",
+      "poster": "shaman/skills/skill-1.jpg",
+      "captions": "shaman/skills/skill-1.vtt",
+      "chapters": "shaman/skills/skill-1.chapters.vtt",
+      "posterTime": 1.2,
+      "start": 21.85,
+      "end": 32.25
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "정령 토템",
+      "help": "조준한 지면에 토템을 12초간 세웁니다. 치유 토템은 주변 아군을 회복하고, 화염 토템은 화염탄을 발사하며, 바람 토템은 적을 밀쳐냅니다.",
+      "conditions": [
+        "자신의 이전 토템은 새 토템으로 교체됩니다.",
+        "초기 형태는 치유입니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "치유·지원",
+        "제어"
+      ],
+      "stages": [
+        {
+          "start": 1.245,
+          "end": 2.676,
+          "text": "치유 토템 전개"
+        },
+        {
+          "start": 2.676,
+          "end": 4.212,
+          "text": "치유 맥동"
+        },
+        {
+          "start": 4.212,
+          "end": 5.727,
+          "text": "치유 맥동"
+        },
+        {
+          "start": 5.727,
+          "end": 7.225,
+          "text": "치유 맥동"
+        },
+        {
+          "start": 7.225,
+          "end": 8.759,
+          "text": "치유 맥동"
+        },
+        {
+          "start": 8.759,
+          "end": 10.251,
+          "text": "치유 맥동"
+        },
+        {
+          "start": 10.251,
+          "end": 10.45,
+          "text": "치유 맥동"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 14초",
+      "icon": "shaman/icons/job15_1.png",
+      "mp4": "shaman/skills/skill-2.mp4",
+      "webm": "shaman/skills/skill-2.webm",
+      "poster": "shaman/skills/skill-2.jpg",
+      "captions": "shaman/skills/skill-2.vtt",
+      "chapters": "shaman/skills/skill-2.chapters.vtt",
+      "posterTime": 3.35,
+      "start": 32.25,
+      "end": 42.7
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "토템 전환",
+      "help": "치유 → 화염 → 바람 순으로 전환합니다. 설치된 토템도 즉시 변신해 한 번 맥동하며 남은 시간이 2초 늘어납니다.",
+      "conditions": [
+        "남은 시간은 12초를 넘지 않습니다.",
+        "설치된 토템이 없어도 다음 소환 형태를 선택할 수 있습니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 1.191,
+          "end": 2.706,
+          "text": "치유 토템 전개"
+        },
+        {
+          "start": 2.706,
+          "end": 3.31,
+          "text": "치유 맥동"
+        },
+        {
+          "start": 3.31,
+          "end": 3.449,
+          "text": "화염 전환 · 화염탄 발사"
+        },
+        {
+          "start": 3.449,
+          "end": 4.649,
+          "text": "화염탄 적중 · 연소"
+        },
+        {
+          "start": 4.649,
+          "end": 5.923,
+          "text": "화염탄 적중 · 연소"
+        },
+        {
+          "start": 5.923,
+          "end": 6.742,
+          "text": "화염탄 적중 · 연소"
+        },
+        {
+          "start": 6.742,
+          "end": 8.22,
+          "text": "바람 전환 · 주변 적 밀치기"
+        },
+        {
+          "start": 8.22,
+          "end": 9.691,
+          "text": "바람 맥동 · 밀쳐내기"
+        },
+        {
+          "start": 9.691,
+          "end": 10.4,
+          "text": "바람 맥동 · 밀쳐내기"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 2.5초",
+      "icon": "shaman/icons/job15_2.png",
+      "mp4": "shaman/skills/skill-3.mp4",
+      "webm": "shaman/skills/skill-3.webm",
+      "poster": "shaman/skills/skill-3.jpg",
+      "captions": "shaman/skills/skill-3.vtt",
+      "chapters": "shaman/skills/skill-3.chapters.vtt",
+      "posterTime": 5.05,
+      "start": 42.7,
+      "end": 53.1
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "태양 광선",
+      "help": "최대 2.2블록 떠올라 18블록 안의 지면에 비스듬히 광선을 내립니다. 반경 4블록의 적에게 마력의 220% 피해와 4초 연소를 주며 낙하를 3초간 보호합니다.",
+      "conditions": [
+        "자신의 토템이 24블록 안에 있으면 피해가 20% 증가하고 범위가 5블록이 됩니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 1.188,
+          "end": 2.888,
+          "text": "치유 토템 전개"
+        },
+        {
+          "start": 3.954,
+          "end": 4.63,
+          "text": "공중 부양 · 광선 충전"
+        },
+        {
+          "start": 4.63,
+          "end": 6.33,
+          "text": "강화 태양 광선 · 토템 동시 맥동"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 15초",
+      "icon": "shaman/icons/job15_3.png",
+      "mp4": "shaman/skills/skill-4.mp4",
+      "webm": "shaman/skills/skill-4.webm",
+      "poster": "shaman/skills/skill-4.jpg",
+      "captions": "shaman/skills/skill-4.vtt",
+      "chapters": "shaman/skills/skill-4.chapters.vtt",
+      "posterTime": 5.05,
+      "start": 53.1,
+      "end": 63.55
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "선조의 권능",
+      "help": "즉시 8초간 보호막을 얻습니다(10 + 마력의 10%, 최대 14). 6초간 14블록 전진하는 마법진에서 1.3초마다 총 네 번 빛기둥이 솟습니다. 각 기둥은 반경 4.5블록의 적에게 마력의 115% 피해를 주고 아군을 45%만큼 치유합니다.",
+      "conditions": [
+        "장애물에 닿으면 마법진의 이동 거리가 줄어듭니다."
+      ],
+      "duration": 16.4,
+      "tags": [
+        "방어",
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 1.223,
+          "end": 1.625,
+          "text": "자기 보호막 발동"
+        },
+        {
+          "start": 1.625,
+          "end": 2.884,
+          "text": "선조 마법진 전진"
+        },
+        {
+          "start": 2.884,
+          "end": 4.203,
+          "text": "선조의 빛기둥 1/4"
+        },
+        {
+          "start": 4.203,
+          "end": 5.506,
+          "text": "선조의 빛기둥 2/4"
+        },
+        {
+          "start": 5.506,
+          "end": 6.784,
+          "text": "선조의 빛기둥 3/4"
+        },
+        {
+          "start": 6.784,
+          "end": 8.484,
+          "text": "선조의 빛기둥 4/4"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "shaman/icons/job15_4.png",
+      "mp4": "shaman/skills/skill-5.mp4",
+      "webm": "shaman/skills/skill-5.webm",
+      "poster": "shaman/skills/skill-5.jpg",
+      "captions": "shaman/skills/skill-5.vtt",
+      "chapters": "shaman/skills/skill-5.chapters.vtt",
+      "posterTime": 7.25,
+      "start": 63.55,
+      "end": 79.95
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "direct-final-capture",
+    "sourceJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd",
+    "scope": "Actual capture of the final artifact; technical and fidelity validation remain separate."
+  },
+  "sourceVideoSha256": "30a9cfd2f77299160b87b355a88be853e65f20b98653ee69bd4662fbcc9a0954",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "힐러 · 마법사",
+  "shortRole": "힐러 · 마법사",
+  "primaryStats": [
+    "INT",
+    "SPR"
+  ],
+  "builds": [
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "주력",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "보조",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    },
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "선택",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "선택",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "선택",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    }
+  ],
+  "tip": "부상당한 아군을 향해 빛줄기를 쏘세요. 토템을 가까이 두면 태양 광선이 강화됩니다. 화염 형태는 적을 불태우고 바람 형태는 아군 주위의 적을 밀어냅니다.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "reference_shaman_cast",
+      "label": "시전",
+      "variants": [
+        "shaman/sfx/shaman_cast_1.ogg",
+        "shaman/sfx/shaman_cast_2.ogg",
+        "shaman/sfx/shaman_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "reference_shaman_swing",
+      "label": "빛줄기 발사",
+      "variants": [
+        "shaman/sfx/shaman_swing_1.ogg",
+        "shaman/sfx/shaman_swing_2.ogg",
+        "shaman/sfx/shaman_swing_3.ogg"
+      ]
+    },
+    {
+      "id": "hit",
+      "event": "reference_shaman_hit",
+      "label": "적중",
+      "variants": [
+        "shaman/sfx/shaman_hit_1.ogg",
+        "shaman/sfx/shaman_hit_2.ogg",
+        "shaman/sfx/shaman_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "loop",
+      "event": "reference_shaman_loop",
+      "label": "정령의 울림",
+      "variants": [
+        "shaman/sfx/shaman_loop_1.ogg",
+        "shaman/sfx/shaman_loop_2.ogg",
+        "shaman/sfx/shaman_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "ultimate",
+      "event": "reference_shaman_ultimate",
+      "label": "선조의 권능",
+      "variants": [
+        "shaman/sfx/shaman_ultimate_1.ogg",
+        "shaman/sfx/shaman_ultimate_2.ogg",
+        "shaman/sfx/shaman_ultimate_3.ogg"
+      ]
+    },
+    {
+      "id": "heal_beam",
+      "event": "reference_shaman_heal_beam",
+      "label": "치유 광선",
+      "variants": [
+        "shaman/sfx/shaman_heal_beam_1.ogg",
+        "shaman/sfx/shaman_heal_beam_2.ogg",
+        "shaman/sfx/shaman_heal_beam_3.ogg"
+      ]
+    },
+    {
+      "id": "totem_summon",
+      "event": "reference_shaman_totem_summon",
+      "label": "토템 설치",
+      "variants": [
+        "shaman/sfx/shaman_totem_summon_1.ogg",
+        "shaman/sfx/shaman_totem_summon_2.ogg",
+        "shaman/sfx/shaman_totem_summon_3.ogg"
+      ]
+    },
+    {
+      "id": "totem_switch",
+      "event": "reference_shaman_totem_switch",
+      "label": "형태 전환",
+      "variants": [
+        "shaman/sfx/shaman_totem_switch_1.ogg",
+        "shaman/sfx/shaman_totem_switch_2.ogg",
+        "shaman/sfx/shaman_totem_switch_3.ogg"
+      ]
+    },
+    {
+      "id": "totem_heal_pulse",
+      "event": "reference_shaman_totem_heal_pulse",
+      "label": "치유 맥동",
+      "variants": [
+        "shaman/sfx/shaman_totem_heal_pulse_1.ogg",
+        "shaman/sfx/shaman_totem_heal_pulse_2.ogg",
+        "shaman/sfx/shaman_totem_heal_pulse_3.ogg"
+      ]
+    },
+    {
+      "id": "totem_fire",
+      "event": "reference_shaman_totem_fire",
+      "label": "토템 화염탄",
+      "variants": [
+        "shaman/sfx/shaman_totem_fire_1.ogg",
+        "shaman/sfx/shaman_totem_fire_2.ogg",
+        "shaman/sfx/shaman_totem_fire_3.ogg"
+      ]
+    },
+    {
+      "id": "totem_wind",
+      "event": "reference_shaman_totem_wind",
+      "label": "바람 밀치기",
+      "variants": [
+        "shaman/sfx/shaman_totem_wind_1.ogg",
+        "shaman/sfx/shaman_totem_wind_2.ogg",
+        "shaman/sfx/shaman_totem_wind_3.ogg"
+      ]
+    },
+    {
+      "id": "solar_charge",
+      "event": "reference_shaman_solar_charge",
+      "label": "태양 광선 충전",
+      "variants": [
+        "shaman/sfx/shaman_solar_charge_1.ogg",
+        "shaman/sfx/shaman_solar_charge_2.ogg",
+        "shaman/sfx/shaman_solar_charge_3.ogg"
+      ]
+    },
+    {
+      "id": "solar_beam",
+      "event": "reference_shaman_solar_beam",
+      "label": "태양 광선 발사",
+      "variants": [
+        "shaman/sfx/shaman_solar_beam_1.ogg",
+        "shaman/sfx/shaman_solar_beam_2.ogg",
+        "shaman/sfx/shaman_solar_beam_3.ogg"
+      ]
+    },
+    {
+      "id": "ancestral_pillar",
+      "event": "reference_shaman_ancestral_pillar",
+      "label": "선조의 빛기둥",
+      "variants": [
+        "shaman/sfx/shaman_ancestral_pillar_1.ogg",
+        "shaman/sfx/shaman_ancestral_pillar_2.ogg",
+        "shaman/sfx/shaman_ancestral_pillar_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_shaman_buff_activate",
+      "label": "자가 회복 발동",
+      "variants": [
+        "shaman/sfx/reference_shaman_buff_activate_1.ogg",
+        "shaman/sfx/reference_shaman_buff_activate_2.ogg",
+        "shaman/sfx/reference_shaman_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_shaman_buff_ready",
+      "label": "강화 준비",
+      "variants": [
+        "shaman/sfx/reference_shaman_buff_ready_1.ogg",
+        "shaman/sfx/reference_shaman_buff_ready_2.ogg",
+        "shaman/sfx/reference_shaman_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_shaman_buff_consume",
+      "label": "자가 회복 적용",
+      "variants": [
+        "shaman/sfx/reference_shaman_buff_consume_1.ogg",
+        "shaman/sfx/reference_shaman_buff_consume_2.ogg",
+        "shaman/sfx/reference_shaman_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_shaman_buff_end",
+      "label": "강화 종료",
+      "variants": [
+        "shaman/sfx/reference_shaman_buff_end_1.ogg",
+        "shaman/sfx/reference_shaman_buff_end_2.ogg",
+        "shaman/sfx/reference_shaman_buff_end_3.ogg"
+      ]
+    }
+  ]
+}

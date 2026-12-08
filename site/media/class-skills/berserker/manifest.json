@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 7,
+  "id": "berserker",
+  "jobId": 2,
+  "family": "전사",
+  "name": "버서커",
+  "accent": "#f37886",
+  "role": "공격을 이어 이동 속도를 높이고 피격을 피합니다. 수리검 표식을 남긴 적에게 돌진하며 연막과 공중 연속기로 전투를 이어갑니다.",
+  "duration": 80.0,
+  "mp4": "berserker/overview.mp4",
+  "webm": "berserker/overview.webm",
+  "poster": "berserker/poster.jpg",
+  "captions": "berserker/captions.vtt",
+  "chapters": "berserker/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "핏빛 참격",
+      "help": "두 차례 참격 후 세 번째 기본 공격에서 세 번 연속 찌릅니다. 공격을 사용할 때마다 무아지경의 이동 속도가 쌓입니다.",
+      "conditions": [
+        "좌클릭으로 기본 공격을 시작합니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "이동",
+        "연계"
+      ],
+      "stages": [
+        {
+          "start": 0.976,
+          "end": 1.521,
+          "text": "첫 참격"
+        },
+        {
+          "start": 1.521,
+          "end": 2.018,
+          "text": "두 번째 참격"
+        },
+        {
+          "start": 2.018,
+          "end": 2.511,
+          "text": "세 번 연속 찌르기"
+        },
+        {
+          "start": 2.511,
+          "end": 3.459,
+          "text": "첫 참격"
+        },
+        {
+          "start": 3.459,
+          "end": 3.952,
+          "text": "두 번째 참격"
+        },
+        {
+          "start": 3.952,
+          "end": 4.51,
+          "text": "세 번 연속 찌르기"
+        },
+        {
+          "start": 4.51,
+          "end": 4.987,
+          "text": "첫 참격"
+        },
+        {
+          "start": 4.987,
+          "end": 7.187,
+          "text": "두 번째 참격"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "berserker/icons/basic.png",
+      "mp4": "berserker/skills/basic.mp4",
+      "webm": "berserker/skills/basic.webm",
+      "poster": "berserker/skills/basic.jpg",
+      "captions": "berserker/skills/basic.vtt",
+      "chapters": "berserker/skills/basic.chapters.vtt",
+      "posterTime": 1.801,
+      "start": 0,
+      "end": 10.45
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "무아지경",
+      "help": "기본 공격을 사용할 때마다 이동 속도가 최대 3단계까지 증가합니다. 실제 피해를 받으면 쌓인 효과가 사라집니다.",
+      "conditions": [
+        "찌르기 한 번의 여러 적중으로 단계를 중복 획득하지 않습니다."
+      ],
+      "duration": 11.4,
+      "tags": [
+        "이동"
+      ],
+      "stages": [
+        {
+          "start": 0.938,
+          "end": 1.464,
+          "text": "패시브 발동"
+        },
+        {
+          "start": 1.464,
+          "end": 2.446,
+          "text": "패시브 발동"
+        },
+        {
+          "start": 2.446,
+          "end": 3.983,
+          "text": "패시브 준비"
+        },
+        {
+          "start": 3.983,
+          "end": 6.183,
+          "text": "이동 강화 · 첫 발걸음"
+        },
+        {
+          "start": 7.248,
+          "end": 8.833,
+          "text": "이동 강화 · 첫 발걸음"
+        },
+        {
+          "start": 8.833,
+          "end": 11.033000000000001,
+          "text": "강화 종료"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "berserker/icons/passive.png",
+      "mp4": "berserker/skills/passive.mp4",
+      "webm": "berserker/skills/passive.webm",
+      "poster": "berserker/skills/passive.jpg",
+      "captions": "berserker/skills/passive.vtt",
+      "chapters": "berserker/skills/passive.chapters.vtt",
+      "posterTime": 2,
+      "start": 10.45,
+      "end": 21.85
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "열상",
+      "help": "전방을 빠르게 지나간 뒤 지나온 경로를 네 차례 시간차로 벱니다. 돌진이 끝나도 경로에 남은 적에게 후속 참격이 이어집니다.",
+      "conditions": [
+        "지연 참격은 처음 이동한 경로에 남습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "이동"
+      ],
+      "stages": [
+        {
+          "start": 0.147,
+          "end": 0.965,
+          "text": "고정 훈련 표적 시연"
+        },
+        {
+          "start": 0.965,
+          "end": 1.715,
+          "text": "빠른 관통 이동"
+        },
+        {
+          "start": 1.715,
+          "end": 2.074,
+          "text": "시간차 참격 1/4 적중"
+        },
+        {
+          "start": 2.074,
+          "end": 2.318,
+          "text": "시간차 참격 2/4 적중"
+        },
+        {
+          "start": 2.318,
+          "end": 2.683,
+          "text": "시간차 참격 3/4 적중"
+        },
+        {
+          "start": 2.683,
+          "end": 4.883,
+          "text": "시간차 참격 4/4 적중"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 6초",
+      "icon": "berserker/icons/job2_0.png",
+      "mp4": "berserker/skills/skill-1.mp4",
+      "webm": "berserker/skills/skill-1.webm",
+      "poster": "berserker/skills/skill-1.jpg",
+      "captions": "berserker/skills/skill-1.vtt",
+      "chapters": "berserker/skills/skill-1.chapters.vtt",
+      "posterTime": 1.245,
+      "start": 21.85,
+      "end": 32.3
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "연막탄",
+      "help": "연막을 펼쳐 안에 있는 자신과 아군의 몸을 숨기고 도약을 강화합니다. 연막 안의 적은 시야가 흐려지고 느려집니다.",
+      "conditions": [
+        "아군 강화와 적 약화는 연막 범위 안에서 갱신됩니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "이동",
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.937,
+          "end": 1.146,
+          "text": "연막탄 사용"
+        },
+        {
+          "start": 1.146,
+          "end": 3.346,
+          "text": "연막 확산"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 13초",
+      "icon": "berserker/icons/job2_1.png",
+      "mp4": "berserker/skills/skill-2.mp4",
+      "webm": "berserker/skills/skill-2.webm",
+      "poster": "berserker/skills/skill-2.jpg",
+      "captions": "berserker/skills/skill-2.vtt",
+      "chapters": "berserker/skills/skill-2.chapters.vtt",
+      "posterTime": 1.426,
+      "start": 32.3,
+      "end": 42.7
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "관통 수리검",
+      "help": "뒤로 회피하며 수리검을 던집니다. 수리검이 최대 세 적을 차례로 타격하고 표식을 남겨 죽음의 돌진을 준비합니다.",
+      "conditions": [
+        "실제로 피해를 준 적에게만 표식이 남습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "이동",
+        "표식"
+      ],
+      "stages": [
+        {
+          "start": 1.373,
+          "end": 3.573,
+          "text": "붉은 표식 생성"
+        },
+        {
+          "start": 4.414,
+          "end": 6.614,
+          "text": "죽음의 돌진 사용"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 9초",
+      "icon": "berserker/icons/job2_2.png",
+      "mp4": "berserker/skills/skill-3.mp4",
+      "webm": "berserker/skills/skill-3.webm",
+      "poster": "berserker/skills/skill-3.jpg",
+      "captions": "berserker/skills/skill-3.vtt",
+      "chapters": "berserker/skills/skill-3.chapters.vtt",
+      "posterTime": 1.653,
+      "start": 42.7,
+      "end": 53.15
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "죽음의 돌진",
+      "help": "수리검 표식이 남은 적을 차례로 추격하며 벱니다. 최대 네 적에게 이어지며, 가까이 도달한 대상에게 피해를 줍니다.",
+      "conditions": [
+        "유효한 표식 대상이 있어야 사용할 수 있습니다.",
+        "벽이나 막힌 경로 너머로 피해를 주지 않습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "표식"
+      ],
+      "stages": [
+        {
+          "start": 0.936,
+          "end": 3.136,
+          "text": "관통 수리검 사용"
+        },
+        {
+          "start": 3.672,
+          "end": 3.883,
+          "text": "죽음의 돌진 사용"
+        },
+        {
+          "start": 3.883,
+          "end": 6.083,
+          "text": "표식 대상 추격"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 12초",
+      "icon": "berserker/icons/job2_3.png",
+      "mp4": "berserker/skills/skill-4.mp4",
+      "webm": "berserker/skills/skill-4.webm",
+      "poster": "berserker/skills/skill-4.jpg",
+      "captions": "berserker/skills/skill-4.vtt",
+      "chapters": "berserker/skills/skill-4.chapters.vtt",
+      "posterTime": 4.163,
+      "start": 53.15,
+      "end": 63.6
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "금단의 술법",
+      "help": "전방으로 진입하며 찌른 뒤 주변 적과 함께 상승합니다. 공중 연속참격과 내려찍기에 이어 늦게 터지는 마지막 참격을 가합니다.",
+      "conditions": [
+        "보스나 막힌 공간에서는 적을 띄우는 동작이 제한됩니다."
+      ],
+      "duration": 16.4,
+      "tags": [
+        "연계",
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.898,
+          "end": 1.424,
+          "text": "금단의 술법 사용"
+        },
+        {
+          "start": 1.424,
+          "end": 2.507,
+          "text": "전진 찌르기"
+        },
+        {
+          "start": 2.507,
+          "end": 3.928,
+          "text": "공중 연속참격"
+        },
+        {
+          "start": 3.928,
+          "end": 5.595,
+          "text": "내려찍기"
+        },
+        {
+          "start": 5.595,
+          "end": 7.795,
+          "text": "지연 마무리"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "berserker/icons/job2_4.png",
+      "mp4": "berserker/skills/skill-5.mp4",
+      "webm": "berserker/skills/skill-5.webm",
+      "poster": "berserker/skills/skill-5.jpg",
+      "captions": "berserker/skills/skill-5.vtt",
+      "chapters": "berserker/skills/skill-5.chapters.vtt",
+      "posterTime": 5.875,
+      "start": 63.6,
+      "end": 80.0
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "v6-original-gameplay-new-v7-hud",
+    "sourceJarSha256": "f6798bb611cd0e185f4df72cc0f5515df38d26bf352a19792296fb9f96ef9f86",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd"
+  },
+  "sourceVideoSha256": "5d4c2a4e18d9ca8852f7cef498776ca4d08f3dd2cb2f4b6eb3a3255ae85f5e82",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "근접 딜러",
+  "primaryStats": [
+    "STR",
+    "DEX"
+  ],
+  "builds": [
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "주력",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "보조",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    },
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "선택",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "선택",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "선택",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    }
+  ],
+  "tip": "수리검이 적에게 튕기며 표식 → 표식 대상 연속 돌진. 기본 공격 사용마다 속도 중첩, 실제 피격 시 해제. 연막은 아군 은신·도약, 적 실명·둔화.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "reference_berserker_cast",
+      "label": "시전",
+      "variants": [
+        "berserker/sfx/berserker_cast_1.ogg",
+        "berserker/sfx/berserker_cast_2.ogg",
+        "berserker/sfx/berserker_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "hit",
+      "event": "reference_berserker_hit",
+      "label": "적중",
+      "variants": [
+        "berserker/sfx/berserker_hit_1.ogg",
+        "berserker/sfx/berserker_hit_2.ogg",
+        "berserker/sfx/berserker_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "ultimate",
+      "event": "reference_berserker_ultimate",
+      "label": "궁극기",
+      "variants": [
+        "berserker/sfx/berserker_ultimate_1.ogg",
+        "berserker/sfx/berserker_ultimate_2.ogg",
+        "berserker/sfx/berserker_ultimate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_berserker_buff_activate",
+      "label": "패시브 발동",
+      "variants": [
+        "berserker/sfx/reference_berserker_buff_activate_1.ogg",
+        "berserker/sfx/reference_berserker_buff_activate_2.ogg",
+        "berserker/sfx/reference_berserker_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_berserker_buff_ready",
+      "label": "패시브 준비",
+      "variants": [
+        "berserker/sfx/reference_berserker_buff_ready_1.ogg",
+        "berserker/sfx/reference_berserker_buff_ready_2.ogg",
+        "berserker/sfx/reference_berserker_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_berserker_buff_consume",
+      "label": "패시브 소모",
+      "variants": [
+        "berserker/sfx/reference_berserker_buff_consume_1.ogg",
+        "berserker/sfx/reference_berserker_buff_consume_2.ogg",
+        "berserker/sfx/reference_berserker_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "sprint_start",
+      "event": "reference_berserker_sprint_start",
+      "label": "질주 첫걸음",
+      "variants": [
+        "berserker/sfx/reference_berserker_sprint_start_1.ogg",
+        "berserker/sfx/reference_berserker_sprint_start_2.ogg",
+        "berserker/sfx/reference_berserker_sprint_start_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "reference_berserker_swing",
+      "label": "기본 공격",
+      "variants": [
+        "berserker/sfx/berserker_swing_1.ogg",
+        "berserker/sfx/berserker_swing_2.ogg",
+        "berserker/sfx/berserker_swing_3.ogg"
+      ]
+    },
+    {
+      "id": "loop",
+      "event": "reference_berserker_loop",
+      "label": "지속 효과",
+      "variants": [
+        "berserker/sfx/berserker_loop_1.ogg",
+        "berserker/sfx/berserker_loop_2.ogg",
+        "berserker/sfx/berserker_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "teleport_cut",
+      "event": "reference_berserker_teleport_cut",
+      "label": "순간 참격",
+      "variants": [
+        "berserker/sfx/berserker_teleport_cut_1.ogg",
+        "berserker/sfx/berserker_teleport_cut_2.ogg",
+        "berserker/sfx/berserker_teleport_cut_3.ogg"
+      ]
+    },
+    {
+      "id": "smoke",
+      "event": "reference_berserker_smoke",
+      "label": "연막",
+      "variants": [
+        "berserker/sfx/berserker_smoke_1.ogg",
+        "berserker/sfx/berserker_smoke_2.ogg",
+        "berserker/sfx/berserker_smoke_3.ogg"
+      ]
+    },
+    {
+      "id": "vortex_launch",
+      "event": "reference_berserker_vortex_launch",
+      "label": "수리검 투척",
+      "variants": [
+        "berserker/sfx/berserker_vortex_launch_1.ogg",
+        "berserker/sfx/berserker_vortex_launch_2.ogg",
+        "berserker/sfx/berserker_vortex_launch_3.ogg"
+      ]
+    },
+    {
+      "id": "vortex_slam",
+      "event": "reference_berserker_vortex_slam",
+      "label": "수리검 강타",
+      "variants": [
+        "berserker/sfx/berserker_vortex_slam_1.ogg",
+        "berserker/sfx/berserker_vortex_slam_2.ogg",
+        "berserker/sfx/berserker_vortex_slam_3.ogg"
+      ]
+    },
+    {
+      "id": "laceration_cut",
+      "event": "reference_berserker_laceration_cut",
+      "label": "열상 참격",
+      "variants": [
+        "berserker/sfx/berserker_laceration_cut_1.ogg",
+        "berserker/sfx/berserker_laceration_cut_2.ogg",
+        "berserker/sfx/berserker_laceration_cut_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_berserker_buff_end",
+      "label": "패시브 종료",
+      "variants": [
+        "berserker/sfx/reference_berserker_buff_end_1.ogg",
+        "berserker/sfx/reference_berserker_buff_end_2.ogg",
+        "berserker/sfx/reference_berserker_buff_end_3.ogg"
+      ]
+    }
+  ],
+  "shortRole": "근접 딜러"
+}

@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 7,
+  "id": "paladin",
+  "jobId": 1,
+  "family": "사제",
+  "name": "팔라딘",
+  "accent": "#f5dc99",
+  "role": "보호막과 저항으로 아군을 지키고 성역의 도발로 적을 끌어옵니다.",
+  "duration": 80.05,
+  "mp4": "paladin/overview.mp4",
+  "webm": "paladin/overview.webm",
+  "poster": "paladin/poster.jpg",
+  "captions": "paladin/captions.vtt",
+  "chapters": "paladin/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "신성 연계",
+      "help": "좌우 공격으로 적을 밀쳐내고 세 번째에 짧게 전진합니다. 네 번째 내려찍기는 주변 적을 공격하면서 자신과 가까운 아군을 회복합니다.",
+      "conditions": [
+        "좌클릭으로 기본 공격을 시작합니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "치유·지원",
+        "제어"
+      ],
+      "stages": [
+        {
+          "start": 0.997,
+          "end": 1.159,
+          "text": "왼쪽 밀치기"
+        },
+        {
+          "start": 1.159,
+          "end": 1.749,
+          "text": "아군 치유 적용"
+        },
+        {
+          "start": 1.749,
+          "end": 2.453,
+          "text": "오른쪽 밀치기"
+        },
+        {
+          "start": 2.453,
+          "end": 3.219,
+          "text": "짧은 전진"
+        },
+        {
+          "start": 3.219,
+          "end": 3.54,
+          "text": "내려찍기"
+        },
+        {
+          "start": 3.54,
+          "end": 4.019,
+          "text": "아군 치유 적용"
+        },
+        {
+          "start": 4.019,
+          "end": 4.774,
+          "text": "왼쪽 밀치기"
+        },
+        {
+          "start": 4.774,
+          "end": 5.491,
+          "text": "오른쪽 밀치기"
+        },
+        {
+          "start": 5.491,
+          "end": 7.691,
+          "text": "짧은 전진"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "paladin/icons/basic.png",
+      "mp4": "paladin/skills/basic.mp4",
+      "webm": "paladin/skills/basic.webm",
+      "poster": "paladin/skills/basic.jpg",
+      "captions": "paladin/skills/basic.vtt",
+      "chapters": "paladin/skills/basic.chapters.vtt",
+      "posterTime": 4.299,
+      "start": 0,
+      "end": 10.45
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "신성한 계시",
+      "help": "계시가 준비된 기본 공격은 치유·기절 광파를 보내고 자신에게 마력의 25% 보호막을 4초간 부여합니다. 재충전은 8초이며 단계당 0.5초 단축됩니다.",
+      "conditions": [
+        "기본 공격을 휘두를 때 계시 광파를 발사합니다."
+      ],
+      "duration": 11.4,
+      "tags": [
+        "방어",
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 0.63,
+          "end": 1.067,
+          "text": "패시브 준비"
+        },
+        {
+          "start": 1.067,
+          "end": 3.2670000000000003,
+          "text": "패시브 소모"
+        },
+        {
+          "start": 9.081,
+          "end": 11.280999999999999,
+          "text": "패시브 준비"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "paladin/icons/passive.png",
+      "mp4": "paladin/skills/passive.mp4",
+      "webm": "paladin/skills/passive.webm",
+      "poster": "paladin/skills/passive.jpg",
+      "captions": "paladin/skills/passive.vtt",
+      "chapters": "paladin/skills/passive.chapters.vtt",
+      "posterTime": 2,
+      "start": 10.45,
+      "end": 21.85
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "십자 심판",
+      "help": "느리게 전진하는 십자 광파를 보냅니다. 경로의 적에게 반복 피해를 주고 끝에서 폭발하며 일반 적을 잠시 제어합니다.",
+      "conditions": [
+        "광파는 벽을 만나면 멈춥니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.901,
+          "end": 1.226,
+          "text": "십자 심판 사용"
+        },
+        {
+          "start": 1.226,
+          "end": 3.426,
+          "text": "십자 광파 발사"
+        },
+        {
+          "start": 4.949,
+          "end": 7.149,
+          "text": "종점 폭발"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 8초",
+      "icon": "paladin/icons/job1_0.png",
+      "mp4": "paladin/skills/skill-1.mp4",
+      "webm": "paladin/skills/skill-1.webm",
+      "poster": "paladin/skills/skill-1.jpg",
+      "captions": "paladin/skills/skill-1.vtt",
+      "chapters": "paladin/skills/skill-1.chapters.vtt",
+      "posterTime": 1.506,
+      "start": 21.85,
+      "end": 32.3
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "축복의 구체",
+      "help": "빛 구체 다섯 개를 내려놓습니다. 다친 자신이나 아군이 닿으면 한 번 회복하고 해당 구체가 사라집니다.",
+      "conditions": [
+        "각 구체는 한 번 치유하면 소모됩니다.",
+        "체력이 가득 찬 아군은 구체를 소모하지 않습니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 0.874,
+          "end": 1.311,
+          "text": "축복의 구체 사용"
+        },
+        {
+          "start": 1.311,
+          "end": 3.511,
+          "text": "구체 소환"
+        },
+        {
+          "start": 3.634,
+          "end": 5.834,
+          "text": "아군 접촉 치유"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 12초",
+      "icon": "paladin/icons/job1_1.png",
+      "mp4": "paladin/skills/skill-2.mp4",
+      "webm": "paladin/skills/skill-2.webm",
+      "poster": "paladin/skills/skill-2.jpg",
+      "captions": "paladin/skills/skill-2.vtt",
+      "chapters": "paladin/skills/skill-2.chapters.vtt",
+      "posterTime": 2.15,
+      "start": 32.3,
+      "end": 42.7
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "속죄의 종",
+      "help": "앞에 종을 놓고 같은 스킬 키를 다시 눌러 세 번 울립니다. 첫 울림은 치유, 둘째는 정화와 적 둔화, 셋째는 아군의 다음 피해를 한 번 막습니다. 셋째 울림은 5초간 저항 I과 보호막도 부여합니다. 시전자 보호막은 종 계수의 1.5배, 파티원은 0.8배입니다.",
+      "conditions": [
+        "종 가까이에서 다시 스킬 키를 눌러 울립니다.",
+        "거리가 멀거나 벽에 가리면 종을 타격할 수 없습니다.",
+        "세 번 울리거나 종이 사라지면 추가 타격할 수 없습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "방어",
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 0.914,
+          "end": 1.406,
+          "text": "속죄의 종 사용"
+        },
+        {
+          "start": 1.406,
+          "end": 2.939,
+          "text": "종 소환"
+        },
+        {
+          "start": 2.939,
+          "end": 3.168,
+          "text": "속죄의 종 사용"
+        },
+        {
+          "start": 3.168,
+          "end": 4.907,
+          "text": "첫 울림 · 치유"
+        },
+        {
+          "start": 4.907,
+          "end": 5.136,
+          "text": "속죄의 종 사용"
+        },
+        {
+          "start": 5.136,
+          "end": 6.938,
+          "text": "둘째 울림 · 정화"
+        },
+        {
+          "start": 6.938,
+          "end": 7.171,
+          "text": "속죄의 종 사용"
+        },
+        {
+          "start": 7.171,
+          "end": 7.364,
+          "text": "셋째 울림 · 방어 · 보호막 · 저항"
+        },
+        {
+          "start": 7.364,
+          "end": 8.612,
+          "text": "셋째 울림 · 보호막과 저항 적용"
+        },
+        {
+          "start": 8.612,
+          "end": 10.45,
+          "text": "다음 피해 1회 방어 발동"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 18초",
+      "icon": "paladin/icons/job1_2.png",
+      "mp4": "paladin/skills/skill-3.mp4",
+      "webm": "paladin/skills/skill-3.webm",
+      "poster": "paladin/skills/skill-3.jpg",
+      "captions": "paladin/skills/skill-3.vtt",
+      "chapters": "paladin/skills/skill-3.chapters.vtt",
+      "posterTime": 7.95,
+      "start": 42.7,
+      "end": 53.15
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "성역의 빛",
+      "help": "조준한 지면에 빛기둥과 성역을 만듭니다. 안의 자신과 아군을 회복하고 저항을 주며, 적에게 피해와 둔화를 줍니다. 1초마다 반경 4블록의 일반 적을 도발합니다.",
+      "conditions": [
+        "빛기둥이 사라진 뒤에도 바닥 성역은 잠시 유지됩니다.",
+        "보스는 도발에 면역입니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 0.903,
+          "end": 2.398,
+          "text": "성역의 빛 사용"
+        },
+        {
+          "start": 2.398,
+          "end": 2.566,
+          "text": "성역 회복 적용"
+        },
+        {
+          "start": 2.566,
+          "end": 3.447,
+          "text": "일반 적 도발"
+        },
+        {
+          "start": 3.447,
+          "end": 4.363,
+          "text": "성역 회복 적용"
+        },
+        {
+          "start": 4.363,
+          "end": 6.563,
+          "text": "성역 회복 적용"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 15초",
+      "icon": "paladin/icons/job1_3.png",
+      "mp4": "paladin/skills/skill-4.mp4",
+      "webm": "paladin/skills/skill-4.webm",
+      "poster": "paladin/skills/skill-4.jpg",
+      "captions": "paladin/skills/skill-4.vtt",
+      "chapters": "paladin/skills/skill-4.chapters.vtt",
+      "posterTime": 3.55,
+      "start": 53.15,
+      "end": 63.6
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "신성한 대성당",
+      "help": "8초간 대성당에서 비행합니다. 반경 8블록의 파티원에게 매초 치유·저항·신속·힘을 주고 일반 적을 도발하며 적을 둔화·약화합니다.",
+      "conditions": [
+        "지정된 영역과 높이 안에서 비행합니다.",
+        "효과가 끝나면 비행이 해제되고 잠시 안전하게 착지할 수 있습니다.",
+        "보스는 도발에 면역입니다."
+      ],
+      "duration": 16.45,
+      "tags": [
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 0.917,
+          "end": 1.745,
+          "text": "신성한 대성당 사용"
+        },
+        {
+          "start": 1.873,
+          "end": 2.917,
+          "text": "일반 적 도발"
+        },
+        {
+          "start": 2.917,
+          "end": 5.117,
+          "text": "비행 중 상승 입력"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "paladin/icons/job1_4.png",
+      "mp4": "paladin/skills/skill-5.mp4",
+      "webm": "paladin/skills/skill-5.webm",
+      "poster": "paladin/skills/skill-5.jpg",
+      "captions": "paladin/skills/skill-5.vtt",
+      "chapters": "paladin/skills/skill-5.chapters.vtt",
+      "posterTime": 2.85,
+      "start": 63.6,
+      "end": 80.05
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "direct-final-capture",
+    "sourceJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd",
+    "scope": "Actual capture of the final artifact; technical and fidelity validation remain separate."
+  },
+  "sourceVideoSha256": "8b567c6b9a08172b8b7c4614ee604de3d2dbef34a188bbd5b31c2dc26259f235",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "힐러 · 탱커",
+  "primaryStats": [
+    "VIT",
+    "SPR"
+  ],
+  "builds": [
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "주력",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "보조",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    },
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "선택",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "선택",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    },
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "선택",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    }
+  ],
+  "tip": "계시가 준비되면 기본 공격으로 광파와 자기 보호막을 얻습니다. 속죄의 종을 세 번 울려 아군에게 보호막과 저항을 부여하고, 성역과 대성당으로 일반 적을 도발하세요.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "paladin_cast",
+      "label": "시전",
+      "variants": [
+        "paladin/sfx/cast.ogg"
+      ]
+    },
+    {
+      "id": "impact",
+      "event": "paladin_impact",
+      "label": "성광 적중",
+      "variants": [
+        "paladin/sfx/impact.ogg",
+        "paladin/sfx/impact_2.ogg",
+        "paladin/sfx/impact_3.ogg",
+        "paladin/sfx/impact_4.ogg"
+      ]
+    },
+    {
+      "id": "cathedral",
+      "event": "paladin_cathedral",
+      "label": "신성한 대성당",
+      "variants": [
+        "paladin/sfx/cathedral.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_paladin_buff_activate",
+      "label": "패시브 발동",
+      "variants": [
+        "paladin/sfx/reference_paladin_buff_activate_1.ogg",
+        "paladin/sfx/reference_paladin_buff_activate_2.ogg",
+        "paladin/sfx/reference_paladin_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_paladin_buff_ready",
+      "label": "패시브 준비",
+      "variants": [
+        "paladin/sfx/reference_paladin_buff_ready_1.ogg",
+        "paladin/sfx/reference_paladin_buff_ready_2.ogg",
+        "paladin/sfx/reference_paladin_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_paladin_buff_consume",
+      "label": "패시브 소모",
+      "variants": [
+        "paladin/sfx/reference_paladin_buff_consume_1.ogg",
+        "paladin/sfx/reference_paladin_buff_consume_2.ogg",
+        "paladin/sfx/reference_paladin_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "paladin_swing",
+      "label": "기본 공격",
+      "variants": [
+        "paladin/sfx/swing.ogg",
+        "paladin/sfx/swing_2.ogg",
+        "paladin/sfx/swing_3.ogg"
+      ]
+    },
+    {
+      "id": "slam",
+      "event": "paladin_slam",
+      "label": "내려찍기",
+      "variants": [
+        "paladin/sfx/slam.ogg",
+        "paladin/sfx/slam_2.ogg"
+      ]
+    },
+    {
+      "id": "wave",
+      "event": "paladin_wave",
+      "label": "십자 광파",
+      "variants": [
+        "paladin/sfx/wave.ogg"
+      ]
+    },
+    {
+      "id": "orbs",
+      "event": "paladin_orbs",
+      "label": "축복의 구체",
+      "variants": [
+        "paladin/sfx/orbs.ogg"
+      ]
+    },
+    {
+      "id": "bell_summon",
+      "event": "paladin_bell_summon",
+      "label": "종 소환",
+      "variants": [
+        "paladin/sfx/bell_summon.ogg"
+      ]
+    },
+    {
+      "id": "bell1",
+      "event": "paladin_bell1",
+      "label": "첫 번째 종",
+      "variants": [
+        "paladin/sfx/bell1.ogg"
+      ]
+    },
+    {
+      "id": "bell2",
+      "event": "paladin_bell2",
+      "label": "두 번째 종",
+      "variants": [
+        "paladin/sfx/bell2.ogg"
+      ]
+    },
+    {
+      "id": "bell3",
+      "event": "paladin_bell3",
+      "label": "세 번째 종",
+      "variants": [
+        "paladin/sfx/bell3.ogg"
+      ]
+    },
+    {
+      "id": "beam",
+      "event": "paladin_beam",
+      "label": "성역의 빛",
+      "variants": [
+        "paladin/sfx/beam.ogg"
+      ]
+    },
+    {
+      "id": "heal",
+      "event": "paladin_heal",
+      "label": "회복",
+      "variants": [
+        "paladin/sfx/heal.ogg",
+        "paladin/sfx/heal_2.ogg",
+        "paladin/sfx/heal_3.ogg"
+      ]
+    },
+    {
+      "id": "shield",
+      "event": "paladin_shield",
+      "label": "방어",
+      "variants": [
+        "paladin/sfx/shield.ogg"
+      ]
+    },
+    {
+      "id": "beam_charge",
+      "event": "paladin_beam_charge",
+      "label": "성역 충전",
+      "variants": [
+        "paladin/sfx/beam_charge.ogg"
+      ]
+    },
+    {
+      "id": "cathedral_charge",
+      "event": "paladin_cathedral_charge",
+      "label": "대성당 충전",
+      "variants": [
+        "paladin/sfx/cathedral_charge.ogg"
+      ]
+    },
+    {
+      "id": "wave_loop",
+      "event": "paladin_wave_loop",
+      "label": "광파 지속",
+      "variants": [
+        "paladin/sfx/wave_loop.ogg",
+        "paladin/sfx/wave_loop_2.ogg"
+      ]
+    },
+    {
+      "id": "wave_end",
+      "event": "paladin_wave_end",
+      "label": "광파 종료",
+      "variants": [
+        "paladin/sfx/wave_end.ogg"
+      ]
+    },
+    {
+      "id": "beam_loop",
+      "event": "paladin_beam_loop",
+      "label": "성역 지속",
+      "variants": [
+        "paladin/sfx/beam_loop.ogg"
+      ]
+    },
+    {
+      "id": "cathedral_loop",
+      "event": "paladin_cathedral_loop",
+      "label": "대성당 지속",
+      "variants": [
+        "paladin/sfx/cathedral_loop.ogg",
+        "paladin/sfx/cathedral_loop_2.ogg",
+        "paladin/sfx/cathedral_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "wing",
+      "event": "paladin_wing",
+      "label": "비행",
+      "variants": [
+        "paladin/sfx/wing.ogg",
+        "paladin/sfx/wing_2.ogg",
+        "paladin/sfx/wing_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_paladin_buff_end",
+      "label": "패시브 종료",
+      "variants": [
+        "paladin/sfx/reference_paladin_buff_end_1.ogg",
+        "paladin/sfx/reference_paladin_buff_end_2.ogg",
+        "paladin/sfx/reference_paladin_buff_end_3.ogg"
+      ]
+    }
+  ],
+  "shortRole": "힐러 · 탱커"
+}

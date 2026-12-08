@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 7,
+  "id": "chaos",
+  "jobId": 6,
+  "family": "마법사",
+  "name": "워록",
+  "accent": "#de849b",
+  "role": "부적으로 자원을 되찾고 까마귀 저주를 다음 공격으로 터뜨립니다. 가시를 준비해 기본 공격으로 발사하며 마법진과 영약으로 소환물을 강화합니다.",
+  "duration": 80.0,
+  "mp4": "chaos/overview.mp4",
+  "webm": "chaos/overview.webm",
+  "poster": "chaos/poster.jpg",
+  "captions": "chaos/captions.vtt",
+  "chapters": "chaos/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "인장 연사",
+      "help": "기본 공격마다 부적 세 발을 연속 발사합니다. 파멸의 가시가 준비되어 있으면 부적 대신 가시를 발사합니다.",
+      "conditions": [
+        "가시 장전 상태에서는 기본 공격의 발사체가 바뀝니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "연계"
+      ],
+      "stages": [
+        {
+          "start": 0.98,
+          "end": 3.18,
+          "text": "부적 세 발"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "chaos/icons/basic.png",
+      "mp4": "chaos/skills/basic.mp4",
+      "webm": "chaos/skills/basic.webm",
+      "poster": "chaos/skills/basic.jpg",
+      "captions": "chaos/skills/basic.vtt",
+      "chapters": "chaos/skills/basic.chapters.vtt",
+      "posterTime": 1.26,
+      "start": 0,
+      "end": 10.45
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "기어오는 혼돈의 실",
+      "help": "기본 부적이 실제로 적에게 피해를 줄 때 자원을 회복합니다. 회복한 자원으로 저주와 소환 기술을 이어갑니다.",
+      "conditions": [
+        "빗나간 부적이나 저주의 추가 폭발로 자원을 중복 회복하지 않습니다."
+      ],
+      "duration": 11.4,
+      "tags": [
+        "표식",
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.163,
+          "end": 1.167,
+          "text": "자원이 줄어든 상태에서 시작"
+        },
+        {
+          "start": 1.167,
+          "end": 1.289,
+          "text": "패시브 소모"
+        },
+        {
+          "start": 1.289,
+          "end": 2.236,
+          "text": "부적 적중 · 자원 회복"
+        },
+        {
+          "start": 2.236,
+          "end": 4.436,
+          "text": "패시브 소모"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "chaos/icons/passive.png",
+      "mp4": "chaos/skills/passive.mp4",
+      "webm": "chaos/skills/passive.webm",
+      "poster": "chaos/skills/passive.jpg",
+      "captions": "chaos/skills/passive.vtt",
+      "chapters": "chaos/skills/passive.chapters.vtt",
+      "posterTime": 1.569,
+      "start": 10.45,
+      "end": 21.85
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "까마귀 저주",
+      "help": "까마귀를 날려 처음 맞힌 적에게 저주를 남깁니다. 이후 기본 공격이나 다른 스킬이 피해를 주면 저주가 한 번 폭발합니다.",
+      "conditions": [
+        "까마귀 저주를 다시 맞히는 것만으로 기존 저주가 폭발하지는 않습니다.",
+        "표식이 만료되기 전에 후속 공격을 맞혀야 합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "표식",
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.876,
+          "end": 1.253,
+          "text": "까마귀 저주 사용"
+        },
+        {
+          "start": 1.253,
+          "end": 3.248,
+          "text": "저주 표식"
+        },
+        {
+          "start": 3.248,
+          "end": 5.448,
+          "text": "저주 폭발"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 8초",
+      "icon": "chaos/icons/job6_0.png",
+      "mp4": "chaos/skills/skill-1.mp4",
+      "webm": "chaos/skills/skill-1.webm",
+      "poster": "chaos/skills/skill-1.jpg",
+      "captions": "chaos/skills/skill-1.vtt",
+      "chapters": "chaos/skills/skill-1.chapters.vtt",
+      "posterTime": 3.5280000000000005,
+      "start": 21.85,
+      "end": 32.25
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "기괴한 영약",
+      "help": "뒤로 뛰며 세 영약을 던집니다. 영약은 독·화염·냉기·약화 효과를 일으키며, 자신의 도가니에 닿으면 도가니를 폭발시킵니다.",
+      "conditions": [
+        "도가니를 먼저 놓아두면 영약으로 폭발 시점을 정할 수 있습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.905,
+          "end": 1.067,
+          "text": "기괴한 영약 사용"
+        },
+        {
+          "start": 1.067,
+          "end": 3.267,
+          "text": "세 영약 투척"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 9초",
+      "icon": "chaos/icons/job6_1.png",
+      "mp4": "chaos/skills/skill-2.mp4",
+      "webm": "chaos/skills/skill-2.webm",
+      "poster": "chaos/skills/skill-2.jpg",
+      "captions": "chaos/skills/skill-2.vtt",
+      "chapters": "chaos/skills/skill-2.chapters.vtt",
+      "posterTime": 1.347,
+      "start": 32.25,
+      "end": 42.7
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "파멸의 가시",
+      "help": "세 가시를 몸 주위에 준비합니다. 기본 공격을 누를 때마다 한 발씩 소비해 발사합니다. 자신의 마법진 안에서는 자원을 사용해 가시 묶음을 다시 만들어 발사합니다.",
+      "conditions": [
+        "가시를 준비한 상태에서 기본 공격이 발사 입력이 됩니다.",
+        "마법진 밖이거나 자원이 부족하면 강화된 반복 발사가 적용되지 않습니다.",
+        "준비한 가시는 최대 12초 동안 보관됩니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "조건부"
+      ],
+      "stages": [
+        {
+          "start": 0.89,
+          "end": 1.432,
+          "text": "파멸의 가시 사용"
+        },
+        {
+          "start": 1.432,
+          "end": 2.724,
+          "text": "가시 3발 준비"
+        },
+        {
+          "start": 2.724,
+          "end": 4.442,
+          "text": "가시 2발 준비"
+        },
+        {
+          "start": 4.442,
+          "end": 6.186,
+          "text": "가시 1발 준비"
+        },
+        {
+          "start": 6.186,
+          "end": 8.386,
+          "text": "기본 공격으로 한 발 발사"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 11초",
+      "icon": "chaos/icons/job6_2.png",
+      "mp4": "chaos/skills/skill-3.mp4",
+      "webm": "chaos/skills/skill-3.webm",
+      "poster": "chaos/skills/skill-3.jpg",
+      "captions": "chaos/skills/skill-3.vtt",
+      "chapters": "chaos/skills/skill-3.chapters.vtt",
+      "posterTime": 1.712,
+      "start": 42.7,
+      "end": 53.15
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "심연의 도가니",
+      "help": "조준한 지면에 도가니를 놓아 주변 적을 끌어당깁니다. 영약을 맞히면 폭발하며, 자신의 마법진 안에서 소환하면 외신으로 강화됩니다.",
+      "conditions": [
+        "외신은 주위에 피해를 주며 끝날 때 폭발합니다.",
+        "지면을 조준해야 도가니를 설치할 수 있습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "제어",
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.887,
+          "end": 1.357,
+          "text": "심연의 도가니 사용"
+        },
+        {
+          "start": 1.357,
+          "end": 3.557,
+          "text": "도가니 설치"
+        },
+        {
+          "start": 4.406,
+          "end": 4.653,
+          "text": "기괴한 영약 사용"
+        },
+        {
+          "start": 4.653,
+          "end": 6.853,
+          "text": "영약으로 폭발"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 14초",
+      "icon": "chaos/icons/job6_3.png",
+      "mp4": "chaos/skills/skill-4.mp4",
+      "webm": "chaos/skills/skill-4.webm",
+      "poster": "chaos/skills/skill-4.jpg",
+      "captions": "chaos/skills/skill-4.vtt",
+      "chapters": "chaos/skills/skill-4.chapters.vtt",
+      "posterTime": 4.933,
+      "start": 53.15,
+      "end": 63.6
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "마법진",
+      "help": "자신의 주변에 12초 동안 마법진을 펼칩니다. 영역 안에서는 준비한 가시의 반복 발사와 강화된 외신 도가니를 사용할 수 있습니다.",
+      "conditions": [
+        "시전자가 자신의 마법진 안에 있어야 강화 조건을 충족합니다.",
+        "마법진만으로 모든 공격의 피해가 일괄 증가하지는 않습니다."
+      ],
+      "duration": 16.4,
+      "tags": [
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.923,
+          "end": 1.744,
+          "text": "마법진 사용"
+        },
+        {
+          "start": 1.744,
+          "end": 2.924,
+          "text": "마법진 전개"
+        },
+        {
+          "start": 2.924,
+          "end": 4.709,
+          "text": "파멸의 가시 사용"
+        },
+        {
+          "start": 4.709,
+          "end": 6.909,
+          "text": "준비한 가시 기본 공격"
+        },
+        {
+          "start": 8.404,
+          "end": 8.914,
+          "text": "심연의 도가니 사용"
+        },
+        {
+          "start": 8.914,
+          "end": 10.657,
+          "text": "도가니를 외신으로 강화"
+        },
+        {
+          "start": 10.657,
+          "end": 12.857,
+          "text": "기괴한 영약 사용"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "chaos/icons/job6_4.png",
+      "mp4": "chaos/skills/skill-5.mp4",
+      "webm": "chaos/skills/skill-5.webm",
+      "poster": "chaos/skills/skill-5.jpg",
+      "captions": "chaos/skills/skill-5.vtt",
+      "chapters": "chaos/skills/skill-5.chapters.vtt",
+      "posterTime": 9.193999999999999,
+      "start": 63.6,
+      "end": 80.0
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "v6-original-gameplay-new-v7-hud",
+    "sourceJarSha256": "f6798bb611cd0e185f4df72cc0f5515df38d26bf352a19792296fb9f96ef9f86",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd"
+  },
+  "sourceVideoSha256": "4c6e105b110811a5ea026d86bf2bbbbfa6c62fd3cca6e64219044962c60b5459",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "저주 · 의식 마법 딜러",
+  "primaryStats": [
+    "INT",
+    "SPR"
+  ],
+  "builds": [
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "주력",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "보조",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    },
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "선택",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "선택",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "선택",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    }
+  ],
+  "tip": "부적 적중으로 자원 수급 → 까마귀 표식을 다른 공격으로 소비. 가시 3개 준비 후 기본 공격마다 하나 발사. 마법진 안에서는 자원을 써 3개를 반복 생성한다. 영약으로 도가니를 폭발시킨다.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "reference_warder_cast",
+      "label": "시전",
+      "variants": [
+        "chaos/sfx/warder_cast_1.ogg",
+        "chaos/sfx/warder_cast_2.ogg",
+        "chaos/sfx/warder_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "hit",
+      "event": "reference_warder_hit",
+      "label": "적중",
+      "variants": [
+        "chaos/sfx/warder_hit_1.ogg",
+        "chaos/sfx/warder_hit_2.ogg",
+        "chaos/sfx/warder_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "ultimate",
+      "event": "reference_warder_ultimate",
+      "label": "궁극기",
+      "variants": [
+        "chaos/sfx/warder_ultimate_1.ogg",
+        "chaos/sfx/warder_ultimate_2.ogg",
+        "chaos/sfx/warder_ultimate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_warder_buff_activate",
+      "label": "패시브 발동",
+      "variants": [
+        "chaos/sfx/reference_warder_buff_activate_1.ogg",
+        "chaos/sfx/reference_warder_buff_activate_2.ogg",
+        "chaos/sfx/reference_warder_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_warder_buff_ready",
+      "label": "패시브 준비",
+      "variants": [
+        "chaos/sfx/reference_warder_buff_ready_1.ogg",
+        "chaos/sfx/reference_warder_buff_ready_2.ogg",
+        "chaos/sfx/reference_warder_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_warder_buff_consume",
+      "label": "패시브 소모",
+      "variants": [
+        "chaos/sfx/reference_warder_buff_consume_1.ogg",
+        "chaos/sfx/reference_warder_buff_consume_2.ogg",
+        "chaos/sfx/reference_warder_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "reference_warder_swing",
+      "label": "기본 공격",
+      "variants": [
+        "chaos/sfx/warder_swing_1.ogg",
+        "chaos/sfx/warder_swing_2.ogg",
+        "chaos/sfx/warder_swing_3.ogg"
+      ]
+    },
+    {
+      "id": "loop",
+      "event": "reference_warder_loop",
+      "label": "지속 효과",
+      "variants": [
+        "chaos/sfx/warder_loop_1.ogg",
+        "chaos/sfx/warder_loop_2.ogg",
+        "chaos/sfx/warder_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "boil",
+      "event": "reference_warder_boil",
+      "label": "도가니",
+      "variants": [
+        "chaos/sfx/warder_boil_1.ogg",
+        "chaos/sfx/warder_boil_2.ogg",
+        "chaos/sfx/warder_boil_3.ogg"
+      ]
+    },
+    {
+      "id": "elixir",
+      "event": "reference_warder_elixir",
+      "label": "영약",
+      "variants": [
+        "chaos/sfx/warder_elixir_1.ogg",
+        "chaos/sfx/warder_elixir_2.ogg",
+        "chaos/sfx/warder_elixir_3.ogg"
+      ]
+    },
+    {
+      "id": "roar",
+      "event": "reference_warder_roar",
+      "label": "외신의 포효",
+      "variants": [
+        "chaos/sfx/warder_roar_1.ogg",
+        "chaos/sfx/warder_roar_2.ogg",
+        "chaos/sfx/warder_roar_3.ogg"
+      ]
+    },
+    {
+      "id": "clap_snap",
+      "event": "reference_warder_clap_snap",
+      "label": "저주 발동",
+      "variants": [
+        "chaos/sfx/warder_clap_snap_1.ogg",
+        "chaos/sfx/warder_clap_snap_2.ogg",
+        "chaos/sfx/warder_clap_snap_3.ogg"
+      ]
+    },
+    {
+      "id": "mark_detonation",
+      "event": "reference_warder_mark_detonation",
+      "label": "표식 폭발",
+      "variants": [
+        "chaos/sfx/warder_mark_detonation_1.ogg",
+        "chaos/sfx/warder_mark_detonation_2.ogg",
+        "chaos/sfx/warder_mark_detonation_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_warder_buff_end",
+      "label": "패시브 종료",
+      "variants": [
+        "chaos/sfx/reference_warder_buff_end_1.ogg",
+        "chaos/sfx/reference_warder_buff_end_2.ogg",
+        "chaos/sfx/reference_warder_buff_end_3.ogg"
+      ]
+    }
+  ],
+  "shortRole": "저주 · 의식"
+}

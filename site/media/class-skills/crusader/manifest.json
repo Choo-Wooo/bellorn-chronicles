@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 7,
+  "id": "crusader",
+  "jobId": 14,
+  "family": "전사",
+  "name": "템플러",
+  "accent": "#f4d785",
+  "role": "방패와 망치로 적을 제어하면서 공격 횟수를 쌓아 아군을 회복합니다. 인장을 남긴 적에게 궁극기를 맞혀 추가 치유를 만듭니다.",
+  "duration": 79.95,
+  "mp4": "crusader/overview.mp4",
+  "webm": "crusader/overview.webm",
+  "poster": "crusader/poster.jpg",
+  "captions": "crusader/captions.vtt",
+  "chapters": "crusader/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "신성한 일격",
+      "help": "좌우로 이어지는 세 번의 근접 공격입니다. 마지막 올려치기에 맞은 일반 적은 공중으로 떠오릅니다.",
+      "conditions": [
+        "적중한 일반 적에게 띄우기 효과가 적용됩니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "조건부"
+      ],
+      "stages": [
+        {
+          "start": 0.965,
+          "end": 1.922,
+          "text": "첫 참격"
+        },
+        {
+          "start": 1.922,
+          "end": 2.928,
+          "text": "두 번째 참격"
+        },
+        {
+          "start": 2.928,
+          "end": 3.955,
+          "text": "올려치기"
+        },
+        {
+          "start": 3.955,
+          "end": 4.962,
+          "text": "첫 참격"
+        },
+        {
+          "start": 4.962,
+          "end": 7.162,
+          "text": "두 번째 참격"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "crusader/icons/basic.png",
+      "mp4": "crusader/skills/basic.mp4",
+      "webm": "crusader/skills/basic.webm",
+      "poster": "crusader/skills/basic.jpg",
+      "captions": "crusader/skills/basic.vtt",
+      "chapters": "crusader/skills/basic.chapters.vtt",
+      "posterTime": 1.245,
+      "start": 0,
+      "end": 10.4
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "빛나는 오라",
+      "help": "기본 공격이나 스킬을 네 번 사용하면 주변 자신과 아군을 회복하고 잠시 피해 저항을 제공합니다. 발밑 사각 문양으로 쌓인 횟수를 확인할 수 있습니다.",
+      "conditions": [
+        "기본 공격이나 스킬을 네 번 사용합니다."
+      ],
+      "duration": 11.4,
+      "tags": [
+        "치유·지원",
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.16,
+          "end": 0.911,
+          "text": "3회 누적 상태에서 시작"
+        },
+        {
+          "start": 0.911,
+          "end": 3.111,
+          "text": "패시브 발동"
+        },
+        {
+          "start": 3.869,
+          "end": 6.069000000000001,
+          "text": "강화 종료"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "crusader/icons/passive.png",
+      "mp4": "crusader/skills/passive.mp4",
+      "webm": "crusader/skills/passive.webm",
+      "poster": "crusader/skills/passive.jpg",
+      "captions": "crusader/skills/passive.vtt",
+      "chapters": "crusader/skills/passive.chapters.vtt",
+      "posterTime": 2,
+      "start": 10.4,
+      "end": 21.8
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "불굴의 의지",
+      "help": "방패를 앞세워 전방으로 돌진합니다. 경로에서 맞힌 적을 밀쳐내고 잠시 움직임을 봉쇄합니다.",
+      "conditions": [
+        "장애물이 있으면 돌진이 제한됩니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "방어",
+        "이동"
+      ],
+      "stages": [
+        {
+          "start": 0.956,
+          "end": 3.156,
+          "text": "전방 돌진"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 7초",
+      "icon": "crusader/icons/job14_0.png",
+      "mp4": "crusader/skills/skill-1.mp4",
+      "webm": "crusader/skills/skill-1.webm",
+      "poster": "crusader/skills/skill-1.jpg",
+      "captions": "crusader/skills/skill-1.vtt",
+      "chapters": "crusader/skills/skill-1.chapters.vtt",
+      "posterTime": 1.236,
+      "start": 21.8,
+      "end": 32.25
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "정의의 망치",
+      "help": "거대한 망치를 내려친 뒤 전방으로 빛 기둥을 차례로 솟게 합니다. 한 번의 시전에서 같은 적은 중복으로 타격하지 않습니다.",
+      "conditions": [
+        "망치 앞쪽으로 이어지는 경로를 공격합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "조건부"
+      ],
+      "stages": [
+        {
+          "start": 0.959,
+          "end": 1.603,
+          "text": "망치 들어올리기"
+        },
+        {
+          "start": 1.603,
+          "end": 1.847,
+          "text": "망치 휘두르기"
+        },
+        {
+          "start": 1.847,
+          "end": 2.204,
+          "text": "지면 내려치기"
+        },
+        {
+          "start": 2.204,
+          "end": 4.404,
+          "text": "전방 기둥 분출"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 11초",
+      "icon": "crusader/icons/job14_1.png",
+      "mp4": "crusader/skills/skill-2.mp4",
+      "webm": "crusader/skills/skill-2.webm",
+      "poster": "crusader/skills/skill-2.jpg",
+      "captions": "crusader/skills/skill-2.vtt",
+      "chapters": "crusader/skills/skill-2.chapters.vtt",
+      "posterTime": 1.2389999999999999,
+      "start": 32.25,
+      "end": 42.65
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "천상의 방패",
+      "help": "자신과 가까운 아군을 빛의 구체로 감쌉니다. 보호가 유지되는 동안 대상이 받는 피해를 막습니다.",
+      "conditions": [
+        "보호는 지속시간이 끝나거나 시전자의 상태가 해제되면 사라집니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "조건부"
+      ],
+      "stages": [
+        {
+          "start": 0.9,
+          "end": 1.191,
+          "text": "천상의 방패 사용"
+        },
+        {
+          "start": 1.191,
+          "end": 3.391,
+          "text": "주변 아군 보호"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 15초",
+      "icon": "crusader/icons/job14_2.png",
+      "mp4": "crusader/skills/skill-3.mp4",
+      "webm": "crusader/skills/skill-3.webm",
+      "poster": "crusader/skills/skill-3.jpg",
+      "captions": "crusader/skills/skill-3.vtt",
+      "chapters": "crusader/skills/skill-3.chapters.vtt",
+      "posterTime": 1.471,
+      "start": 42.65,
+      "end": 53.05
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "속박의 인장",
+      "help": "조준한 적을 사슬로 묶고 빛의 창을 날립니다. 창이 피해를 주면 인장이 남아 최후의 항전의 추가 치유를 준비합니다.",
+      "conditions": [
+        "유효한 적을 조준해야 합니다.",
+        "창이 빗나가거나 피해를 주지 못하면 인장이 생기지 않습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "치유·지원"
+      ],
+      "stages": [
+        {
+          "start": 0.877,
+          "end": 1.194,
+          "text": "속박의 인장 사용"
+        },
+        {
+          "start": 1.194,
+          "end": 1.883,
+          "text": "사슬 속박"
+        },
+        {
+          "start": 1.883,
+          "end": 2.099,
+          "text": "빛의 창 발사"
+        },
+        {
+          "start": 2.099,
+          "end": 4.299,
+          "text": "적중 후 인장"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 12초",
+      "icon": "crusader/icons/job14_3.png",
+      "mp4": "crusader/skills/skill-4.mp4",
+      "webm": "crusader/skills/skill-4.webm",
+      "poster": "crusader/skills/skill-4.jpg",
+      "captions": "crusader/skills/skill-4.vtt",
+      "chapters": "crusader/skills/skill-4.chapters.vtt",
+      "posterTime": 2.3790000000000004,
+      "start": 53.05,
+      "end": 63.5
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "최후의 항전",
+      "help": "주변 적을 끌어모은 뒤 뒤로 도약하여 강하게 내려칩니다. 적중한 일반 적을 띄우고, 인장이 남은 적을 맞히면 주변 자신과 아군을 회복합니다.",
+      "conditions": [
+        "추가 치유에는 속박의 인장이 남은 적에게 실제로 피해를 주어야 합니다."
+      ],
+      "duration": 16.45,
+      "tags": [
+        "치유·지원",
+        "이동"
+      ],
+      "stages": [
+        {
+          "start": 0.905,
+          "end": 2.1,
+          "text": "속박의 인장 사용"
+        },
+        {
+          "start": 2.1,
+          "end": 3.719,
+          "text": "속박 인장 준비"
+        },
+        {
+          "start": 3.719,
+          "end": 4.408,
+          "text": "회전하며 끌어모으기"
+        },
+        {
+          "start": 4.408,
+          "end": 5.065,
+          "text": "날개 도약"
+        },
+        {
+          "start": 5.065,
+          "end": 7.265,
+          "text": "인장 적중 시 치유"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "crusader/icons/job14_4.png",
+      "mp4": "crusader/skills/skill-5.mp4",
+      "webm": "crusader/skills/skill-5.webm",
+      "poster": "crusader/skills/skill-5.jpg",
+      "captions": "crusader/skills/skill-5.vtt",
+      "chapters": "crusader/skills/skill-5.chapters.vtt",
+      "posterTime": 5.345000000000001,
+      "start": 63.5,
+      "end": 79.95
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "v6-original-gameplay-new-v7-hud",
+    "sourceJarSha256": "f6798bb611cd0e185f4df72cc0f5515df38d26bf352a19792296fb9f96ef9f86",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd"
+  },
+  "sourceVideoSha256": "007ae8b5d2100fbfb03511fe3ef95e727900cefe548eb11899b82f4a99be0ee4",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "심판 중갑 브루저",
+  "primaryStats": [
+    "STR",
+    "VIT"
+  ],
+  "builds": [
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "주력",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "보조",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "선택",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    },
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "선택",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "선택",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    }
+  ],
+  "tip": "기본·스킬 네 번 사용으로 회복 오라. 창 적중으로 속박의 인장 성립 → 궁극기 착지 적중 시 아군 회복. 착지는 맞은 적을 띄우며 천상의 방패는 시간제 무피해 보호다.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "reference_crusader_cast",
+      "label": "시전",
+      "variants": [
+        "crusader/sfx/crusader_cast_1.ogg",
+        "crusader/sfx/crusader_cast_2.ogg",
+        "crusader/sfx/crusader_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "hit",
+      "event": "reference_crusader_hit",
+      "label": "적중",
+      "variants": [
+        "crusader/sfx/crusader_hit_1.ogg",
+        "crusader/sfx/crusader_hit_2.ogg",
+        "crusader/sfx/crusader_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "ultimate",
+      "event": "reference_crusader_ultimate",
+      "label": "궁극기",
+      "variants": [
+        "crusader/sfx/crusader_ultimate_1.ogg",
+        "crusader/sfx/crusader_ultimate_2.ogg",
+        "crusader/sfx/crusader_ultimate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_crusader_buff_activate",
+      "label": "패시브 발동",
+      "variants": [
+        "crusader/sfx/reference_crusader_buff_activate_1.ogg",
+        "crusader/sfx/reference_crusader_buff_activate_2.ogg",
+        "crusader/sfx/reference_crusader_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_crusader_buff_ready",
+      "label": "패시브 준비",
+      "variants": [
+        "crusader/sfx/reference_crusader_buff_ready_1.ogg",
+        "crusader/sfx/reference_crusader_buff_ready_2.ogg",
+        "crusader/sfx/reference_crusader_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_crusader_buff_consume",
+      "label": "패시브 소모",
+      "variants": [
+        "crusader/sfx/reference_crusader_buff_consume_1.ogg",
+        "crusader/sfx/reference_crusader_buff_consume_2.ogg",
+        "crusader/sfx/reference_crusader_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "reference_crusader_swing",
+      "label": "기본 공격",
+      "variants": [
+        "crusader/sfx/crusader_swing_1.ogg",
+        "crusader/sfx/crusader_swing_2.ogg",
+        "crusader/sfx/crusader_swing_3.ogg"
+      ]
+    },
+    {
+      "id": "loop",
+      "event": "reference_crusader_loop",
+      "label": "지속 효과",
+      "variants": [
+        "crusader/sfx/crusader_loop_1.ogg",
+        "crusader/sfx/crusader_loop_2.ogg",
+        "crusader/sfx/crusader_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "pillar",
+      "event": "reference_crusader_pillar",
+      "label": "망치 균열",
+      "variants": [
+        "crusader/sfx/crusader_pillar_1.ogg",
+        "crusader/sfx/crusader_pillar_2.ogg",
+        "crusader/sfx/crusader_pillar_3.ogg"
+      ]
+    },
+    {
+      "id": "barrier",
+      "event": "reference_crusader_barrier",
+      "label": "보호막",
+      "variants": [
+        "crusader/sfx/crusader_barrier_1.ogg",
+        "crusader/sfx/crusader_barrier_2.ogg",
+        "crusader/sfx/crusader_barrier_3.ogg"
+      ]
+    },
+    {
+      "id": "landing",
+      "event": "reference_crusader_landing",
+      "label": "착지",
+      "variants": [
+        "crusader/sfx/crusader_landing_1.ogg",
+        "crusader/sfx/crusader_landing_2.ogg",
+        "crusader/sfx/crusader_landing_3.ogg"
+      ]
+    },
+    {
+      "id": "seal_launch",
+      "event": "reference_crusader_seal_launch",
+      "label": "인장 발사",
+      "variants": [
+        "crusader/sfx/crusader_seal_launch_1.ogg",
+        "crusader/sfx/crusader_seal_launch_2.ogg",
+        "crusader/sfx/crusader_seal_launch_3.ogg"
+      ]
+    },
+    {
+      "id": "seal_lock",
+      "event": "reference_crusader_seal_lock",
+      "label": "인장 속박",
+      "variants": [
+        "crusader/sfx/crusader_seal_lock_1.ogg",
+        "crusader/sfx/crusader_seal_lock_2.ogg",
+        "crusader/sfx/crusader_seal_lock_3.ogg"
+      ]
+    },
+    {
+      "id": "last_stand_charge",
+      "event": "reference_crusader_last_stand_charge",
+      "label": "최후의 항전 충전",
+      "variants": [
+        "crusader/sfx/crusader_last_stand_charge_1.ogg",
+        "crusader/sfx/crusader_last_stand_charge_2.ogg",
+        "crusader/sfx/crusader_last_stand_charge_3.ogg"
+      ]
+    },
+    {
+      "id": "heal",
+      "event": "reference_crusader_heal",
+      "label": "회복",
+      "variants": [
+        "crusader/sfx/crusader_heal_1.ogg",
+        "crusader/sfx/crusader_heal_2.ogg",
+        "crusader/sfx/crusader_heal_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_crusader_buff_end",
+      "label": "패시브 종료",
+      "variants": [
+        "crusader/sfx/reference_crusader_buff_end_1.ogg",
+        "crusader/sfx/reference_crusader_buff_end_2.ogg",
+        "crusader/sfx/reference_crusader_buff_end_3.ogg"
+      ]
+    }
+  ],
+  "shortRole": "중갑 브루저"
+}

@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 7,
+  "id": "arsenal",
+  "jobId": 3,
+  "family": "궁수",
+  "name": "레인저",
+  "accent": "#e99fd1",
+  "role": "여러 무기를 바꿔 쓰며 원거리에서 압박합니다. 칼날을 재배치하거나 포대를 고정해 공격하고, 공중에서 펼친 칼날꽃으로 넓은 범위를 마무리합니다.",
+  "duration": 79.9,
+  "mp4": "arsenal/overview.mp4",
+  "webm": "arsenal/overview.webm",
+  "poster": "arsenal/poster.jpg",
+  "captions": "arsenal/captions.vtt",
+  "chapters": "arsenal/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "병기 연계",
+      "help": "뒤로 빠지며 두 칼날을 모아 쏘고, 돌아오는 차크람을 던집니다. 다시 후퇴하며 세 발을 연사한 뒤 긴 관통 창으로 마무리합니다. 포대 고정 중에는 기본 공격이 포격으로 바뀝니다.",
+      "conditions": [
+        "봉쇄 포대 중에는 이 연계 대신 기본 입력으로 포격합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "제어",
+        "관통"
+      ],
+      "stages": [
+        {
+          "start": 0.956,
+          "end": 1.915,
+          "text": "쌍칼날"
+        },
+        {
+          "start": 1.915,
+          "end": 2.913,
+          "text": "돌아오는 차크람"
+        },
+        {
+          "start": 2.913,
+          "end": 3.937,
+          "text": "세 발 연사"
+        },
+        {
+          "start": 3.937,
+          "end": 4.962,
+          "text": "관통 창"
+        },
+        {
+          "start": 4.962,
+          "end": 7.162,
+          "text": "쌍칼날"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "arsenal/icons/basic.png",
+      "mp4": "arsenal/skills/basic.mp4",
+      "webm": "arsenal/skills/basic.webm",
+      "poster": "arsenal/skills/basic.jpg",
+      "captions": "arsenal/skills/basic.vtt",
+      "chapters": "arsenal/skills/basic.chapters.vtt",
+      "posterTime": 3.1929999999999996,
+      "start": 0,
+      "end": 10.4
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "병기 숙련",
+      "help": "이동 속도와 도약이 강화됩니다. 이동하며 무기들의 사거리를 활용해 거리를 조절합니다.",
+      "conditions": [
+        "이동하거나 도약할 때 효과를 활용합니다."
+      ],
+      "duration": 11.45,
+      "tags": [
+        "이동"
+      ],
+      "stages": [
+        {
+          "start": 1.011,
+          "end": 2.674,
+          "text": "이동 강화 · 첫 발걸음"
+        },
+        {
+          "start": 2.674,
+          "end": 4.874,
+          "text": "이동 중 특성 효과"
+        },
+        {
+          "start": 6.5,
+          "end": 8.7,
+          "text": "이동 강화 · 첫 발걸음"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "arsenal/icons/passive.png",
+      "mp4": "arsenal/skills/passive.mp4",
+      "webm": "arsenal/skills/passive.webm",
+      "poster": "arsenal/skills/passive.jpg",
+      "captions": "arsenal/skills/passive.vtt",
+      "chapters": "arsenal/skills/passive.chapters.vtt",
+      "posterTime": 2.9539999999999997,
+      "start": 10.4,
+      "end": 21.85
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "교차검",
+      "help": "검을 조준점으로 날려 남깁니다. 다음 교차검을 쓰면 이전 검도 새 위치로 이동하며 경로를 관통하고, 도착 후 네 번 벤 뒤 사라집니다.",
+      "conditions": [
+        "새 검은 최대 8초 동안 남습니다.",
+        "벽에 막히면 검이 의도한 지점까지 도달하지 못합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "관통"
+      ],
+      "stages": [
+        {
+          "start": 0.132,
+          "end": 0.866,
+          "text": "고정 훈련 표적 시연"
+        },
+        {
+          "start": 0.866,
+          "end": 1.187,
+          "text": "교차검 사용"
+        },
+        {
+          "start": 1.187,
+          "end": 1.612,
+          "text": "검 이동"
+        },
+        {
+          "start": 1.612,
+          "end": 3.812,
+          "text": "검 배치 완료"
+        },
+        {
+          "start": 6.661,
+          "end": 6.999,
+          "text": "교차검 사용"
+        },
+        {
+          "start": 6.999,
+          "end": 7.408,
+          "text": "검 이동"
+        },
+        {
+          "start": 7.408,
+          "end": 7.806,
+          "text": "검 이동"
+        },
+        {
+          "start": 7.806,
+          "end": 7.973,
+          "text": "재호출 참격 1/4 적중"
+        },
+        {
+          "start": 7.973,
+          "end": 8.202,
+          "text": "재호출 참격 2/4 적중"
+        },
+        {
+          "start": 8.202,
+          "end": 8.372,
+          "text": "재호출 참격 3/4 적중"
+        },
+        {
+          "start": 8.372,
+          "end": 10.4,
+          "text": "재호출 참격 4/4 적중"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 5초",
+      "icon": "arsenal/icons/job3_0.png",
+      "mp4": "arsenal/skills/skill-1.mp4",
+      "webm": "arsenal/skills/skill-1.webm",
+      "poster": "arsenal/skills/skill-1.jpg",
+      "captions": "arsenal/skills/skill-1.vtt",
+      "chapters": "arsenal/skills/skill-1.chapters.vtt",
+      "posterTime": 7.279,
+      "start": 21.85,
+      "end": 32.25
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "봉쇄 포대",
+      "help": "제자리에 포대를 고정합니다. 고정 중 기본 공격을 누르면 적을 관통하는 포격을 쏘며, 같은 스킬 키를 다시 누르면 고정을 해제합니다.",
+      "conditions": [
+        "포대가 고정된 동안 이동과 다른 스킬 사용이 제한됩니다.",
+        "유지시간이 끝나면 자동으로 고정이 풀립니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "관통"
+      ],
+      "stages": [
+        {
+          "start": 0.9,
+          "end": 1.314,
+          "text": "봉쇄 포대 사용"
+        },
+        {
+          "start": 1.314,
+          "end": 2.706,
+          "text": "포대 고정"
+        },
+        {
+          "start": 2.706,
+          "end": 4.906,
+          "text": "기본 공격으로 포격"
+        },
+        {
+          "start": 8.158,
+          "end": 10.358,
+          "text": "봉쇄 포대 사용"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 18초",
+      "icon": "arsenal/icons/job3_1.png",
+      "mp4": "arsenal/skills/skill-2.mp4",
+      "webm": "arsenal/skills/skill-2.webm",
+      "poster": "arsenal/skills/skill-2.jpg",
+      "captions": "arsenal/skills/skill-2.vtt",
+      "chapters": "arsenal/skills/skill-2.chapters.vtt",
+      "posterTime": 2.9859999999999998,
+      "start": 32.25,
+      "end": 42.65
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "차크람 회오리",
+      "help": "두 차크람을 몸 주위로 회전시켜 가까운 적을 벤 뒤 전방으로 날립니다.",
+      "conditions": [
+        "지정한 스킬 키를 사용합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "공격"
+      ],
+      "stages": [
+        {
+          "start": 0.905,
+          "end": 1.126,
+          "text": "차크람 회오리 사용"
+        },
+        {
+          "start": 1.126,
+          "end": 2.629,
+          "text": "두 차크람 전개"
+        },
+        {
+          "start": 2.629,
+          "end": 4.829,
+          "text": "전방 발사"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 10초",
+      "icon": "arsenal/icons/job3_2.png",
+      "mp4": "arsenal/skills/skill-3.mp4",
+      "webm": "arsenal/skills/skill-3.webm",
+      "poster": "arsenal/skills/skill-3.jpg",
+      "captions": "arsenal/skills/skill-3.vtt",
+      "chapters": "arsenal/skills/skill-3.chapters.vtt",
+      "posterTime": 1.406,
+      "start": 42.65,
+      "end": 53.05
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "명중 연사",
+      "help": "열 발을 빠르게 쏜 뒤 뒤로 도약합니다. 이어 조준점 주변으로 세 발의 폭발 화살을 내려꽂습니다.",
+      "conditions": [
+        "지정한 스킬 키를 사용합니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "이동",
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.912,
+          "end": 1.493,
+          "text": "명중 연사 사용"
+        },
+        {
+          "start": 1.493,
+          "end": 2.824,
+          "text": "빠른 화살 연사"
+        },
+        {
+          "start": 2.824,
+          "end": 2.991,
+          "text": "후속 낙하 화살"
+        },
+        {
+          "start": 2.991,
+          "end": 5.191,
+          "text": "낙하 화살 접촉 폭발"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 15초",
+      "icon": "arsenal/icons/job3_3.png",
+      "mp4": "arsenal/skills/skill-4.mp4",
+      "webm": "arsenal/skills/skill-4.webm",
+      "poster": "arsenal/skills/skill-4.jpg",
+      "captions": "arsenal/skills/skill-4.vtt",
+      "chapters": "arsenal/skills/skill-4.chapters.vtt",
+      "posterTime": 3.104,
+      "start": 53.05,
+      "end": 63.5
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "병기의 종말",
+      "help": "공중에서 칼날꽃을 펼치고 전방으로 사격합니다. 흩어진 칼날은 넓은 구역에 멈췄다가 차례로 떨어져 폭발하며 일반 적을 제어합니다.",
+      "conditions": [
+        "벽이나 천장이 있으면 공중 이동이 제한됩니다."
+      ],
+      "duration": 16.4,
+      "tags": [
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.9,
+          "end": 2.358,
+          "text": "병기의 종말 사용"
+        },
+        {
+          "start": 2.358,
+          "end": 3.024,
+          "text": "공중 칼날꽃"
+        },
+        {
+          "start": 3.024,
+          "end": 5.224,
+          "text": "칼날 발사"
+        },
+        {
+          "start": 5.383,
+          "end": 6.561,
+          "text": "칼날 확산 · 정지"
+        },
+        {
+          "start": 6.561,
+          "end": 8.761,
+          "text": "칼날 발사"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "arsenal/icons/job3_4.png",
+      "mp4": "arsenal/skills/skill-5.mp4",
+      "webm": "arsenal/skills/skill-5.webm",
+      "poster": "arsenal/skills/skill-5.jpg",
+      "captions": "arsenal/skills/skill-5.vtt",
+      "chapters": "arsenal/skills/skill-5.chapters.vtt",
+      "posterTime": 5.663,
+      "start": 63.5,
+      "end": 79.9
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "v6-original-gameplay-new-v7-hud",
+    "sourceJarSha256": "f6798bb611cd0e185f4df72cc0f5515df38d26bf352a19792296fb9f96ef9f86",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd"
+  },
+  "sourceVideoSha256": "f44e42c9b09b5e349dc62816c0a0714fce11a4cf70783d83e35adc5bbb3d64f0",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "무기고 전개 원거리",
+  "primaryStats": [
+    "DEX",
+    "INT"
+  ],
+  "builds": [
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "주력",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    },
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "보조",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    },
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "선택",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "선택",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "선택",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    }
+  ],
+  "tip": "교차검 재배치로 기존 검 회수·연속 절삭. 봉쇄 포대는 고정 중 기본 공격을 관통 포격으로 바꾼다. 궁극기는 공중 사격 → 분산 부유 → 칼날 낙하.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "reference_marksman_cast",
+      "label": "시전",
+      "variants": [
+        "arsenal/sfx/marksman_cast_1.ogg",
+        "arsenal/sfx/marksman_cast_2.ogg",
+        "arsenal/sfx/marksman_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "hit",
+      "event": "reference_marksman_hit",
+      "label": "적중",
+      "variants": [
+        "arsenal/sfx/marksman_hit_1.ogg",
+        "arsenal/sfx/marksman_hit_2.ogg",
+        "arsenal/sfx/marksman_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "ultimate",
+      "event": "reference_marksman_ultimate",
+      "label": "궁극기",
+      "variants": [
+        "arsenal/sfx/marksman_ultimate_1.ogg",
+        "arsenal/sfx/marksman_ultimate_2.ogg",
+        "arsenal/sfx/marksman_ultimate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_marksman_buff_activate",
+      "label": "패시브 발동",
+      "variants": [
+        "arsenal/sfx/reference_marksman_buff_activate_1.ogg",
+        "arsenal/sfx/reference_marksman_buff_activate_2.ogg",
+        "arsenal/sfx/reference_marksman_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_marksman_buff_ready",
+      "label": "패시브 준비",
+      "variants": [
+        "arsenal/sfx/reference_marksman_buff_ready_1.ogg",
+        "arsenal/sfx/reference_marksman_buff_ready_2.ogg",
+        "arsenal/sfx/reference_marksman_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_marksman_buff_consume",
+      "label": "패시브 소모",
+      "variants": [
+        "arsenal/sfx/reference_marksman_buff_consume_1.ogg",
+        "arsenal/sfx/reference_marksman_buff_consume_2.ogg",
+        "arsenal/sfx/reference_marksman_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "sprint_start",
+      "event": "reference_marksman_sprint_start",
+      "label": "질주 첫걸음",
+      "variants": [
+        "arsenal/sfx/reference_marksman_sprint_start_1.ogg",
+        "arsenal/sfx/reference_marksman_sprint_start_2.ogg",
+        "arsenal/sfx/reference_marksman_sprint_start_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "reference_marksman_swing",
+      "label": "기본 공격",
+      "variants": [
+        "arsenal/sfx/marksman_swing_1.ogg",
+        "arsenal/sfx/marksman_swing_2.ogg",
+        "arsenal/sfx/marksman_swing_3.ogg"
+      ]
+    },
+    {
+      "id": "loop",
+      "event": "reference_marksman_loop",
+      "label": "지속 효과",
+      "variants": [
+        "arsenal/sfx/marksman_loop_1.ogg",
+        "arsenal/sfx/marksman_loop_2.ogg",
+        "arsenal/sfx/marksman_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "pulse",
+      "event": "reference_marksman_pulse",
+      "label": "포격 파동",
+      "variants": [
+        "arsenal/sfx/marksman_pulse_1.ogg",
+        "arsenal/sfx/marksman_pulse_2.ogg",
+        "arsenal/sfx/marksman_pulse_3.ogg"
+      ]
+    },
+    {
+      "id": "detonation",
+      "event": "reference_marksman_detonation",
+      "label": "병기 폭발",
+      "variants": [
+        "arsenal/sfx/marksman_detonation_1.ogg",
+        "arsenal/sfx/marksman_detonation_2.ogg",
+        "arsenal/sfx/marksman_detonation_3.ogg"
+      ]
+    },
+    {
+      "id": "blade_orbit",
+      "event": "reference_marksman_blade_orbit",
+      "label": "칼날 공전",
+      "variants": [
+        "arsenal/sfx/marksman_blade_orbit_1.ogg",
+        "arsenal/sfx/marksman_blade_orbit_2.ogg",
+        "arsenal/sfx/marksman_blade_orbit_3.ogg"
+      ]
+    },
+    {
+      "id": "blade_descent",
+      "event": "reference_marksman_blade_descent",
+      "label": "칼날 낙하",
+      "variants": [
+        "arsenal/sfx/marksman_blade_descent_1.ogg",
+        "arsenal/sfx/marksman_blade_descent_2.ogg",
+        "arsenal/sfx/marksman_blade_descent_3.ogg"
+      ]
+    },
+    {
+      "id": "blade_deploy",
+      "event": "reference_marksman_blade_deploy",
+      "label": "칼날 전개",
+      "variants": [
+        "arsenal/sfx/marksman_blade_deploy_1.ogg",
+        "arsenal/sfx/marksman_blade_deploy_2.ogg",
+        "arsenal/sfx/marksman_blade_deploy_3.ogg"
+      ]
+    },
+    {
+      "id": "blade_lock",
+      "event": "reference_marksman_blade_lock",
+      "label": "칼날 고정",
+      "variants": [
+        "arsenal/sfx/marksman_blade_lock_1.ogg",
+        "arsenal/sfx/marksman_blade_lock_2.ogg",
+        "arsenal/sfx/marksman_blade_lock_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_marksman_buff_end",
+      "label": "패시브 종료",
+      "variants": [
+        "arsenal/sfx/reference_marksman_buff_end_1.ogg",
+        "arsenal/sfx/reference_marksman_buff_end_2.ogg",
+        "arsenal/sfx/reference_marksman_buff_end_3.ogg"
+      ]
+    }
+  ],
+  "shortRole": "무기고 원거리"
+}

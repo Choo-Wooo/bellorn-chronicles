@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 7,
+  "id": "elementalist",
+  "jobId": 5,
+  "family": "마법사",
+  "name": "소서러",
+  "accent": "#8ecfeb",
+  "role": "화염과 번개로 공격하고 얼음으로 적을 묶거나 끌어모읍니다. 감옥을 유지할지 바로 깨뜨릴지 선택하며 마나 장벽으로 공격 기회를 확보합니다.",
+  "duration": 80.05,
+  "mp4": "elementalist/overview.mp4",
+  "webm": "elementalist/overview.webm",
+  "poster": "elementalist/poster.jpg",
+  "captions": "elementalist/captions.vtt",
+  "chapters": "elementalist/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "마법 연계",
+      "help": "화염탄 두 발로 적을 태운 뒤 뒤로 점멸하며 얼음 가시를 날려 느리게 합니다. 네 번째 기본 공격은 번개를 내려 일반 적을 제어합니다.",
+      "conditions": [
+        "좌클릭으로 기본 공격을 시작합니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "공격"
+      ],
+      "stages": [
+        {
+          "start": 0.969,
+          "end": 1.955,
+          "text": "화염탄"
+        },
+        {
+          "start": 1.955,
+          "end": 2.959,
+          "text": "두 번째 화염탄"
+        },
+        {
+          "start": 2.959,
+          "end": 3.942,
+          "text": "후퇴 · 얼음 가시"
+        },
+        {
+          "start": 3.942,
+          "end": 4.961,
+          "text": "번개 강타"
+        },
+        {
+          "start": 4.961,
+          "end": 7.161,
+          "text": "화염탄"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "elementalist/icons/basic.png",
+      "mp4": "elementalist/skills/basic.mp4",
+      "webm": "elementalist/skills/basic.webm",
+      "poster": "elementalist/skills/basic.jpg",
+      "captions": "elementalist/skills/basic.vtt",
+      "chapters": "elementalist/skills/basic.chapters.vtt",
+      "posterTime": 2.2350000000000003,
+      "start": 0,
+      "end": 10.45
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "마나 장벽",
+      "help": "일정 시간마다 다음 한 번의 공격을 막는 장벽이 생깁니다. 막으면 장벽이 소모되고, 재충전되면 푸른 빛이 다시 모입니다.",
+      "conditions": [
+        "방어 횟수가 남아 있을 때만 피해를 막습니다."
+      ],
+      "duration": 11.45,
+      "tags": [
+        "방어"
+      ],
+      "stages": [
+        {
+          "start": 0.91,
+          "end": 2.328,
+          "text": "장벽 충전"
+        },
+        {
+          "start": 2.328,
+          "end": 4.528,
+          "text": "공격을 막아 보호막 소모"
+        },
+        {
+          "start": 7.859,
+          "end": 10.059,
+          "text": "장벽 충전"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "elementalist/icons/passive.png",
+      "mp4": "elementalist/skills/passive.mp4",
+      "webm": "elementalist/skills/passive.webm",
+      "poster": "elementalist/skills/passive.jpg",
+      "captions": "elementalist/skills/passive.vtt",
+      "chapters": "elementalist/skills/passive.chapters.vtt",
+      "posterTime": 8.139,
+      "start": 10.45,
+      "end": 21.9
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "순간이동 강타",
+      "help": "앞쪽의 안전한 위치로 순간이동하고 도착점에 번개를 터뜨립니다. 맞힌 일반 적은 잠시 움직임이 봉쇄됩니다.",
+      "conditions": [
+        "벽을 뚫거나 설 수 없는 위치로 이동하지 않습니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "이동",
+        "제어"
+      ],
+      "stages": [
+        {
+          "start": 1.027,
+          "end": 3.227,
+          "text": "도착 번개"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 8초",
+      "icon": "elementalist/icons/job5_0.png",
+      "mp4": "elementalist/skills/skill-1.mp4",
+      "webm": "elementalist/skills/skill-1.webm",
+      "poster": "elementalist/skills/skill-1.jpg",
+      "captions": "elementalist/skills/skill-1.vtt",
+      "chapters": "elementalist/skills/skill-1.chapters.vtt",
+      "posterTime": 1.307,
+      "start": 21.9,
+      "end": 32.3
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "화염 포화",
+      "help": "여섯 화염탄을 차례로 발사한 뒤 큰 화염 구체에 힘을 모아 세 발로 퍼뜨립니다. 화염탄에 맞은 적은 불타며 접촉 지점에 폭발이 일어납니다.",
+      "conditions": [
+        "전방으로 퍼지는 화염탄을 직접 맞혀야 연소가 적용됩니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.979,
+          "end": 1.606,
+          "text": "여섯 화염탄 준비"
+        },
+        {
+          "start": 1.606,
+          "end": 3.806,
+          "text": "차례로 발사"
+        },
+        {
+          "start": 3.926,
+          "end": 6.126,
+          "text": "강한 화염탄 산개"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 12초",
+      "icon": "elementalist/icons/job5_1.png",
+      "mp4": "elementalist/skills/skill-2.mp4",
+      "webm": "elementalist/skills/skill-2.webm",
+      "poster": "elementalist/skills/skill-2.jpg",
+      "captions": "elementalist/skills/skill-2.vtt",
+      "chapters": "elementalist/skills/skill-2.chapters.vtt",
+      "posterTime": 4.206,
+      "start": 32.3,
+      "end": 42.75
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "빙결 감옥",
+      "help": "조준점의 일반 적을 얼음으로 묶습니다. 유지시간이 끝나거나 갇힌 적이 후속 피해를 받으면 감옥이 깨지며 주변에 파편 피해를 줍니다.",
+      "conditions": [
+        "보스는 속박되지 않습니다.",
+        "다른 공격으로 일찍 깨뜨려 범위 피해를 연결할 수 있습니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "제어",
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.925,
+          "end": 1.422,
+          "text": "빙결 감옥 사용"
+        },
+        {
+          "start": 1.422,
+          "end": 3.027,
+          "text": "얼음 감옥 형성"
+        },
+        {
+          "start": 3.027,
+          "end": 5.227,
+          "text": "파편 폭발"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 13초",
+      "icon": "elementalist/icons/job5_2.png",
+      "mp4": "elementalist/skills/skill-3.mp4",
+      "webm": "elementalist/skills/skill-3.webm",
+      "poster": "elementalist/skills/skill-3.jpg",
+      "captions": "elementalist/skills/skill-3.vtt",
+      "chapters": "elementalist/skills/skill-3.chapters.vtt",
+      "posterTime": 1.702,
+      "start": 42.75,
+      "end": 53.2
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "우박 관통",
+      "help": "잠시 주변 적을 끌어모은 뒤 세 갈래 거대한 얼음 가시를 세웁니다. 가시는 차례로 전방에 발사되어 적을 관통합니다.",
+      "conditions": [
+        "전방 지면을 조준해야 합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "제어",
+        "관통"
+      ],
+      "stages": [
+        {
+          "start": 0.982,
+          "end": 2.707,
+          "text": "적을 끌어모으기"
+        },
+        {
+          "start": 2.707,
+          "end": 4.207,
+          "text": "세 갈래 얼음 형성"
+        },
+        {
+          "start": 4.207,
+          "end": 6.407,
+          "text": "차례로 관통 발사"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 14초",
+      "icon": "elementalist/icons/job5_3.png",
+      "mp4": "elementalist/skills/skill-4.mp4",
+      "webm": "elementalist/skills/skill-4.webm",
+      "poster": "elementalist/skills/skill-4.jpg",
+      "captions": "elementalist/skills/skill-4.vtt",
+      "chapters": "elementalist/skills/skill-4.chapters.vtt",
+      "posterTime": 4.487,
+      "start": 53.2,
+      "end": 63.6
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "천체 붕괴",
+      "help": "공중에서 운석을 모아 조준점으로 떨어뜨립니다. 착지 충격 뒤 십자 모양 불길이 남아 그 안의 적을 계속 태웁니다.",
+      "conditions": [
+        "지속 피해는 십자 불길 안에 적용됩니다.",
+        "바깥의 빛 고리 전체가 지속 피해 범위는 아닙니다."
+      ],
+      "duration": 16.45,
+      "tags": [
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.944,
+          "end": 2.42,
+          "text": "운석 형성"
+        },
+        {
+          "start": 2.42,
+          "end": 3.292,
+          "text": "조준점 낙하"
+        },
+        {
+          "start": 3.292,
+          "end": 5.492,
+          "text": "착지 충격"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "elementalist/icons/job5_4.png",
+      "mp4": "elementalist/skills/skill-5.mp4",
+      "webm": "elementalist/skills/skill-5.webm",
+      "poster": "elementalist/skills/skill-5.jpg",
+      "captions": "elementalist/skills/skill-5.vtt",
+      "chapters": "elementalist/skills/skill-5.chapters.vtt",
+      "posterTime": 3.572,
+      "start": 63.6,
+      "end": 80.05
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "v6-original-gameplay-new-v7-hud",
+    "sourceJarSha256": "f6798bb611cd0e185f4df72cc0f5515df38d26bf352a19792296fb9f96ef9f86",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd"
+  },
+  "sourceVideoSha256": "2238bd6d98030c75e828293713343b61debf8aaf33f22393827ea5d8d790b112",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "3원소 마법 딜러",
+  "primaryStats": [
+    "INT",
+    "SPR"
+  ],
+  "builds": [
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "주력",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "보조",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    },
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "선택",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "선택",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "선택",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    }
+  ],
+  "tip": "화염 연소 → 얼음 둔화 → 번개. 감옥은 시간이 끝나거나 후속 피해를 받으면 파괴된다. 점멸 도착 타격은 짧은 기절, 패시브 장벽은 한 번 방어 후 재충전한다.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "reference_elementalist_cast",
+      "label": "시전",
+      "variants": [
+        "elementalist/sfx/elementalist_cast_1.ogg",
+        "elementalist/sfx/elementalist_cast_2.ogg",
+        "elementalist/sfx/elementalist_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "hit",
+      "event": "reference_elementalist_hit",
+      "label": "적중",
+      "variants": [
+        "elementalist/sfx/elementalist_hit_1.ogg",
+        "elementalist/sfx/elementalist_hit_2.ogg",
+        "elementalist/sfx/elementalist_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "ultimate",
+      "event": "reference_elementalist_ultimate",
+      "label": "궁극기",
+      "variants": [
+        "elementalist/sfx/elementalist_ultimate_1.ogg",
+        "elementalist/sfx/elementalist_ultimate_2.ogg",
+        "elementalist/sfx/elementalist_ultimate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_elementalist_buff_activate",
+      "label": "패시브 발동",
+      "variants": [
+        "elementalist/sfx/reference_elementalist_buff_activate_1.ogg",
+        "elementalist/sfx/reference_elementalist_buff_activate_2.ogg",
+        "elementalist/sfx/reference_elementalist_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_elementalist_buff_ready",
+      "label": "패시브 준비",
+      "variants": [
+        "elementalist/sfx/reference_elementalist_buff_ready_1.ogg",
+        "elementalist/sfx/reference_elementalist_buff_ready_2.ogg",
+        "elementalist/sfx/reference_elementalist_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_elementalist_buff_consume",
+      "label": "패시브 소모",
+      "variants": [
+        "elementalist/sfx/reference_elementalist_buff_consume_1.ogg",
+        "elementalist/sfx/reference_elementalist_buff_consume_2.ogg",
+        "elementalist/sfx/reference_elementalist_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "reference_elementalist_swing",
+      "label": "기본 공격",
+      "variants": [
+        "elementalist/sfx/elementalist_swing_1.ogg",
+        "elementalist/sfx/elementalist_swing_2.ogg",
+        "elementalist/sfx/elementalist_swing_3.ogg"
+      ]
+    },
+    {
+      "id": "loop",
+      "event": "reference_elementalist_loop",
+      "label": "지속 효과",
+      "variants": [
+        "elementalist/sfx/elementalist_loop_1.ogg",
+        "elementalist/sfx/elementalist_loop_2.ogg",
+        "elementalist/sfx/elementalist_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "fire_loop",
+      "event": "reference_elementalist_fire_loop",
+      "label": "불길 지속",
+      "variants": [
+        "elementalist/sfx/elementalist_fire_loop_1.ogg",
+        "elementalist/sfx/elementalist_fire_loop_2.ogg",
+        "elementalist/sfx/elementalist_fire_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "ice_break",
+      "event": "reference_elementalist_ice_break",
+      "label": "빙결 파괴",
+      "variants": [
+        "elementalist/sfx/elementalist_ice_break_1.ogg",
+        "elementalist/sfx/elementalist_ice_break_2.ogg",
+        "elementalist/sfx/elementalist_ice_break_3.ogg"
+      ]
+    },
+    {
+      "id": "meteor_slam",
+      "event": "reference_elementalist_meteor_slam",
+      "label": "운석 충돌",
+      "variants": [
+        "elementalist/sfx/elementalist_meteor_slam_1.ogg",
+        "elementalist/sfx/elementalist_meteor_slam_2.ogg",
+        "elementalist/sfx/elementalist_meteor_slam_3.ogg"
+      ]
+    },
+    {
+      "id": "hail_pull",
+      "event": "reference_elementalist_hail_pull",
+      "label": "우박 견인",
+      "variants": [
+        "elementalist/sfx/elementalist_hail_pull_1.ogg",
+        "elementalist/sfx/elementalist_hail_pull_2.ogg",
+        "elementalist/sfx/elementalist_hail_pull_3.ogg"
+      ]
+    },
+    {
+      "id": "hail_release",
+      "event": "reference_elementalist_hail_release",
+      "label": "우박 발사",
+      "variants": [
+        "elementalist/sfx/elementalist_hail_release_1.ogg",
+        "elementalist/sfx/elementalist_hail_release_2.ogg",
+        "elementalist/sfx/elementalist_hail_release_3.ogg"
+      ]
+    },
+    {
+      "id": "hail_form",
+      "event": "reference_elementalist_hail_form",
+      "label": "우박 응집",
+      "variants": [
+        "elementalist/sfx/elementalist_hail_form_1.ogg",
+        "elementalist/sfx/elementalist_hail_form_2.ogg",
+        "elementalist/sfx/elementalist_hail_form_3.ogg"
+      ]
+    },
+    {
+      "id": "fire_hit",
+      "event": "reference_elementalist_fire_hit",
+      "label": "화염 적중",
+      "variants": [
+        "elementalist/sfx/elementalist_fire_hit_1.ogg",
+        "elementalist/sfx/elementalist_fire_hit_2.ogg",
+        "elementalist/sfx/elementalist_fire_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "fire_cast",
+      "event": "reference_elementalist_fire_cast",
+      "label": "화염 시전",
+      "variants": [
+        "elementalist/sfx/elementalist_fire_cast_1.ogg",
+        "elementalist/sfx/elementalist_fire_cast_2.ogg",
+        "elementalist/sfx/elementalist_fire_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "fire_launch",
+      "event": "reference_elementalist_fire_launch",
+      "label": "화염 발사",
+      "variants": [
+        "elementalist/sfx/elementalist_fire_launch_1.ogg",
+        "elementalist/sfx/elementalist_fire_launch_2.ogg",
+        "elementalist/sfx/elementalist_fire_launch_3.ogg"
+      ]
+    },
+    {
+      "id": "ice_cast",
+      "event": "reference_elementalist_ice_cast",
+      "label": "냉기 시전",
+      "variants": [
+        "elementalist/sfx/elementalist_ice_cast_1.ogg",
+        "elementalist/sfx/elementalist_ice_cast_2.ogg",
+        "elementalist/sfx/elementalist_ice_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "ice_launch",
+      "event": "reference_elementalist_ice_launch",
+      "label": "냉기 발사",
+      "variants": [
+        "elementalist/sfx/elementalist_ice_launch_1.ogg",
+        "elementalist/sfx/elementalist_ice_launch_2.ogg",
+        "elementalist/sfx/elementalist_ice_launch_3.ogg"
+      ]
+    },
+    {
+      "id": "ice_hit",
+      "event": "reference_elementalist_ice_hit",
+      "label": "냉기 적중",
+      "variants": [
+        "elementalist/sfx/elementalist_ice_hit_1.ogg",
+        "elementalist/sfx/elementalist_ice_hit_2.ogg",
+        "elementalist/sfx/elementalist_ice_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "lightning_cast",
+      "event": "reference_elementalist_lightning_cast",
+      "label": "번개 시전",
+      "variants": [
+        "elementalist/sfx/elementalist_lightning_cast_1.ogg",
+        "elementalist/sfx/elementalist_lightning_cast_2.ogg",
+        "elementalist/sfx/elementalist_lightning_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "lightning_hit",
+      "event": "reference_elementalist_lightning_hit",
+      "label": "번개 적중",
+      "variants": [
+        "elementalist/sfx/elementalist_lightning_hit_1.ogg",
+        "elementalist/sfx/elementalist_lightning_hit_2.ogg",
+        "elementalist/sfx/elementalist_lightning_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "barrier",
+      "event": "reference_elementalist_barrier",
+      "label": "보호막",
+      "variants": [
+        "elementalist/sfx/elementalist_barrier_1.ogg",
+        "elementalist/sfx/elementalist_barrier_2.ogg",
+        "elementalist/sfx/elementalist_barrier_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_elementalist_buff_end",
+      "label": "패시브 종료",
+      "variants": [
+        "elementalist/sfx/reference_elementalist_buff_end_1.ogg",
+        "elementalist/sfx/reference_elementalist_buff_end_2.ogg",
+        "elementalist/sfx/reference_elementalist_buff_end_3.ogg"
+      ]
+    }
+  ],
+  "shortRole": "3원소 마법"
+}

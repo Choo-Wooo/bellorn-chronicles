@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101615">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>가구 도감 · 벨로른 연대기</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="assets/furniture.css">
+  <script defer src="assets/site-shell.js"></script>
+  <script defer src="data/furniture-data.js"></script>
+  <script defer src="assets/furniture.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%23101615%22 d=%22M0 0h32v32H0z%22/%3E%3Cpath fill=%22%23e5c38b%22 d=%22m16 3 11 7-2 12-9 7-9-7-2-12z%22/%3E%3Cpath fill=%22%23213730%22 d=%22m16 8 6 4-1 8-5 4-5-4-1-8z%22/%3E%3C/svg%3E"></head>
+<body data-page="furniture" id="top">
+  <div class="realm-banner"><div class="realm-wrap">
+    <div><p class="realm-over">Royal workshop / Furniture</p><h1>가구 도감</h1>
+    <p>벨로른 성의 가구 공방에서 만나는 가구를 돌려 보고, 집에 어울리는 크기와 배치를 살펴보세요.</p></div>
+    <span class="realm-stat">가구 1,310종</span>
+  </div></div>
+  <main class="furniture-layout realm-wrap">
+    <section class="f-library" aria-label="가구 검색과 목록">
+      <div class="f-library-head"><h2>가구 찾기</h2><output id="count" aria-live="polite">1,310종</output>
+        <button type="button" id="library-toggle" aria-controls="library-body" aria-expanded="false">목록 열기</button></div>
+      <div class="f-library-body" id="library-body">
+        <div class="f-filters">
+          <label class="f-search"><span class="f-sr">가구 검색</span><input type="search" id="search" placeholder="가구 이름 검색"></label>
+          <div class="f-tier" role="group" aria-label="가구 등급"><button type="button" data-tier="all">전체 등급</button><button type="button" data-tier="shop">일반</button><button type="button" data-tier="special">스페셜</button></div>
+          <div class="f-filter-grid">
+            <label>카테고리<select id="category"><option value="">모든 분류</option></select></label>
+            <label>방 테마<select id="itemTheme"><option value="">모든 테마</option></select></label>
+            <label>획득처<select id="obtain"><option value="">모든 획득처</option><option value="shop">공방 상점</option><option value="quest_gacha">장인 의뢰</option></select></label>
+            
+          </div>
+          <div class="f-sort"><label><span class="f-sr">정렬</span><select id="sort"><option value="name">이름순</option><option value="special">스페셜 우선</option><option value="high">가격 높은순</option><option value="low">가격 낮은순</option><option value="category">분류순</option></select></label><button type="button" id="reset-filters">필터 초기화</button></div>
+        </div>
+        <div class="f-list" id="list" aria-label="검색 결과"><div id="entries"></div></div>
+      </div>
+    </section>
+    <section class="f-viewer" aria-label="선택한 가구">
+      <div class="f-stage" id="stage" data-theme="dark">
+        <div class="f-stagebar"><span id="viewTag"></span><label><span class="f-sr">배경 테마</span><select id="theme"><option value="dark">다크 배경</option><option value="studio">스튜디오 배경</option><option value="light">밝은 배경</option></select></label></div>
+        <canvas id="scene" tabindex="0" aria-label="가구 3D 모형" aria-describedby="scene-help"></canvas>
+        <div id="status" role="status" hidden></div>
+        <div class="f-stagefoot"><span id="scene-help">드래그 회전 · 휠 확대 · Shift 드래그 이동</span><span id="scaleLabel">격자 한 칸 = 1블록</span></div>
+        <div class="f-toolbar"><div class="f-controls"><button id="turn" aria-pressed="false">자동 회전</button><button id="grid" aria-pressed="true">바닥 격자</button><button id="wire" aria-pressed="false">윤곽선</button></div>
+          <label><span class="f-sr">카메라 시점</span><select id="view"><option value="iso">아이소메트릭</option><option value="front">정면</option><option value="side">측면</option><option value="top">위에서 보기</option><option value="gui">소지품 시점</option></select></label></div>
+      </div>
+      <article id="info" class="f-info" aria-label="가구 상세 정보">
+        <p id="crumb"></p><h2 id="name" tabindex="-1"></h2><span id="badge" class="badge"></span>
+        <div class="f-property"><h3>획득처</h3><p id="source-note"></p></div>
+        <div class="f-property"><h3>배치 제안</h3><p id="placement"></p></div>
+        <div class="f-property"><h3>가구 크기</h3><p id="dimensions"></p><small>너비 × 높이 × 깊이 · 블록 환산</small></div>
+        
+      </article>
+    </section>
+  </main>
+</body></html>

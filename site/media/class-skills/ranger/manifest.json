@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 7,
+  "id": "ranger",
+  "jobId": 4,
+  "family": "궁수",
+  "name": "호크아이",
+  "accent": "#f6c05b",
+  "role": "뒤로 빠지며 사격하고 조준을 모아 강한 관통 화살을 쏩니다. 첫 적중의 기습 피해와 전방을 훑는 화살비로 적의 접근을 제어합니다.",
+  "duration": 80.05,
+  "mp4": "ranger/overview.mp4",
+  "webm": "ranger/overview.webm",
+  "poster": "ranger/poster.jpg",
+  "captions": "ranger/captions.vtt",
+  "chapters": "ranger/chapters.vtt",
+  "skills": [
+    {
+      "id": "basic",
+      "section": 0,
+      "slot": "basic",
+      "name": "폭발 사격",
+      "help": "처음 세 번은 직전 이동 방향으로 구르며 화살을 쏩니다. 멈춰 있었다면 뒤로 빠집니다. 네 번째에는 뛰어올라 강한 화살을 발사해 접촉 지점에 폭발을 일으킵니다.",
+      "conditions": [
+        "좌클릭으로 기본 공격을 시작합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "범위"
+      ],
+      "stages": [
+        {
+          "start": 0.957,
+          "end": 3.157,
+          "text": "구르며 사격"
+        },
+        {
+          "start": 3.922,
+          "end": 4.434,
+          "text": "도약 · 강한 화살"
+        },
+        {
+          "start": 4.434,
+          "end": 4.998,
+          "text": "강한 화살 접촉 폭발"
+        },
+        {
+          "start": 4.998,
+          "end": 7.198,
+          "text": "구르며 사격"
+        }
+      ],
+      "key": "좌클릭 기본",
+      "cooldown": "",
+      "icon": "ranger/icons/basic.png",
+      "mp4": "ranger/skills/basic.mp4",
+      "webm": "ranger/skills/basic.webm",
+      "poster": "ranger/skills/basic.jpg",
+      "captions": "ranger/skills/basic.vtt",
+      "chapters": "ranger/skills/basic.chapters.vtt",
+      "posterTime": 1.237,
+      "start": 0,
+      "end": 10.4
+    },
+    {
+      "id": "passive",
+      "section": 1,
+      "slot": "passive",
+      "name": "기습",
+      "help": "각 적을 처음 맞힐 때 더 큰 피해를 줍니다. 같은 적을 10초 동안 다시 맞히지 않으면 기습 효과를 다시 받을 수 있습니다.",
+      "conditions": [
+        "적마다 별도로 첫 적중을 판정합니다."
+      ],
+      "duration": 11.45,
+      "tags": [
+        "조건부"
+      ],
+      "stages": [
+        {
+          "start": 0.911,
+          "end": 1.12,
+          "text": "첫 대상 공격"
+        },
+        {
+          "start": 1.12,
+          "end": 2.915,
+          "text": "패시브 소모"
+        },
+        {
+          "start": 2.915,
+          "end": 4.912,
+          "text": "같은 대상 재공격"
+        },
+        {
+          "start": 4.912,
+          "end": 7.112,
+          "text": "다른 대상으로 조준 전환"
+        }
+      ],
+      "key": "패시브",
+      "cooldown": "",
+      "icon": "ranger/icons/passive.png",
+      "mp4": "ranger/skills/passive.mp4",
+      "webm": "ranger/skills/passive.webm",
+      "poster": "ranger/skills/passive.jpg",
+      "captions": "ranger/skills/passive.vtt",
+      "chapters": "ranger/skills/passive.chapters.vtt",
+      "posterTime": 2,
+      "start": 10.4,
+      "end": 21.85
+    },
+    {
+      "id": "skill-1",
+      "section": 2,
+      "slot": 0,
+      "name": "회피 사격",
+      "help": "뒤로 공중 회피하며 두 갈래 화살을 세 차례 발사합니다. 접근하는 적을 공격하면서 거리를 벌립니다.",
+      "conditions": [
+        "뒤가 막혀 있으면 회피 거리가 줄어듭니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "이동"
+      ],
+      "stages": [
+        {
+          "start": 0.988,
+          "end": 3.188,
+          "text": "후방 도약"
+        }
+      ],
+      "key": "Z",
+      "cooldown": "쿨타임 8초",
+      "icon": "ranger/icons/job4_0.png",
+      "mp4": "ranger/skills/skill-1.mp4",
+      "webm": "ranger/skills/skill-1.webm",
+      "poster": "ranger/skills/skill-1.jpg",
+      "captions": "ranger/skills/skill-1.vtt",
+      "chapters": "ranger/skills/skill-1.chapters.vtt",
+      "posterTime": 1.268,
+      "start": 21.85,
+      "end": 32.3
+    },
+    {
+      "id": "skill-2",
+      "section": 3,
+      "slot": 1,
+      "name": "화살 일제사격",
+      "help": "부채꼴 화살로 적을 밀어낸 뒤 잠시 힘을 모아 더 강한 부채꼴 사격을 이어갑니다. 후속 화살은 적을 더 멀리 밀어내고 잠시 멈춥니다.",
+      "conditions": [
+        "지정한 스킬 키를 사용합니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "공격"
+      ],
+      "stages": [
+        {
+          "start": 0.926,
+          "end": 2.234,
+          "text": "화살 일제사격 사용"
+        },
+        {
+          "start": 2.234,
+          "end": 4.434,
+          "text": "강한 후속 사격"
+        }
+      ],
+      "key": "X",
+      "cooldown": "쿨타임 11초",
+      "icon": "ranger/icons/job4_1.png",
+      "mp4": "ranger/skills/skill-2.mp4",
+      "webm": "ranger/skills/skill-2.webm",
+      "poster": "ranger/skills/skill-2.jpg",
+      "captions": "ranger/skills/skill-2.vtt",
+      "chapters": "ranger/skills/skill-2.chapters.vtt",
+      "posterTime": 2.5140000000000002,
+      "start": 32.3,
+      "end": 42.75
+    },
+    {
+      "id": "skill-3",
+      "section": 4,
+      "slot": 2,
+      "name": "관통 천공",
+      "help": "공중으로 도약한 뒤 전방의 긴 구역에 화살비를 차례로 내립니다. 화살은 경로에 겹친 적을 관통합니다.",
+      "conditions": [
+        "전방으로 이어지는 구역을 공격합니다.",
+        "막힌 지형은 화살 경로를 차단합니다."
+      ],
+      "duration": 10.4,
+      "tags": [
+        "이동",
+        "관통"
+      ],
+      "stages": [
+        {
+          "start": 0.929,
+          "end": 1.796,
+          "text": "상공 조준환"
+        },
+        {
+          "start": 1.796,
+          "end": 3.996,
+          "text": "전방 화살비"
+        }
+      ],
+      "key": "C",
+      "cooldown": "쿨타임 13초",
+      "icon": "ranger/icons/job4_2.png",
+      "mp4": "ranger/skills/skill-3.mp4",
+      "webm": "ranger/skills/skill-3.webm",
+      "poster": "ranger/skills/skill-3.jpg",
+      "captions": "ranger/skills/skill-3.vtt",
+      "chapters": "ranger/skills/skill-3.chapters.vtt",
+      "posterTime": 1.209,
+      "start": 42.75,
+      "end": 53.15
+    },
+    {
+      "id": "skill-4",
+      "section": 5,
+      "slot": 3,
+      "name": "속사",
+      "help": "다섯 발을 빠르게 쏜 뒤 잠시 힘을 모읍니다. 이어 세 발의 굵은 관통 화살로 전방의 적을 꿰뚫습니다.",
+      "conditions": [
+        "지정한 스킬 키를 사용합니다."
+      ],
+      "duration": 10.45,
+      "tags": [
+        "관통"
+      ],
+      "stages": [
+        {
+          "start": 0.912,
+          "end": 1.406,
+          "text": "속사 사용"
+        },
+        {
+          "start": 1.406,
+          "end": 2.049,
+          "text": "빠른 화살 발사"
+        },
+        {
+          "start": 2.049,
+          "end": 4.249,
+          "text": "강한 관통 화살 발사"
+        }
+      ],
+      "key": "G",
+      "cooldown": "쿨타임 12초",
+      "icon": "ranger/icons/job4_3.png",
+      "mp4": "ranger/skills/skill-4.mp4",
+      "webm": "ranger/skills/skill-4.webm",
+      "poster": "ranger/skills/skill-4.jpg",
+      "captions": "ranger/skills/skill-4.vtt",
+      "chapters": "ranger/skills/skill-4.chapters.vtt",
+      "posterTime": 1.686,
+      "start": 53.15,
+      "end": 63.6
+    },
+    {
+      "id": "skill-5",
+      "section": 6,
+      "slot": 4,
+      "name": "파괴의 화살",
+      "help": "힘을 집중해 매우 긴 화살을 발사합니다. 직선 경로의 여러 적을 관통하며 지면에 파열 흔적을 남깁니다.",
+      "conditions": [
+        "벽이 화살 경로를 막습니다.",
+        "지면 파편 자체가 별도의 지속 피해를 주지는 않습니다."
+      ],
+      "duration": 16.45,
+      "tags": [
+        "관통"
+      ],
+      "stages": [
+        {
+          "start": 0.953,
+          "end": 2.967,
+          "text": "집중 충전"
+        },
+        {
+          "start": 2.967,
+          "end": 5.167,
+          "text": "관통 · 지면 파열"
+        }
+      ],
+      "key": "B 궁극기",
+      "cooldown": "쿨타임 120초",
+      "icon": "ranger/icons/job4_4.png",
+      "mp4": "ranger/skills/skill-5.mp4",
+      "webm": "ranger/skills/skill-5.webm",
+      "poster": "ranger/skills/skill-5.jpg",
+      "captions": "ranger/skills/skill-5.vtt",
+      "chapters": "ranger/skills/skill-5.chapters.vtt",
+      "posterTime": 3.247,
+      "start": 63.6,
+      "end": 80.05
+    }
+  ],
+  "artifactProvenance": {
+    "mode": "v6-original-gameplay-new-v7-hud",
+    "sourceJarSha256": "f6798bb611cd0e185f4df72cc0f5515df38d26bf352a19792296fb9f96ef9f86",
+    "targetJarSha256": "93e4512975d8b4743a5f550e404d9c322d9a6dc6ce9acd2fe835cdea5d43eefd"
+  },
+  "sourceVideoSha256": "358180d9ff6a8ad5e0309593b003759d9a674a6fa63e15e6f10bb9a26fb635b1",
+  "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
+  "roleBadge": "정밀 저격 원거리",
+  "primaryStats": [
+    "DEX",
+    "STR"
+  ],
+  "builds": [
+    {
+      "stat": "DEX",
+      "label": "민첩",
+      "priority": "주력",
+      "text": "활과 민첩 무기의 위력, 공격 속도와 치명타 확률을 높입니다."
+    },
+    {
+      "stat": "STR",
+      "label": "힘",
+      "priority": "보조",
+      "text": "물리 공격의 위력과 방어구 관통에 투자합니다."
+    },
+    {
+      "stat": "VIT",
+      "label": "체력",
+      "priority": "선택",
+      "text": "최대 체력과 피해 감소를 확보합니다."
+    },
+    {
+      "stat": "INT",
+      "label": "마력",
+      "priority": "선택",
+      "text": "공격 주문과 비전 무기의 피해를 높입니다."
+    },
+    {
+      "stat": "SPR",
+      "label": "정신",
+      "priority": "선택",
+      "text": "회복과 보호막을 강화하고 자원 회복을 돕습니다."
+    }
+  ],
+  "tip": "이동 방향을 따라 구르며 기본 공격, 새 적 첫 타격 강화. 일제사격은 밀치기 후 강한 밀치기·기절, 속사는 5연사 후 관통 3발.",
+  "sfx": [
+    {
+      "id": "cast",
+      "event": "reference_ranger_cast",
+      "label": "시전",
+      "variants": [
+        "ranger/sfx/ranger_cast_1.ogg",
+        "ranger/sfx/ranger_cast_2.ogg",
+        "ranger/sfx/ranger_cast_3.ogg"
+      ]
+    },
+    {
+      "id": "hit",
+      "event": "reference_ranger_hit",
+      "label": "적중",
+      "variants": [
+        "ranger/sfx/ranger_hit_1.ogg",
+        "ranger/sfx/ranger_hit_2.ogg",
+        "ranger/sfx/ranger_hit_3.ogg"
+      ]
+    },
+    {
+      "id": "ultimate",
+      "event": "reference_ranger_ultimate",
+      "label": "궁극기",
+      "variants": [
+        "ranger/sfx/ranger_ultimate_1.ogg",
+        "ranger/sfx/ranger_ultimate_2.ogg",
+        "ranger/sfx/ranger_ultimate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_activate",
+      "event": "reference_ranger_buff_activate",
+      "label": "패시브 발동",
+      "variants": [
+        "ranger/sfx/reference_ranger_buff_activate_1.ogg",
+        "ranger/sfx/reference_ranger_buff_activate_2.ogg",
+        "ranger/sfx/reference_ranger_buff_activate_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_ready",
+      "event": "reference_ranger_buff_ready",
+      "label": "패시브 준비",
+      "variants": [
+        "ranger/sfx/reference_ranger_buff_ready_1.ogg",
+        "ranger/sfx/reference_ranger_buff_ready_2.ogg",
+        "ranger/sfx/reference_ranger_buff_ready_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_consume",
+      "event": "reference_ranger_buff_consume",
+      "label": "패시브 소모",
+      "variants": [
+        "ranger/sfx/reference_ranger_buff_consume_1.ogg",
+        "ranger/sfx/reference_ranger_buff_consume_2.ogg",
+        "ranger/sfx/reference_ranger_buff_consume_3.ogg"
+      ]
+    },
+    {
+      "id": "swing",
+      "event": "reference_ranger_swing",
+      "label": "기본 공격",
+      "variants": [
+        "ranger/sfx/ranger_swing_1.ogg",
+        "ranger/sfx/ranger_swing_2.ogg",
+        "ranger/sfx/ranger_swing_3.ogg"
+      ]
+    },
+    {
+      "id": "loop",
+      "event": "reference_ranger_loop",
+      "label": "지속 효과",
+      "variants": [
+        "ranger/sfx/ranger_loop_1.ogg",
+        "ranger/sfx/ranger_loop_2.ogg",
+        "ranger/sfx/ranger_loop_3.ogg"
+      ]
+    },
+    {
+      "id": "skyfall",
+      "event": "reference_ranger_skyfall",
+      "label": "화살비",
+      "variants": [
+        "ranger/sfx/ranger_skyfall_1.ogg",
+        "ranger/sfx/ranger_skyfall_2.ogg",
+        "ranger/sfx/ranger_skyfall_3.ogg"
+      ]
+    },
+    {
+      "id": "rupture",
+      "event": "reference_ranger_rupture",
+      "label": "파괴의 화살",
+      "variants": [
+        "ranger/sfx/ranger_rupture_1.ogg",
+        "ranger/sfx/ranger_rupture_2.ogg",
+        "ranger/sfx/ranger_rupture_3.ogg"
+      ]
+    },
+    {
+      "id": "rapid_light",
+      "event": "reference_ranger_rapid_light",
+      "label": "속사",
+      "variants": [
+        "ranger/sfx/ranger_rapid_light_1.ogg",
+        "ranger/sfx/ranger_rapid_light_2.ogg",
+        "ranger/sfx/ranger_rapid_light_3.ogg"
+      ]
+    },
+    {
+      "id": "rapid_pierce",
+      "event": "reference_ranger_rapid_pierce",
+      "label": "관통 속사",
+      "variants": [
+        "ranger/sfx/ranger_rapid_pierce_1.ogg",
+        "ranger/sfx/ranger_rapid_pierce_2.ogg",
+        "ranger/sfx/ranger_rapid_pierce_3.ogg"
+      ]
+    },
+    {
+      "id": "rupture_charge",
+      "event": "reference_ranger_rupture_charge",
+      "label": "파괴의 화살 충전",
+      "variants": [
+        "ranger/sfx/ranger_rupture_charge_1.ogg",
+        "ranger/sfx/ranger_rupture_charge_2.ogg",
+        "ranger/sfx/ranger_rupture_charge_3.ogg"
+      ]
+    },
+    {
+      "id": "leap",
+      "event": "reference_ranger_leap",
+      "label": "도약",
+      "variants": [
+        "ranger/sfx/ranger_leap_1.ogg",
+        "ranger/sfx/ranger_leap_2.ogg",
+        "ranger/sfx/ranger_leap_3.ogg"
+      ]
+    },
+    {
+      "id": "buff_end",
+      "event": "reference_ranger_buff_end",
+      "label": "패시브 종료",
+      "variants": [
+        "ranger/sfx/reference_ranger_buff_end_1.ogg",
+        "ranger/sfx/reference_ranger_buff_end_2.ogg",
+        "ranger/sfx/reference_ranger_buff_end_3.ogg"
+      ]
+    }
+  ],
+  "shortRole": "정밀 저격"
+}

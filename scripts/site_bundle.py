@@ -1,0 +1,183 @@
+"""Assemble the isolated web tree or validate a checkout without the source server."""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from cinematic import build, read_manifests, sha
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "site"
+TEXT = {".html", ".css", ".js", ".json", ".vtt", ".txt"}
+SKILL_PATH = "media/class-skills/"
+MOVED_STYLES = ("portal.css", "download.css")
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data: blob:; media-src 'self' blob: data:; "
+       "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%23101615%22 d=%22M0 0h32v32H0z%22/%3E%3Cpath fill=%22%23e5c38b%22 d=%22m16 3 11 7-2 12-9 7-9-7-2-12z%22/%3E%3Cpath fill=%22%23213730%22 d=%22m16 8 6 4-1 8-5 4-5-4-1-8z%22/%3E%3C/svg%3E">'
+POLICY = re.compile(r'<meta\s+http-equiv="Content-Security-Policy"[^>]*>', re.I)
+STYLE_URL = re.compile(r'url\(\s*(["\']?)(.*?)\1\s*\)', re.I)
+
+
+def prepare_text(path, text):
+    text = text.replace("../class-skill-previews-v7/", SKILL_PATH)
+    # Strip private build-machine directories from provenance, preserving filenames and credits.
+    if path.name in {"audio-credits.json", "armor-data.js"}:
+        text = re.sub(r'"/Users/[^"\r\n]+/([^/"\r\n]+)"', r'"\1"', text)
+    if path.suffix == ".html":
+        for name in MOVED_STYLES:
+            text = text.replace('href="assets/' + name + '"', 'href="' + name + '"')
+        tag = '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">'
+        if POLICY.search(text):
+            text = POLICY.sub(tag, text)
+        else:
+            text = text.replace("<head>", "<head>" + tag, 1)
+        text = text.replace("</head>", FAVICON + "</head>", 1)
+        if path.as_posix().endswith(SKILL_PATH + "index.html"):
+            text = text.replace("추추서버", "벨로른 연대기")
+    if path.name in MOVED_STYLES and path.parent == Path("."):
+        text = text.replace("../media/", "media/")
+    return text
+
+
+def install_tree(source, stage, prefix, skip_cinematic=False):
+    for current, dirs, files in os.walk(source, followlinks=True):
+        folder = Path(current)
+        rel = folder.relative_to(source)
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d not in {"tools", "__pycache__"}
+                   and not (skip_cinematic and rel / d == Path("media/cinematic"))]
+        for name in files:
+            if name.startswith(".") or name.endswith((".py", ".cjs", ".sh", ".pyc")):
+                continue
+            original = folder / name
+            relative = prefix / rel / name
+            if relative.parent == Path("assets") and name in MOVED_STYLES:
+                relative = Path(name)
+            target = stage / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists():
+                raise ValueError(f"Output collision: {relative}")
+            if original.suffix in TEXT:
+                target.write_text(prepare_text(relative, original.read_text()))
+            else:
+                shutil.copyfile(original, target)
+
+
+class References(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = []
+        self.csp = None
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        self.urls.extend(values[key] for key in ("src", "href", "poster", "action")
+                         if values.get(key))
+        if tag == "meta" and values.get("http-equiv", "").lower() == "content-security-policy":
+            self.csp = values.get("content")
+
+
+def check_url(root, page, url):
+    if url.startswith(("https://", "http://", "data:", "blob:", "#")):
+        return
+    parts = urlsplit(url)
+    if parts.scheme or parts.netloc or parts.path.startswith("/") or "\\" in parts.path:
+        raise ValueError(f"Non-portable URL in {page.relative_to(root)}: {url[:90]}")
+    if parts.path and not (page.parent / unquote(parts.path)).is_file():
+        raise FileNotFoundError(f"{page.relative_to(root)}: {url[:90]}")
+
+
+def validate(site):
+    pages = {"index", "classes", "weapons", "armor", "guide", "cp-calculator", "cosmetics",
+             "furniture", "download", "world"}
+    if not all((site / (name + ".html")).is_file() for name in pages) or not (site / ".nojekyll").is_file():
+        raise ValueError("Incomplete public site")
+    count = total = maximum = 0
+    for file in site.rglob("*"):
+        if file.is_symlink() or (file.name.startswith(".") and file.name != ".nojekyll"):
+            raise ValueError(f"Unexpected hidden file or symlink: {file}")
+        if not file.is_file():
+            continue
+        size = file.stat().st_size
+        total += size
+        maximum = max(maximum, size)
+        count += 1
+        if size >= 50_000_000 or file.stat().st_nlink != 1:
+            raise ValueError(f"File too large or has a shared inode: {file}")
+        if file.suffix not in TEXT:
+            continue
+        text = file.read_text()
+        if "../" in text or "/Users/" in text:
+            raise ValueError(f"Unresolved parent or local path: {file.relative_to(site)}")
+        if file.suffix == ".html":
+            refs = References()
+            refs.feed(text)
+            if refs.csp != CSP:
+                raise ValueError(f"Missing HTTPS content policy: {file}")
+            for url in refs.urls:
+                check_url(site, file, url)
+        elif file.suffix == ".css":
+            for _, url in STYLE_URL.findall(text):
+                check_url(site, file, url)
+    folder = site / "media/cinematic"
+    info, _, _, _ = read_manifests(folder)
+    rows = info["files"]
+    if {p.name for p in folder.iterdir()} != {r["relativePath"] for r in rows} | {"cinematic-manifest.json","cinematic-manifest.js"}:
+        raise ValueError("Cinematic inventory differs from the manifests")
+    for row in rows:
+        path = folder / row["relativePath"]
+        if path.stat().st_size != row["bytes"] or sha(path) != row["sha256"]:
+            raise ValueError(f"Streaming manifest mismatch: {path.name}")
+    if total >= 600_000_000:
+        raise ValueError("Site exceeds the 600 MB budget")
+    print(f"{count} files, {total:,} bytes, largest {maximum:,} bytes; "
+          f"{len(rows)} cinematic assets verified", flush=True)
+
+
+def synchronize(source):
+    portal = source / "official-site"
+    library = source / "class-skill-previews-v7"
+    if not (portal / "index.html").is_file() or not (library / "previews.json").is_file():
+        raise FileNotFoundError("Expected official-site and class-skill-previews-v7 under BELLORN_DIST")
+    if ROOT.is_relative_to(source) or source.is_relative_to(ROOT):
+        raise ValueError("Source and publishing repository must be separate")
+    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "bellorn-chronicles/encodes"
+    with tempfile.TemporaryDirectory(prefix=".sync-", dir=ROOT) as work:
+        stage = Path(work) / "site"
+        stage.mkdir()
+        install_tree(portal, stage, Path(), skip_cinematic=True)
+        install_tree(library, stage, Path(SKILL_PATH))
+        encoded = build(portal / "media/cinematic", stage / "media/cinematic", cache)
+        (stage / ".nojekyll").touch()
+        validate(stage)
+        old = Path(work) / "previous"
+        if PUBLIC.exists():
+            PUBLIC.rename(old)
+        try:
+            stage.rename(PUBLIC)
+        except BaseException:
+            if old.exists():
+                old.rename(PUBLIC)
+            raise
+    print(f"New video encodes: {encoded}", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--validate-only", action="store_true")
+    args = parser.parse_args()
+    if args.validate_only:
+        validate(PUBLIC)
+    else:
+        import fcntl
+        lock_path = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--absolute-git-dir"], text=True).strip()
+        with (Path(lock_path) / "bellorn-sync.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            default = ROOT.parent / "MineCraft_Server/dist"
+            synchronize(Path(os.environ.get("BELLORN_DIST", default)).resolve())
