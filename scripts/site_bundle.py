@@ -1,5 +1,6 @@
 """Assemble the isolated web tree or validate a checkout without the source server."""
 import argparse
+import filecmp
 import json
 import os
 import re
@@ -31,6 +32,10 @@ def prepare_text(path, text):
     if path.name in {"audio-credits.json", "armor-data.js"}:
         text = re.sub(r'"/Users/[^"\r\n]+/([^/"\r\n]+)"', r'"\1"', text)
     if path.suffix == ".html":
+        if path.name == "classes.html" or path.as_posix().endswith(SKILL_PATH + "index.html"):
+            # Metadata-only playback cancels the 206 response mid-stream in desktop Chrome.
+            text = text.replace('id="player" controls playsinline preload="metadata"',
+                                'id="player" controls playsinline preload="auto"')
         for name in MOVED_STYLES:
             text = text.replace('href="assets/' + name + '"', 'href="' + name + '"')
         tag = '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">'
@@ -140,7 +145,7 @@ def validate(site):
         if path.stat().st_size != row["bytes"] or sha(path) != row["sha256"]:
             raise ValueError(f"Streaming manifest mismatch: {path.name}")
     tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
-    ancillary = {ROOT / os.fsdecode(item) for item in tracked.split(b"\\0") if item}
+    ancillary = {ROOT / os.fsdecode(item) for item in tracked.split(bytes([0])) if item}
     ancillary.update(p for name in ("scripts", ".github") for p in (ROOT / name).rglob("*")
                      if p.is_file() and "__pycache__" not in p.parts)
     ancillary.update([ROOT / "README.md", ROOT / ".gitignore"])
@@ -150,6 +155,44 @@ def validate(site):
         raise ValueError("Repository content exceeds the 600 MB budget")
     print(f"{count} files, {total:,} bytes, largest {maximum:,} bytes; "
           f"{len(rows)} cinematic assets verified", flush=True)
+
+
+def install_verified(stage, backup):
+    if not PUBLIC.exists():
+        stage.rename(PUBLIC)
+        return
+    if PUBLIC.is_symlink() or any(p.is_symlink() for p in PUBLIC.rglob("*")):
+        raise ValueError("Unexpected symlink inside the existing release")
+    current = {p.relative_to(PUBLIC) for p in PUBLIC.rglob("*") if p.is_file()}
+    incoming = {p.relative_to(stage) for p in stage.rglob("*") if p.is_file()}
+    changed = {name for name in current & incoming
+               if not filecmp.cmp(PUBLIC / name, stage / name, shallow=False)}
+    saved, installed = [], []
+    try:
+        for name in sorted((current - incoming) | changed):
+            destination = backup / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            (PUBLIC / name).rename(destination)
+            saved.append(name)
+        for directory in sorted((p for p in PUBLIC.rglob("*") if p.is_dir()),
+                                key=lambda p: len(p.parts), reverse=True):
+            if not (stage / directory.relative_to(PUBLIC)).is_dir() and not any(directory.iterdir()):
+                directory.rmdir()
+        for name in sorted((incoming - current) | changed):
+            destination = PUBLIC / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            (stage / name).rename(destination)
+            installed.append(name)
+    except BaseException:
+        for name in reversed(installed):
+            (PUBLIC / name).unlink()
+        for name in reversed(saved):
+            destination = PUBLIC / name
+            if destination.is_dir():
+                destination.rmdir()
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            (backup / name).rename(destination)
+        raise
 
 
 def synchronize(source):
@@ -168,15 +211,7 @@ def synchronize(source):
         encoded = build(portal / "media/cinematic", stage / "media/cinematic", cache)
         (stage / ".nojekyll").touch()
         validate(stage)
-        old = Path(work) / "previous"
-        if PUBLIC.exists():
-            PUBLIC.rename(old)
-        try:
-            stage.rename(PUBLIC)
-        except BaseException:
-            if old.exists():
-                old.rename(PUBLIC)
-            raise
+        install_verified(stage, Path(work) / "previous")
     print(f"New video encodes: {encoded}", flush=True)
 
 

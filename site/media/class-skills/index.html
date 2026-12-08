@@ -4,7 +4,7 @@
 <main class="bound" id="top"><nav id="classes" aria-label="직업 선택"></nav><section id="compareView" hidden><h1>직업 전체 비교</h1><div class="compare-grid" id="compareList"></div></section>
 <section id="guide"><header class="identity"><div><p class="eyeline" id="family"></p><h1 id="className"></h1></div><p id="role"></p></header>
 <div class="arena"><section class="screen" aria-label="스킬 시연 영상">
-<video id="player" controls playsinline preload="metadata"></video>
+<video id="player" controls playsinline preload="auto"></video>
 <div class="transport"><div><button id="play" aria-label="영상 재생">재생</button><b id="now"></b></div><div class="player-options"><button id="sub" aria-pressed="true">자막</button><button id="mute" aria-pressed="false">음소거</button><button id="full">전체 화면</button><label for="speed">재생 속도 <select id="speed"><option value=".5">0.5x 슬로우</option><option value=".75">0.75x</option><option value="1" selected>1.0x</option></select></label></div></div>
 <section class="timeline"><div class="row"><h3>시연 타임라인</h3><output id="clock"></output></div><input id="meter" type="range" min="0" max="1000" value="0" step="1" aria-label="영상 탐색"><div id="jumps" aria-label="단계로 이동"></div><p id="eventText"></p></section>
 <div class="filebar"><span>영상 다운로드</span><a id="mp4" download>MP4</a><a id="webm" download>WebM</a><a id="captions" download>한국어 VTT</a><a id="chapters" download>챕터 VTT</a></div>
