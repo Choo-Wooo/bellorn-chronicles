@@ -18,13 +18,6 @@ PUBLIC = ROOT / "site"
 TEXT = {".html", ".css", ".js", ".json", ".vtt", ".txt"}
 SKILL_PATH = "media/class-skills/"
 MOVED_STYLES = ("portal.css", "download.css")
-TEASER_DIR = Path("media/teaser-3min")
-TEASER_FILES = {
-    "bellorn-official-teaser-3min.mp4": (77_437_942, "af0b47b24c3da440eb92a8c0d4e0ee6fffd03dcac9c20509b81b51e14b39d923"),
-    "bellorn-official-teaser-3min.webm": (72_903_135, "5bd65a791d334c4f2d97f5e52107f1f9acc8212861045c44d8d7787a71303d6a"),
-    "teaser-poster.jpg": (1_060_491, "085de333acdeb8a99925c6e6d47acc427893c1a33c6100ddc0837b12ed3e1154"),
-    "teaser-thumbnail-16x9.png": (3_104_737, "46fad1bffe9943280e2e907d963a8db7a3937b46a7b7fd70a6d4f3dd2dce6af7"),
-}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob:; media-src 'self' blob: data:; "
        "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
@@ -59,21 +52,12 @@ def prepare_text(path, text):
     return text
 
 
-def verify_teaser(folder):
-    if {p.name for p in folder.iterdir()} != TEASER_FILES.keys():
-        raise ValueError("Unexpected teaser inventory")
-    for name, (size, digest) in TEASER_FILES.items():
-        asset = folder / name
-        if asset.is_symlink() or not asset.is_file() or asset.stat().st_size != size or sha(asset) != digest:
-            raise ValueError(f"Teaser differs from the approved file: {name}")
-
-
-def install_tree(source, stage, prefix, excluded=()):
+def install_tree(source, stage, prefix, skip_cinematic=False):
     for current, dirs, files in os.walk(source, followlinks=True):
         folder = Path(current)
         rel = folder.relative_to(source)
         dirs[:] = [d for d in dirs if not d.startswith(".") and d not in {"tools", "__pycache__"}
-                   and rel / d not in excluded]
+                   and not (skip_cinematic and rel / d == Path("media/cinematic"))]
         for name in files:
             if name.startswith(".") or name.endswith((".py", ".cjs", ".sh", ".pyc")):
                 continue
@@ -132,8 +116,7 @@ def validate(site):
         total += size
         maximum = max(maximum, size)
         count += 1
-        is_teaser = file.parent == site / TEASER_DIR and file.name in TEASER_FILES
-        if size >= (100_000_000 if is_teaser else 50_000_000) or file.stat().st_nlink != 1:
+        if size >= 50_000_000 or file.stat().st_nlink != 1:
             raise ValueError(f"File too large or has a shared inode: {file}")
         if file.suffix not in TEXT:
             continue
@@ -152,7 +135,6 @@ def validate(site):
         elif file.suffix == ".css":
             for _, url in STYLE_URL.findall(text):
                 check_url(site, file, url)
-    verify_teaser(site / TEASER_DIR)
     folder = site / "media/cinematic"
     info, _, _, _ = read_manifests(folder)
     rows = info["files"]
@@ -172,7 +154,7 @@ def validate(site):
     if repository_bytes >= 600_000_000:
         raise ValueError("Repository content exceeds the 600 MB budget")
     print(f"{count} files, {total:,} bytes, largest {maximum:,} bytes; "
-          f"{len(rows)} cinematic assets and {len(TEASER_FILES)} teaser files verified", flush=True)
+          f"{len(rows)} cinematic assets verified", flush=True)
 
 
 def install_verified(stage, backup):
@@ -220,15 +202,11 @@ def synchronize(source):
         raise FileNotFoundError("Expected official-site and class-skill-previews-v7 under BELLORN_DIST")
     if ROOT.is_relative_to(source) or source.is_relative_to(ROOT):
         raise ValueError("Source and publishing repository must be separate")
-    verify_teaser(portal / TEASER_DIR)
     cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "bellorn-chronicles/encodes"
     with tempfile.TemporaryDirectory(prefix=".sync-", dir=ROOT) as work:
         stage = Path(work) / "site"
         stage.mkdir()
-        install_tree(portal, stage, Path(), excluded=(Path("media/cinematic"), TEASER_DIR))
-        (stage / TEASER_DIR).mkdir(parents=True, exist_ok=True)
-        for name in TEASER_FILES:
-            shutil.copyfile(portal / TEASER_DIR / name, stage / TEASER_DIR / name)
+        install_tree(portal, stage, Path(), skip_cinematic=True)
         install_tree(library, stage, Path(SKILL_PATH))
         encoded = build(portal / "media/cinematic", stage / "media/cinematic", cache)
         (stage / ".nojekyll").touch()
