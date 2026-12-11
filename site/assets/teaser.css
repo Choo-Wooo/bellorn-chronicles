@@ -1,0 +1,96 @@
+/* Official teaser */
+.teaser-section {
+  background: linear-gradient(160deg, #202923, #141d19 52%, #17211c);
+}
+.teaser-wrap {
+  max-width: 1040px;
+}
+.teaser-section .realm-section-head {
+  margin-bottom: 18px;
+}
+#teaser-heading small {
+  display: inline-block;
+  color: var(--gold);
+  font: 500 clamp(12px, 1.2vw, 16px)/1.4 var(--mono);
+  letter-spacing: -.03em;
+  vertical-align: middle;
+}
+.teaser-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #70674e;
+  background: #0a110f;
+}
+.teaser-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.teaser-play {
+  position: absolute;
+  bottom: clamp(12px, 2vw, 27px);
+  left: clamp(12px, 2vw, 27px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border: 1px solid #e5c38b9c;
+  background: #101715ed;
+  color: var(--paper);
+  font: 650 14px/1.5 var(--sans);
+}
+.teaser-poster:hover .teaser-play, .teaser-poster:focus-visible .teaser-play {
+  background: var(--gold);
+  color: var(--obsidian);
+}
+.teaser-chapters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.teaser-chapters button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+  padding: 12px clamp(10px, 1.1vw, 16px);
+  border: 0;
+  background: #1b2520;
+  color: var(--paper);
+  font: 600 14px/1.45 var(--sans);
+}
+.teaser-chapters button span {
+  color: var(--gold);
+  font: 12px/1.25 var(--mono);
+}
+.teaser-chapters button:is(:hover, :focus-visible, [aria-current="time"]) {
+  background: #31392e;
+  box-shadow: inset 0 -2px var(--gold);
+}
+#teaser-player {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+#teaser-dialog .dialog-head { background: #1b2520; }
+#teaser-message { margin: 8px 16px; }
+@media (max-width: 680px) {
+  .teaser-chapters { grid-template-columns: 1fr; }
+  .teaser-chapters button {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  #teaser-dialog .dialog-head { padding: 10px 12px; }
+  #teaser-dialog h2 { font-size: 16px; }
+}
