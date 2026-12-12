@@ -125,13 +125,13 @@
   "files": [
     {
       "relativePath": "hero-trailer.mp4",
-      "sha256": "8b8fde85999794617152cfcf871a550adb3d1440f13ad327fe2796d0716e3914",
-      "bytes": 24655119
+      "sha256": "dd27f06fc7e9472ca5fbd2ec0ddcd1288e229b69fd1319face54234da77f2cd1",
+      "bytes": 95650400
     },
     {
       "relativePath": "hero-trailer.webm",
-      "sha256": "918e9e3244702e295202fd3750425e4929855207ef406817e33bae842945da0a",
-      "bytes": 15988963
+      "sha256": "29ee9b32a9c8bc249fdd6ec2e86d66ff799ef94a105c13048a8ee624e33ed771",
+      "bytes": 63509625
     },
     {
       "relativePath": "hero-poster.jpg",
@@ -140,13 +140,13 @@
     },
     {
       "relativePath": "scene_01.mp4",
-      "sha256": "f8e1046fca459f0b8406cfe2290e343ef0b277eb22b4476bc2cf55027af1d4d8",
-      "bytes": 3986835
+      "sha256": "dc5e31f0b8768c277506c7f12b08b85371cb2a994e0f4a2d1e08e23a8ecc1dc6",
+      "bytes": 11929485
     },
     {
       "relativePath": "scene_01.webm",
-      "sha256": "01e890c125008c69926255de7c969910556fc162528d113059ebac7724426755",
-      "bytes": 2447892
+      "sha256": "3c3a0706aec07af6a079ff3ff55f0790279033f44600a11d51711b089a090b19",
+      "bytes": 6524368
     },
     {
       "relativePath": "scene_01.jpg",
@@ -155,13 +155,13 @@
     },
     {
       "relativePath": "scene_02.mp4",
-      "sha256": "32c0f239644d0fca3e7b3711cc714f62bdb0c2686ca82cba88aa5f9825131d4a",
-      "bytes": 3559889
+      "sha256": "08bff5deb42bb22699cf236239931ebc5a281c1c812fb64927036f010daf6c9b",
+      "bytes": 10770657
     },
     {
       "relativePath": "scene_02.webm",
-      "sha256": "2f2abd8aeeae6b7ce88ed6b0259e68da258bb190368c2b1efe1ee071bf88a564",
-      "bytes": 2176088
+      "sha256": "96dcf635aff014dba5ed9b5bd03777b92d76bcdec19ed769bc3b8b025c36beff",
+      "bytes": 7517273
     },
     {
       "relativePath": "scene_02.jpg",
@@ -170,13 +170,13 @@
     },
     {
       "relativePath": "scene_03.mp4",
-      "sha256": "dc73de7093ad849cbe0379df3202d88115001b14e2f54abb355ba9e5b20a5b09",
-      "bytes": 3469546
+      "sha256": "a873bd8ab2e13378c488af6f8971eee893fe4e778834f5e3b507b38e39141cae",
+      "bytes": 11033506
     },
     {
       "relativePath": "scene_03.webm",
-      "sha256": "17e8195368eb6ed405e5fd325105ec89e168f49fb439dc3b981d34e4ce99f23e",
-      "bytes": 2415494
+      "sha256": "c615bd36140d163a7f15f3b461cabbfea5f6ff5bb1250da289f839f2cce64e10",
+      "bytes": 6726426
     },
     {
       "relativePath": "scene_03.jpg",
@@ -185,13 +185,13 @@
     },
     {
       "relativePath": "scene_04.mp4",
-      "sha256": "7a0494172a4bf498df9c5494020ab5e5d50e5b0e1b2e877d9758990d3dc52fe9",
-      "bytes": 3983560
+      "sha256": "87f26aeb05624b0d5bd908f5bcadd27f84d11e319dad8db23ec53a6f66b899e0",
+      "bytes": 14917108
     },
     {
       "relativePath": "scene_04.webm",
-      "sha256": "cf94e8a4c7dd1889d9e74fc9e14ad19dd86d5818646ccff5ad2659a4af9c4abc",
-      "bytes": 2644156
+      "sha256": "6239e7c0ae3c48affe9a4554aa498a8003895e0990e7a1bcd96b8b01a87f628e",
+      "bytes": 10839524
     },
     {
       "relativePath": "scene_04.jpg",
@@ -200,13 +200,13 @@
     },
     {
       "relativePath": "scene_05.mp4",
-      "sha256": "ba2a544852f18cb4cf6c21a22d941dc71ae592bad150af9a9d35de17848846f0",
-      "bytes": 3781243
+      "sha256": "6dcd63c02478dc56a1d4d1ab3b699a46a194b74ffa4c2115b2395e7cf873ae1d",
+      "bytes": 13019592
     },
     {
       "relativePath": "scene_05.webm",
-      "sha256": "22b452f63350b31b3bc17bbfc86d760767f9ca395e8fee99de1b541f375622e2",
-      "bytes": 2431271
+      "sha256": "935da49deeac3c73d3e6bedd11a642c69d0de54093d8fdc8c9a2f64ace589e31",
+      "bytes": 9767318
     },
     {
       "relativePath": "scene_05.jpg",
@@ -215,13 +215,13 @@
     },
     {
       "relativePath": "scene_06.mp4",
-      "sha256": "3428da68b911a9c6064973c05a83e9767b6fd5dd9b57917e39ab06c14c9d9718",
-      "bytes": 3570757
+      "sha256": "0ecc62b76e0d3eb730ab34a00a0a9d4a661358528493e6e08bcc269cf756ff7a",
+      "bytes": 23176622
     },
     {
       "relativePath": "scene_06.webm",
-      "sha256": "ec09eae40ce493ba036c4d2bab7c470beb6b950ebdb87c72848c33217852ba25",
-      "bytes": 2361487
+      "sha256": "fd690f8c43a75090bbfc99432a396ad859a1efe34a9bc1557c30f0a500c046ad",
+      "bytes": 16583757
     },
     {
       "relativePath": "scene_06.jpg",
@@ -230,13 +230,13 @@
     },
     {
       "relativePath": "scene_07.mp4",
-      "sha256": "b4ccf95427cb88bca8ef3b72304f4c15cbbfe46aa64dc17f37a4533b3b7a2778",
-      "bytes": 3574171
+      "sha256": "d528bc6cb98355dee7cfd27dfe67bb7176ed369680fd9fd25149bdcb7c5529ad",
+      "bytes": 10802373
     },
     {
       "relativePath": "scene_07.webm",
-      "sha256": "816e7daca0ffae13c91bdaac8c2e0e0aec51c639652b455f0336a3737026be29",
-      "bytes": 2095492
+      "sha256": "9dd35e716a4a37f97634076d1254bea7b7bfdee05dca096e010ee709b5822998",
+      "bytes": 5555721
     },
     {
       "relativePath": "scene_07.jpg",

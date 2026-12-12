@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from cinematic import build, read_manifests, sha
+from cinematic import build, verify
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "site"
@@ -116,7 +116,8 @@ def validate(site):
         total += size
         maximum = max(maximum, size)
         count += 1
-        if size >= 50_000_000 or file.stat().st_nlink != 1:
+        limit = 95 * 1024**2 if file.parent == site / "media/cinematic" else 50_000_000
+        if size >= limit or file.stat().st_nlink != 1:
             raise ValueError(f"File too large or has a shared inode: {file}")
         if file.suffix not in TEXT:
             continue
@@ -135,15 +136,7 @@ def validate(site):
         elif file.suffix == ".css":
             for _, url in STYLE_URL.findall(text):
                 check_url(site, file, url)
-    folder = site / "media/cinematic"
-    info, _, _, _ = read_manifests(folder)
-    rows = info["files"]
-    if {p.name for p in folder.iterdir()} != {r["relativePath"] for r in rows} | {"cinematic-manifest.json","cinematic-manifest.js"}:
-        raise ValueError("Cinematic inventory differs from the manifests")
-    for row in rows:
-        path = folder / row["relativePath"]
-        if path.stat().st_size != row["bytes"] or sha(path) != row["sha256"]:
-            raise ValueError(f"Streaming manifest mismatch: {path.name}")
+    cinematics = verify(site / "media/cinematic")
     tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
     ancillary = {ROOT / os.fsdecode(item) for item in tracked.split(bytes([0])) if item}
     ancillary.update(p for name in ("scripts", ".github") for p in (ROOT / name).rglob("*")
@@ -151,10 +144,10 @@ def validate(site):
     ancillary.update([ROOT / "README.md", ROOT / ".gitignore"])
     repository_bytes = total + sum(p.stat().st_size for p in ancillary
                                    if not p.is_relative_to(PUBLIC) and p.is_file())
-    if repository_bytes >= 600_000_000:
-        raise ValueError("Repository content exceeds the 600 MB budget")
+    if repository_bytes >= 800_000_000:
+        raise ValueError("Repository content exceeds the 800 MB budget")
     print(f"{count} files, {total:,} bytes, largest {maximum:,} bytes; "
-          f"{len(rows)} cinematic assets verified", flush=True)
+          f"{len(cinematics)} cinematic files verified", flush=True)
 
 
 def install_verified(stage, backup):
@@ -202,17 +195,15 @@ def synchronize(source):
         raise FileNotFoundError("Expected official-site and class-skill-previews-v7 under BELLORN_DIST")
     if ROOT.is_relative_to(source) or source.is_relative_to(ROOT):
         raise ValueError("Source and publishing repository must be separate")
-    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "bellorn-chronicles/encodes"
     with tempfile.TemporaryDirectory(prefix=".sync-", dir=ROOT) as work:
         stage = Path(work) / "site"
         stage.mkdir()
         install_tree(portal, stage, Path(), skip_cinematic=True)
         install_tree(library, stage, Path(SKILL_PATH))
-        encoded = build(portal / "media/cinematic", stage / "media/cinematic", cache)
+        build(portal / "media/cinematic", stage / "media/cinematic")
         (stage / ".nojekyll").touch()
         validate(stage)
         install_verified(stage, Path(work) / "previous")
-    print(f"New video encodes: {encoded}", flush=True)
 
 
 if __name__ == "__main__":

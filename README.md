@@ -21,7 +21,9 @@ bash scripts/sync-and-publish.sh --push -m "접속 안내 갱신"
 python3 scripts/site_bundle.py --validate-only
 ```
 
-동기화에는 Python 3.11 이상과 H.264·VP9·AAC·Opus 인코더를 포함한 FFmpeg가 필요합니다. 기본 입력은 이 저장소와 나란히 있는 `MineCraft_Server/dist/{official-site,class-skill-previews-v7}`입니다. 다른 위치에서는 `BELLORN_DIST`를 해당 `dist` 디렉터리로 지정하세요. 스크립트는 원본을 읽어 독립 파일을 만들고, 직업 자료를 `site/media/class-skills/`에 놓습니다. 시네마틱은 720p·30fps로 변환하며 두 매니페스트에 공개본의 크기와 해시를 기록합니다. 원본 SHA-256과 인코딩 옵션을 키로 사용해 `${XDG_CACHE_HOME:-~/.cache}/bellorn-chronicles/encodes`에서 결과를 재사용합니다.
+동기화에는 Python 3.11 이상이 필요합니다. 기본 입력은 이 저장소와 나란히 있는 `MineCraft_Server/dist/{official-site,class-skill-previews-v7}`입니다. 다른 위치에서는 `BELLORN_DIST`를 해당 `dist` 디렉터리로 지정하세요. 스크립트는 원본을 읽어 독립 파일을 만들고, 직업 자료를 `site/media/class-skills/`에 놓습니다.
+
+히어로 영상과 하이라이트 7편, 두 매니페스트, 3분 공식 게임 소개 영상과 이미지까지 총 30개 파일을 승인본 그대로 `site/media/cinematic/`에 복사합니다. 동기화와 Actions에서 두 매니페스트와 새 영상·이미지의 크기 및 SHA-256을 `scripts/cinematic.py`의 승인 목록과 대조하고, 나머지 24개 파일은 검증한 매니페스트와 대조합니다. 시네마틱은 파일당 95 MiB 미만, 그 외 공개 파일은 50 MB 미만이며, 전체 배포 저장소의 파일 용량 한도는 800 MB입니다.
 
 이 Mac의 작업 사본에는 배포 파일 전체가 있습니다. Git 이력 안의 큰 파일 사본은 필요할 때 GitHub에서 받도록 구성해 작업 공간을 절약합니다. 일반적인 전체 복제로도 같은 사이트를 배포할 수 있습니다.
 
