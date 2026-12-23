@@ -34,7 +34,7 @@ function classSelect(index){
   const c=selectedClass;
   document.documentElement.style.setProperty('--a',c.accent);
   byId('classes').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-  byId('family').textContent=c.family+'  /  '+c.roleBadge+'  ·  '+c.primaryStats.join(' + ');
+  byId('family').textContent='선행 직업 '+c.family+'  /  '+c.roleBadge+'  ·  '+c.primaryStats.join(' + ');
   byId('className').textContent=c.name;
   byId('role').textContent=c.role;
   byId('cadence-rows').replaceChildren(...c.skills.map(s=>{

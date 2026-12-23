@@ -2,7 +2,7 @@
   "schemaVersion": 7,
   "id": "shaman",
   "jobId": 15,
-  "family": "마법사",
+  "family": "사제",
   "name": "샤먼",
   "accent": "#86dfb3",
   "role": "치유 토템으로 아군을 회복시키고 지면에 태양 광선을 내립니다.",
@@ -385,8 +385,8 @@
   },
   "sourceVideoSha256": "30a9cfd2f77299160b87b355a88be853e65f20b98653ee69bd4662fbcc9a0954",
   "encoderSha256": "2980af8f63427b3a7ad983174d0a8e95e1c1652164da6a89cf615c29314f8fbe",
-  "roleBadge": "힐러 · 마법사",
-  "shortRole": "힐러 · 마법사",
+  "roleBadge": "힐러 · 사제",
+  "shortRole": "힐러 · 사제",
   "primaryStats": [
     "INT",
     "SPR"

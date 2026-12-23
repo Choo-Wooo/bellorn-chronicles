@@ -1,6 +1,10 @@
 
 'use strict';
+// The shared avatar only reads weapon textures for a held item. Skip the 30 MB weapon catalog here.
+const WEAPON_CATALOG={textures:{}};
+document.addEventListener('DOMContentLoaded',()=>{
 const D=ARMOR_CATALOG;
+let previewRevision=0;
 const $=id=>document.getElementById(id);
 const pieces=new Map(D.pieces.map(p=>[p.item_id,p]));
 const groups=new Map(D.groups.map(g=>[g.id,g]));
@@ -13,10 +17,10 @@ const badge=g=>'<span class="badge g'+g+'" aria-label="'+g+'등급">'+g+'</span>
 const label={S:'★ 고정 1 + ◇ 랜덤 2',A:'★ 고정 1 + ◇ 랜덤 1',B:'◇ 랜덤 1'};
 const normalized=x=>String(x).normalize('NFKC').toLocaleLowerCase('ko');
 const jobs=['',...D.classes];
-const searchableGroup=g=>[g.name_ko,D.profiles[g.profile].name_ko,...g.classes,...g.core_stats,...Object.values(g.bonuses).filter(Boolean).map(b=>b.name+' '+b.effect)].join(' ');
+const searchableGroup=g=>[g.name_ko,g.name_en,g.id,g.mod_id==='fantasy_armor'?'Fantasy Armor 환상 갑주 레이드':'',D.profiles[g.profile].name_ko,...g.classes,...g.core_stats,...Object.values(g.bonuses).filter(Boolean).map(b=>b.name+' '+b.effect)].join(' ');
 function pieceText(p){
   const fix=D.fixed_enchants[p.fixed_enchant];
-  return [p.name_ko,p.slot_ko,fix?.name_ko,fix?.effect,...p.recommended_random.map(id=>{const v=D.random_enchants[id];return [v.name_ko,v.family,v.stat].join(' ')})].join(' ');
+  return [p.name_ko,p.name_en,p.item_id,p.slot_ko,fix?.name_ko,fix?.effect,...p.recommended_random.map(id=>{const v=D.random_enchants[id];return [v.name_ko,v.family,v.stat].join(' ')})].join(' ');
 }
 const indexPiece=new Map(D.pieces.map(p=>[p.item_id,normalized(pieceText(p)+' '+searchableGroup(groups.get(p.group_id)))]));
 const indexGroup=new Map(D.groups.map(g=>[g.id,normalized(searchableGroup(g)+' '+g.piece_ids.map(i=>pieceText(pieces.get(i))).join(' ')+' '+g.variants.map(v=>v.name_ko).join(' '))]));
@@ -30,6 +34,7 @@ function selectorControls(){
 }
 $('profile').innerHTML=opt('','모든 프로필')+Object.entries(D.profiles).map(([k,v])=>opt(k,v.name_ko)).join('');
 $('grade').innerHTML=opt('','모든 등급')+['S','A','B'].map(k=>opt(k,k+'등급')).join('');
+document.querySelector('.realm-stat').textContent=D.statistics.included+' PIECES';
 $('totals').innerHTML=[[D.statistics.sets,'세트 계열'],[D.statistics.standalones,'단품'],[D.statistics.included,'고유 부위']].map(([n,k])=>'<div class="metric"><strong>'+n+'</strong><small>'+k+'</small></div>').join('');
 let rows=[];
 function activate(id){
@@ -48,7 +53,7 @@ function drawCards(){
   const query=normalized($('query').value.trim());
   const idx=state.mode==='piece'?indexPiece:indexGroup;
   rows=(state.mode==='piece'?D.pieces:D.groups.filter(g=>g.kind===state.mode)).filter(r=>
-    (!state.job||r.classes.includes(state.job))&&(!$('profile').value||r.profile===$('profile').value)&&
+    (!$('origin').value||r.mod_id===$('origin').value)&&(!state.job||r.classes.includes(state.job))&&(!$('profile').value||r.profile===$('profile').value)&&
     (!$('grade').value||r.grade===$('grade').value)&&
     (!query||idx.get(r.item_id||r.id).includes(query)));
   rows.sort((a,b)=>{
@@ -73,19 +78,23 @@ function enchantBook(){
 function drawDetail(){
   const p0=state.mode==='piece'?pieces.get(state.active):null;
   const g=p0?groups.get(p0.group_id):groups.get(state.active);
-  if(!g){$('inspector').innerHTML='<div class="empty"><strong>선택한 장비가 없습니다</strong><small>목록에 표시된 장비를 선택하세요.</small></div>';return}
+  const ticket=++previewRevision;
+  $('armor-hero').hidden=!g;
+  if(!g){$('armor-detail').innerHTML='<div class="empty"><strong>선택한 장비가 없습니다</strong><small>목록에 표시된 장비를 선택하세요.</small></div>';return}
   const oldPanel=$('inspector').querySelector('.forge-panel');
   const previousLevel=oldPanel?.dataset.group===g.id?Number(oldPanel.querySelector('input').value):0;
   const v=g.variants[state.variant];
   const p=pieces.get(v.slots[state.slot])||representative(g,v);
   const n=Object.keys(v.slots).length;
   const solo=g.kind==='standalone';
-  const showPiece=state.mode==='piece'||solo;
-  const art=(!showPiece&&state.variant===0&&g.preview?.png)||p.icon.png;
+  const showPiece=state.scope==='piece'||solo;
+  const chosen=showPiece?[p]:Object.values(v.slots).map(id=>pieces.get(id));
+  const title=showPiece?p.name_ko:g.name_ko;
+  const source=g.mod_id==='fantasy_armor'?' · '+g.grade_basis.split(' · ').slice(0,-1).join(' · '):'';
   const choose=g.variants.length>1?'<select aria-label="착장 변형" class="select" id="variant">'+g.variants.map((v,i)=>opt(i,v.name_ko+' · '+Object.keys(v.slots).length+'부위',i===state.variant)).join('')+'</select>':'<small>'+n+'부위</small>';
   const slots=Object.entries(D.slots).map(([s,k])=>{
     const item=pieces.get(v.slots[s]);
-    return item?'<button class="equipped" data-slot="'+s+'" aria-pressed="'+(p.slot===s)+'">'+image(item,'sloticon')+'<span class="slotname">'+k+'</span><small>'+esc(item.name_ko)+'</small></button>':
+    return item?'<button class="equipped" data-slot="'+s+'" aria-pressed="'+(showPiece&&p.slot===s)+'">'+image(item,'sloticon')+'<span class="slotname">'+k+'</span><small>'+esc(item.name_ko)+'</small></button>':
     '<div class="equipped absent"><span class="slotname">'+k+'</span><small>구성 없음</small></div>';
   }).join('');
   const bonus=solo?'<p class="muted">단독 착용 장비입니다.</p>':Object.entries(g.bonuses).map(([count,b])=>'<div class="notebox"><b>'+count+'세트'+(b?' · '+esc(b.name):'')+'</b><p>'+(b?esc(b.effect):'이 계열에는 4부위 구성이 없습니다.')+'</p></div>').join('');
@@ -93,28 +102,60 @@ function drawDetail(){
   const fixed=guard?'<b>★ '+esc(guard.name_ko)+'</b><p>+'+rules.unlocks[0][0]+'강 개방 · '+p.slot_ko+'</p><p>'+esc(guard.effect)+'</p>':'<b>고정 슬롯 없음</b><p>B등급은 +10강에서 랜덤 슬롯을 엽니다.</p>';
   const rand=rules.unlocks.filter(v=>v[1]==='random').map(v=>'+'+v[0]+'강 ◇ 랜덤 '+v[2]).join(' · ');
   const rec=p.recommended_random.map(id=>D.random_enchants[id].name_ko).join(' · ');
-  $('inspector').innerHTML='<div class="hero"><div class="heroInfo"><div class="source">'+badge(g.grade)+ ' ' + (solo?'단품':n+'부위 착장')+'</div><h2>'+esc(showPiece?p.name_ko:g.name_ko)+'</h2><div class="tags"><span class="pill">'+D.profiles[g.profile].name_ko+'</span><span class="pill mono">'+g.core_stats.join(' + ')+'</span><span class="pill">강화 상한 +'+rules.cap+'</span></div><p class="classesline">'+g.classes.join(' · ')+'</p></div><div class="art"><img class="artimg '+(art===p.icon.png?'item':'')+'" alt="'+esc(showPiece?p.name_ko:g.name_ko)+'" src="'+art+'"></div></div>'+
-  '<div class="section"><div class="sectionhead"><h3>착용 부위</h3>'+choose+'</div><div class="piecegrid">'+slots+'</div></div>'+
+  $('armor-info').innerHTML='<div class="source">'+badge(g.grade)+' '+(solo?'단품':showPiece?'한 부위':n+'부위 착장')+esc(source)+'</div>'+
+    '<h2>'+esc(title)+'</h2><div class="tags"><span class="pill">'+D.profiles[g.profile].name_ko+'</span><span class="pill mono">'+g.core_stats.join(' + ')+'</span><span class="pill">강화 상한 +'+rules.cap+'</span></div><p class="classesline">'+g.classes.join(' · ')+'</p>';
+  const all=solo?'':'<button class="all-slots" type="button" data-whole aria-pressed="'+!showPiece+'">세트 전체</button>';
+  $('armor-detail').innerHTML='<div class="section"><div class="sectionhead"><h3>착용 부위</h3>'+all+choose+'</div><div class="piecegrid">'+slots+'</div></div>'+
   '<div class="armor-forge"><label class="scope-control">강화할 부위<select class="statpicker" id="scope" aria-label="강화 수치 범위">'+(solo?'':opt('total',n+'부위 합계',state.scope==='total'))+opt('piece',p.slot_ko+' 1부위',state.scope==='piece')+'</select></label></div>'+
   '<div class="section"><div class="sectionhead"><h3>세트 효과</h3><small>동일 계열의 서로 다른 부위</small></div><div class="bonusrow">'+bonus+'</div></div>'+
   '<div class="section"><div class="sectionhead"><h3>인챈트 슬롯</h3><small>'+p.slot_ko+' · '+label[g.grade]+'</small></div><div class="enchantgrid"><div class="notebox"><p>★ 고정 커스텀 (랜덤 불가)</p>'+fixed+'</div><div class="notebox rand"><b>◇ 랜덤 부여 슬롯</b><p>'+rand+' · 최대 Lv.'+(rules.max_random_level===3?'III':'II')+'</p><p>추천 · '+rec+'</p></div></div></div>'+enchantBook();
   const link=document.createElement('a');
-  link.className='cp-deeplink';link.id='cp-armor-link';link.textContent='이 방어구로 CP 계산기에서 조합하기 →';
-  const base='cp-calculator.html?armor='+encodeURIComponent(p.item_id);
-  link.href=base;link.onclick=()=>{link.href=base+'&level='+($('inspector').querySelector('.forge-panel input[type=range]')?.value||0);};
+  link.className='cp-deeplink';link.id='cp-armor-link';link.textContent=(showPiece?'이 부위':'이 세트')+'로 CP 계산하기 →';
+  const base='cp-calculator.html?armor='+encodeURIComponent(p.item_id)+(showPiece?'':'&outfit='+encodeURIComponent(v.id));
   $('inspector').querySelector('.heroInfo').append(link);
-  const chosen=state.scope==='piece'?[p]:Object.values(v.slots).map(id=>pieces.get(id));
   const panel=forgePanel({type:'armor',grade:g.grade,active:p,parts:chosen,group:g,initialLevel:previousLevel,fixed:guard?.name_ko});
   panel.dataset.group=g.id;
+  const builds=panel.querySelector('.forge-build select');
+  const primary=[...builds.options].find(o=>o.text.startsWith(g.classes[0]+' · '));
+  const selected=oldPanel?.dataset.group===g.id?oldPanel.querySelector('.forge-build select').value:
+    g.mod_id==='fantasy_armor'?primary?.value:null;
+  if(selected!=null&&builds.value!==selected){
+    builds.value=selected;
+    builds.dispatchEvent(new Event('change'));
+  }
   $('inspector').querySelector('.armor-forge').append(panel,standardBuilds(g.classes));
+  // Keep the same canvas, WebGL context and rotation when the panel or variant changes.
+  const view=$('cp-avatar'),level=panel.querySelector('input[type=range]');
+  const status=$('avatar-status');
+  view.setAttribute('aria-label',title+' 착용 모습. 드래그 또는 방향키로 회전');
+  function preview(){
+    link.href=base+'&level='+level.value;
+    if(!gl)return;
+    const items=Object.fromEntries(chosen.map(item=>[item.slot,{item,level:Number(level.value)}]));
+    const ids=chosen.map(item=>item.item_id).join('|');
+    view.setAttribute('aria-busy','true');
+    Avatar.setLoadout(items).then(()=>{
+      if(ticket!==previewRevision)return;
+      view.dataset.equipped=ids;
+      view.setAttribute('aria-busy','false');
+      if(status.dataset.loadError){status.textContent='';delete status.dataset.loadError;}
+    }).catch(()=>{
+      if(ticket!==previewRevision)return;
+      view.setAttribute('aria-busy','false');
+      status.dataset.loadError='true';
+      status.textContent='착용 모델을 불러올 수 없습니다.';
+    });
+  }
+  level.addEventListener('input',preview);
+  preview();
 
 }
 $('jobs').onclick=e=>{const b=e.target.closest('[data-job]');if(b){state.job=b.dataset.job;selectorControls();drawCards()}};
 $('modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){state.mode=b.dataset.mode;state.active=null;selectorControls();drawCards()}};
 $('cards').onclick=e=>{const b=e.target.closest('[data-entry]');if(b){activate(b.dataset.entry);drawCards()}};
-for(const id of ['profile','grade'])$(id).onchange=()=>{state.active=null;drawCards()};
+for(const id of ['profile','grade','origin'])$(id).onchange=()=>{state.active=null;drawCards()};
 $('query').oninput=()=>{state.active=null;drawCards()};
-$('reset').onclick=()=>{for(const id of ['profile','grade','query'])$(id).value='';state.job='';state.mode='set';state.active=null;selectorControls();drawCards()};
+$('reset').onclick=()=>{for(const id of ['profile','grade','origin','query'])$(id).value='';state.job='';state.mode='set';state.active=null;selectorControls();drawCards()};
 $('inspector').onchange=e=>{
   if(e.target.id==='scope'){state.scope=e.target.value;drawDetail()}
   if(e.target.id==='variant'){
@@ -126,7 +167,8 @@ $('inspector').onchange=e=>{
     drawDetail();
   }
 };
-$('inspector').onclick=async e=>{
+$('inspector').onclick=e=>{
+  if(e.target.closest('[data-whole]')){state.scope='total';drawDetail();return;}
   const slot=e.target.closest('[data-slot]');
   if(slot){
     state.slot=slot.dataset.slot;state.scope='piece';
@@ -135,3 +177,4 @@ $('inspector').onclick=async e=>{
 
 };
 selectorControls();drawCards();
+});

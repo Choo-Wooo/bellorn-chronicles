@@ -19,7 +19,7 @@
 <script defer src="assets/cp-character.js"></script>
 <script defer src="assets/cp-calculator.js"></script>
 </head><body data-page="cp-calculator" id="top">
-<div class="realm-banner"><div class="realm-wrap"><div><p class="realm-over">Armory / Build workshop</p><h1>CP 계산기</h1><p>장비를 직접 입혀 보고, 강화와 각인이 전투력을 얼마나 바꾸는지 비교하세요.</p></div><span class="realm-stat">무기 566종 · 방어구 650부위</span></div></div>
+<div class="realm-banner"><div class="realm-wrap"><div><p class="realm-over">Armory / Build workshop</p><h1>CP 계산기</h1><p>강화와 각인에 따른 장비 비교 점수(참고용)입니다. 인게임 프로필 CP는 별도 산식으로 계산합니다.</p></div><span class="realm-stat">무기 566종 · 방어구 650부위</span></div></div>
 <main class="cp-layout realm-wrap">
 <aside class="cp-character-panel"><div class="cp-stage"><div class="cp-stage-head"><p class="realm-over">Character</p><h2 id="cp-portrait-name">모험가의 장비</h2><span id="cp-portrait-role"></span></div>
 <canvas id="cp-avatar" tabindex="0" aria-label="모험가 입체 착장. 드래그 또는 방향키로 회전"></canvas><div class="cp-stage-foot"><span>↔ 드래그로 회전</span><button type="button" id="cp-camera">시점 초기화</button></div><p id="avatar-status" role="status"></p></div>
@@ -27,11 +27,11 @@
 <div class="cp-builder">
 <section class="cp-panel cp-setup"><div class="cp-subhead"><h2>직업과 전투 스타일</h2></div><div class="cp-two"><label>직업<select id="cp-job"></select></label><label>특화 빌드<select id="cp-build"></select></label></div>
 <div id="cp-presets" aria-label="빠른 비교 프리셋"><button data-preset="">빈 캐릭터</button><button data-preset="B10">B+10 입문</button><button data-preset="A20">A+20 정예</button><button data-preset="S20">S+20 종결</button></div></section>
-<section class="cp-panel cp-power"><div class="cp-power-head"><div><p class="realm-over">Total CP</p><h2>종합 전투력</h2></div><span id="cp-band"></span></div><div class="cp-score"><strong id="cp-total" aria-live="polite">0</strong><span id="cp-change"></span></div><div id="cp-bars"></div></section>
+<section class="cp-panel cp-power"><div class="cp-power-head"><div><p class="realm-over">Equipment score</p><h2>장비 비교 점수(참고용)</h2></div><span id="cp-band"></span></div><div class="cp-score"><strong id="cp-total" aria-live="polite">0</strong><span id="cp-change"></span></div><div id="cp-bars"></div></section>
 <section class="cp-panel" id="cp-editor"><div class="cp-subhead"><h2>장비 조합</h2><span>부위별 장착 · 강화</span></div><div id="cp-tabs" aria-label="장비 부위"></div>
 <div class="cp-filters"><label>이름 검색<input id="cp-search" type="search" placeholder="장비 이름"></label><label>등급<select id="cp-grade"><option value="">전체 등급</option><option>S</option><option>A</option><option>B</option></select></label><label id="cp-kind-label"><span>무기군</span><select id="cp-kind"></select></label></div>
 <label class="cp-item-picker"><span>장착할 장비 <small id="cp-match"></small></span><select id="cp-item"></select></label><div id="cp-enhance"></div>
 <details id="cp-set-picker"><summary>세트 한 번에 장착</summary><label>방어구 세트 · 착장 변형<select id="cp-set"></select></label><button id="cp-apply-set" class="cp-primary">세트 한 번에 장착</button></details></section>
 <section class="cp-panel"><div class="cp-subhead"><h2>최종 능력치</h2><span>직전 조합 대비</span></div><div id="cp-stats"></div></section>
-<section class="cp-panel"><div class="cp-subhead"><h2>조합 분석</h2></div><div id="cp-feedback"></div><details id="cp-reference"><summary>공식 전투력 기준과 비교</summary><p>공식 기준 조합은 주무기·보조무기와 방어구 네 부위에 권장 각인을 적용합니다. 위 전투력은 장착한 장비만 합산합니다.</p><label>비교할 등급과 강화<select id="cp-tier"></select></label><p id="cp-reference-result"></p><p>직업에 맞는 전투 역할과 장비의 능력치를 반영합니다. 세트의 상시 수치만 전투력에 더하며, 조건부 효과는 발동 조건과 함께 표시합니다. 물리 위력 50, 주문·지원 위력 22, 최대 체력 56을 해당 기여 한 단위로 환산한 세트 추정치를 포함합니다. 공격력은 평타의 방어 적용 전 위력이며, 방어력·강인함은 장비 수치 합계입니다.</p><p>구간 배지는 조합 비교용입니다. 성장 3,500 · 정예 5,500 · 레이드 권장 8,000 · 종결 11,000 CP부터 표시합니다.</p></details></section>
+<section class="cp-panel"><div class="cp-subhead"><h2>조합 분석</h2></div><div id="cp-feedback"></div><details id="cp-reference"><summary>기준 장비와 점수 비교</summary><p>기준 조합은 주무기·보조무기와 방어구 네 부위에 권장 각인을 적용합니다. 위 비교 점수는 장착한 장비만 합산합니다.</p><label>비교할 등급과 강화<select id="cp-tier"></select></label><p id="cp-reference-result"></p><p>직업에 맞는 전투 역할과 장비의 능력치를 반영합니다. 세트의 상시 수치만 비교 점수에 더하며, 조건부 효과는 발동 조건과 함께 표시합니다. 물리 위력 50, 주문·지원 위력 22, 최대 체력 56을 해당 기여 한 단위로 환산한 세트 추정치를 포함합니다. 공격력은 평타의 방어 적용 전 위력이며, 방어력·강인함은 장비 수치 합계입니다.</p><p>구간 배지는 조합 비교용입니다. 성장 3,500 · 정예 5,500 · 레이드 권장 8,000 · 종결 11,000점부터 표시합니다.</p></details></section>
 </div></main></body></html>

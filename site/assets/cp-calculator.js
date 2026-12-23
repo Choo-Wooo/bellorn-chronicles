@@ -32,12 +32,13 @@
     const source=isWeapon?geometry:armor.pieces.filter(p=>p.slot===active);
     const candidates=source.filter(i=>(!grade||i.grade===grade)&&(!kind||(isWeapon?i.category:i.profile)===kind)&&(!key||label(i).toLocaleLowerCase().includes(key)));
     const picks=[candidates.filter(isRecommended),candidates.filter(i=>!isRecommended(i))];
+    const groupLabel=isWeapon&&build().job===15?'능력치 비교용':'추천';
     const selected=loadout[active]?.item;
     let html=opt('','미착용');
     if(selected&&!candidates.includes(selected))html+='<optgroup label="현재 장착 중">'+opt(idOf(selected),optionName(selected))+'</optgroup>';
-    picks.forEach((items,i)=>{if(items.length)html+='<optgroup label="'+(i?'다른 장비':job()+' 추천')+'">'+items.map(item=>opt(idOf(item),optionName(item))).join('')+'</optgroup>';});
+    picks.forEach((items,i)=>{if(items.length)html+='<optgroup label="'+(i?'다른 장비':job()+' '+groupLabel)+'">'+items.map(item=>opt(idOf(item),optionName(item))).join('')+'</optgroup>';});
     el('item').innerHTML=html;el('item').value=selected?idOf(selected):'';
-    el('match').textContent=candidates.length+'종 · 추천 '+picks[0].length+'종';
+    el('match').textContent=candidates.length+'종 · '+groupLabel+' '+picks[0].length+'종';
   }
   function filterKinds(){
     const w=active==='weapon';el('kind-label').querySelector('span').textContent=w?'무기군':'방어구 유형';
@@ -96,10 +97,11 @@
     const armorHint=different.length?'<p>'+different.map(p=>esc(armor.profiles[p].name_ko)).join(', ')+' 부위에는 해당 방어구의 역할 비중을 적용합니다.</p>':'';
     const mixed=groupsWorn.size>1&&effects.length?'<p><strong>혼합 조합</strong>　'+groupsWorn.size+'개 계열을 함께 착용했습니다.</p>':'';
     const weapon=loadout.weapon?.item;
-    const hand=weapon?(weapon.rpg.combat?(CP_ENGINE.weaponRole(weapon,b).compatible?'직업 추천 무기입니다.':'이 무기는 '+ROLE_NAMES[CP_ENGINE.weaponRole(weapon,b).role]+'의 기여 비중을 적용합니다.'):'생활·연출용 무기입니다.'):'무기를 선택해 공격 기여를 비교하세요.';
+    const hand=b.job===15?'도감 무기는 능력치 비교용입니다. 샤먼의 평타와 기술에는 블레이즈 막대 기반 홀이나 성서가 필요합니다.':
+      weapon?(weapon.rpg.combat?(CP_ENGINE.weaponRole(weapon,b).compatible?'직업 추천 무기입니다.':'이 무기는 '+ROLE_NAMES[CP_ENGINE.weaponRole(weapon,b).role]+'의 기여 비중을 적용합니다.'):'생활·연출용 무기입니다.'):'무기를 선택해 공격 기여를 비교하세요.';
     const tip={tank:'방어구를 먼저 강화하면 생존 기여가 커집니다.',dps:'주무기를 먼저 강화해 공격 기여를 비교하세요.',support:'정신력과 회복 각인을 우선해 지원 기여를 높이세요.',hybrid:'공격과 지원 기여가 함께 오르는 부위를 비교하세요.'};
     el('feedback').innerHTML='<p><strong>'+fit+'</strong>　'+esc(armor.profiles[b.armor_profile].name_ko)+' · '+b.armor.map(k=>ITEM_ATTRIBUTES[k].split(' ')[0]).join(' / ')+'</p>'+armorHint+'<p>'+hand+' '+tip[b.role]+'</p>'+mixed+summary;
-    const t=el('tier').value.split('+');el('reference-result').textContent=job()+' · '+b.name+' 기준 '+itemNumber(CP_ENGINE.standard(buildId,t[0],+t[1]).cp,2)+' CP';
+    const t=el('tier').value.split('+');el('reference-result').textContent=job()+' · '+b.name+' 기준 '+itemNumber(CP_ENGINE.standard(buildId,t[0],+t[1]).cp,2)+' 장비 점수';
   }
   function trend(value,digits=1,suffix=''){
     const rounded=+value.toFixed(digits);if(!rounded)return '';

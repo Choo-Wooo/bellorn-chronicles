@@ -148,6 +148,9 @@ function equipmentChips(s,detail=false) {
   const labels=grants.map(c=>detail ? [c.name,c.hand,c.note===s.conversionBadge?'':c.note].filter(Boolean).join(' · ') : c.hand);
   const chips=[...new Set(labels)].map(label=>el('span',label,'chip hand'));
   if(!chips.length)chips.push(el('span','전직 장착 대상 외','chip'));
+  if(detail&&grants.some(c=>c.id==='shaman')){
+    chips.push(el('span','샤먼 장비는 능력치 비교용입니다. 평타와 기술에는 블레이즈 막대 기반 홀이나 성서가 필요합니다.','chip'));
+  }
   if(s.conversionBadge){
     const badge=el('span',s.conversionBadge,'chip conversion '+s.magicConversion);
     badge.title=s.conversionEffect; chips.push(badge);
