@@ -9,10 +9,10 @@ MANIFESTS = {
     "cinematic-manifest.json": (7_755, "de9daa0cf5a806b5681089fbc58eb1124b51e12bd16dd61337cbf12147d7f476"),
 }
 TRAILER = {
-    "bellorn-official-teaser-v2.mp4": (75_070_094, "20091b5bcc1d093d135e09fff99e34584531f6d4d5e59fbe512820e4c71dd66e"),
-    "bellorn-official-teaser-v2.webm": (74_287_157, "54f03adc3c9403e93fc4afa95db1850fb82fd9cf228fed8e4dae2be781ac88fd"),
-    "teaser-poster.jpg": (453_009, "a8af19bcb76c63e55d19e352f4e1fbe3e70c57761e4944014e92b36fadc441b0"),
-    "teaser-thumbnail-16x9.png": (1_993_190, "f1502959935f2409b5d183dfd51d3af7f9fb9d7a718026771762d67fef0f9ba9"),
+    "bellorn-official-teaser-v3.mp4": (78_414_866, "766a88cd7c896aee88cfd727dcea08ba365d84990714a821b2b62efc035018fe"),
+    "bellorn-official-teaser-v3.webm": (64_534_322, "e998b4d68924b6c8cdb55dafe4f43e91f417476eaf7f87d496501200afbfd3ad"),
+    "teaser-poster.jpg": (814_910, "4d5cc28b81911389db4a22c6157e0418bf4f4fb1e6108ed27aefcebe780f631f"),
+    "teaser-thumbnail-16x9.png": (2_221_459, "e8ba7a14c7341a081dc7cba0d0dcbc60301b60a6520dcf4e4f8e740148647f82"),
 }
 
 
