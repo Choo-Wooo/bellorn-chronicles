@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101615">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>공식 사운드트랙 · 벨로른 연대기</title>
   <meta name="description" content="WoochanChoo의 Bellorn Chronicles OST. 메인 테마와 16개 도시의 맑은 날, 비 오는 날 음악을 컨셉 아트와 함께 감상하세요.">
   <meta property="og:image" content="media/ost/art/main-theme.jpg">
@@ -107,10 +107,12 @@
     </div>
   </dialog>
   <aside id="mini" aria-label="간편 재생" hidden>
+    <span id="mini-progress" aria-hidden="true"></span>
     <a href="#player" id="return" title="플레이어로 이동"><span data-icon="up"></span><span id="mini-title"></span></a>
     <button type="button" id="mini-weather" hidden></button>
     <button type="button" id="mini-play" aria-label="재생"></button>
     <button type="button" id="mini-next" aria-label="다음 트랙" data-icon="next"></button>
+    <button type="button" id="mini-close" aria-label="플레이어 닫기" data-icon="close"></button>
   </aside>
 </body>
 </html>

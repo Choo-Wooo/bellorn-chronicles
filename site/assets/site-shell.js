@@ -131,4 +131,46 @@
   foot.className='realm-foot';
   foot.innerHTML='<div>'+brand+'<span>마인크래프트 Java Edition · 벨로른 공식 가이드</span><a href="#top" aria-label="페이지 맨 위로">맨 위로 ↑</a></div>';
   document.body.append(foot);
+
+  let ostHost=null;
+  try {
+    if(window.parent!==window && window.parent.__BELLORN_OST_HOST__) ostHost=window.parent.__BELLORN_OST_HOST__;
+  } catch {}
+  if(ostHost) {
+    document.body.classList.add('in-ost-host');
+    ostHost.syncUrl(location.href, document.title);
+    document.addEventListener('click', e => {
+      if(e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a=e.target.closest('a[href]');
+      if(!a || a.hasAttribute('download')) return;
+      const target=a.getAttribute('target');
+      if(target && target!=='_self') return;
+      const raw=a.getAttribute('href');
+      if(!raw || raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('javascript:')) return;
+      if(raw.startsWith('#')) {
+        setTimeout(() => ostHost.syncUrl(location.href, document.title), 0);
+        return;
+      }
+      let resolved;
+      try { resolved=new URL(a.href, location.href); } catch { return; }
+      if(resolved.origin!==location.origin) {
+        e.preventDefault();
+        window.top.location.href=resolved.href;
+        return;
+      }
+      if(resolved.pathname===location.pathname && resolved.search===location.search && resolved.hash) {
+        setTimeout(() => ostHost.syncUrl(location.href, document.title), 0);
+        return;
+      }
+      if(ostHost.canNavigate(resolved.href)) {
+        e.preventDefault();
+        ostHost.navigate(resolved.href);
+      }
+    });
+    window.addEventListener('hashchange', () => ostHost.syncUrl(location.href, document.title));
+    document.addEventListener('play', e => {
+      const media=e.target;
+      if(media && media.tagName==='VIDEO' && !media.muted && media.volume>0) ostHost.pauseForMedia();
+    }, true);
+  }
 })();
