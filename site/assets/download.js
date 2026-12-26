@@ -23,7 +23,7 @@
     });
   }
   const checks = [...document.querySelectorAll('.dl-checks input')];
-  const key = 'bellorn-onboarding-0200';
+  const key = 'bellorn-onboarding-0201';
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (Array.isArray(saved)) checks.forEach(box => {box.checked = saved.includes(box.value);});
