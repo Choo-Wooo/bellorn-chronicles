@@ -61,3 +61,9 @@ body[data-page=guide] .realm-table td,body[data-page=guide] .realm-table th{font
 
 .hero-buttons{flex-wrap:wrap}
 @media(max-width:500px){.hero-buttons{gap:7px}.hero-buttons a,.hero-buttons button{padding-inline:10px;font-size:12px}}
+a.atlas-card{text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+a.atlas-card img{height:auto;aspect-ratio:16/9;transition:transform .35s}
+a.atlas-card:hover,a.atlas-card:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+a.atlas-card:hover img,a.atlas-card:focus-visible img{transform:scale(1.04)}
+.atlas-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+.atlas-meta em{font:600 11px var(--mono);font-style:normal;color:var(--gold);white-space:nowrap}

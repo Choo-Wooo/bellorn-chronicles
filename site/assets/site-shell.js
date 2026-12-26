@@ -28,10 +28,11 @@
   const nav = document.createElement('nav');
   nav.className = 'realm-nav';
   nav.setAttribute('aria-label','주 메뉴');
+  const soundtrack = '<a class="realm-top" href="ost.html"'+(page==='ost'?' aria-current="page"':'')+'>사운드트랙</a>';
   const downloadState = page==='download'?' aria-current="page"':'';
   const downloadAction = '<a class="realm-download" href="download.html"'+downloadState+'><span aria-hidden="true">↓</span> 다운로드</a>';
   const downloadMenu = '<a class="realm-download-menu" href="download.html"'+downloadState+'>다운로드 · 접속 방법</a>';
-  nav.innerHTML = '<div class="realm-nav-in">'+brand+'<button class="realm-menu" type="button" aria-expanded="false" aria-controls="realm-links" aria-label="메뉴 열기"><i></i><i></i><i></i></button><div id="realm-links"><a class="realm-top" href="index.html"'+(page==='index'?' aria-current="page"':'')+'>홈</a>'+groups.map(groupMenu).join('')+downloadMenu+'</div><span class="realm-version"><i></i> JAVA 1.21.1</span>'+downloadAction+'</div>';
+  nav.innerHTML = '<div class="realm-nav-in">'+brand+'<button class="realm-menu" type="button" aria-expanded="false" aria-controls="realm-links" aria-label="메뉴 열기"><i></i><i></i><i></i></button><div id="realm-links"><a class="realm-top" href="index.html"'+(page==='index'?' aria-current="page"':'')+'>홈</a>'+groups.map(groupMenu).join('')+soundtrack+downloadMenu+'</div><span class="realm-version"><i></i> JAVA 1.21.1</span>'+downloadAction+'</div>';
   document.body.prepend(nav);
   const mobile = matchMedia('(max-width:900px)');
   const menu = nav.querySelector('.realm-menu');

@@ -144,8 +144,8 @@ def validate(site):
     ancillary.update([ROOT / "README.md", ROOT / ".gitignore"])
     repository_bytes = total + sum(p.stat().st_size for p in ancillary
                                    if not p.is_relative_to(PUBLIC) and p.is_file())
-    if repository_bytes >= 800_000_000:
-        raise ValueError("Repository content exceeds the 800 MB budget")
+    if repository_bytes >= 950_000_000:
+        raise ValueError("Repository content exceeds the 950 MB budget")
     print(f"{count} files, {total:,} bytes, largest {maximum:,} bytes; "
           f"{len(cinematics)} cinematic files verified", flush=True)
 

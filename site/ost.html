@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101615">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>공식 사운드트랙 · 벨로른 연대기</title>
+  <meta name="description" content="WoochanChoo의 Bellorn Chronicles OST. 메인 테마와 16개 도시의 맑은 날, 비 오는 날 음악을 컨셉 아트와 함께 감상하세요.">
+  <meta property="og:image" content="media/ost/art/main-theme.jpg">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="assets/ost.css">
+  <script defer src="assets/site-shell.js"></script>
+  <script defer src="data/ost-data.js"></script>
+  <script defer src="assets/ost.js"></script>
+</head>
+<body data-page="ost" id="top">
+  <main class="realm-wrap">
+    <header class="album-head">
+      <div>
+        <p class="realm-over" lang="en">Original Soundtrack</p>
+        <h1 class="realm-h">공식 사운드트랙</h1>
+      </div>
+      <span class="ornament" aria-hidden="true"></span>
+      <div class="album-length"><span data-icon="disc">33곡</span><span id="runtime" data-icon="clock"></span></div>
+    </header>
+
+    <section id="player" aria-label="사운드트랙 플레이어">
+      <button class="artwork stage" id="stage" type="button" aria-haspopup="dialog" aria-label="메인 테마 일러스트 크게 보기">
+        <img src="media/ost/art/main-theme.jpg" width="1280" height="720" fetchpriority="high" alt="벨로른 성 상공을 나는 독수리">
+        <span class="expand" data-icon="expand" aria-hidden="true">크게 보기</span>
+      </button>
+      <div class="console">
+        <audio id="audio" preload="none"></audio>
+        <div class="now">
+          <span><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Now Playing</span>
+          <span>Track <strong id="number">01</strong> / 33</span>
+        </div>
+        <div class="song" aria-live="polite" aria-atomic="true">
+          <h2 id="title" lang="en">Wings over the Kingdom</h2>
+          <p id="location">메인 테마 · Main Theme</p>
+          <p id="position" class="coordinates" hidden></p>
+        </div>
+        <p class="credits">Composed by <strong>WoochanChoo</strong> · Bellorn Chronicles OST</p>
+        <div id="weather" role="group" aria-label="날씨별 음악" hidden>
+          <button type="button" data-weather="clear" data-icon="sun">맑음</button>
+          <button type="button" data-weather="rain" data-icon="rain">비 올 때 (Rain)</button>
+        </div>
+        <div class="timeline">
+          <canvas id="spectrum" width="800" height="100" aria-hidden="true"></canvas>
+          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="재생 위치">
+          <div class="times"><span id="elapsed">00:00</span><span id="duration"></span></div>
+        </div>
+        <div class="transport" role="group" aria-label="재생 제어">
+          <button id="shuffle" type="button" data-icon="shuffle" aria-label="셔플" aria-pressed="false"></button>
+          <button id="prev" type="button" data-icon="prev" aria-label="이전 트랙"></button>
+          <button id="play" class="primary" type="button" data-icon="play" aria-label="재생" aria-keyshortcuts="Space"></button>
+          <button id="next" type="button" data-icon="next" aria-label="다음 트랙"></button>
+          <button id="repeat" type="button" data-icon="repeat" aria-label="반복 꺼짐" aria-pressed="false"></button>
+        </div>
+        <div class="utilities">
+          <div class="volume">
+            <button type="button" id="mute" data-icon="volume" aria-label="음소거" aria-pressed="false" aria-keyshortcuts="M"></button>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="볼륨">
+          </div>
+          <a id="download" class="download" data-icon="download" download>MP3 다운로드</a>
+        </div>
+        <p id="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <section id="spotlight" aria-label="메인 테마">
+      <button type="button" id="main-play" data-track="1" aria-label="메인 테마 재생">
+        <span class="preview"><img width="1280" height="720" src="media/ost/art/main-theme.jpg" alt=""><span data-icon="play"></span></span>
+        <span class="main-name"><small>Track 01</small> <strong lang="en">Wings over the Kingdom <span>(Main Theme)</span></strong></span>
+        <span class="time"></span>
+      </button>
+      <a class="download" id="main-download" download data-icon="download" aria-label="메인 테마 MP3 다운로드"><span>MP3 다운로드</span></a>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-heading">
+      <header>
+        <h2 id="gallery-heading">도시별 음악</h2>
+        <div id="regions" role="group" aria-label="권역 필터">
+          <button type="button" data-region="0" aria-pressed="true">전체 (16)</button>
+          <button type="button" data-region="1" aria-pressed="false">왕도 · 교역도시</button>
+          <button type="button" data-region="2" aria-pressed="false">항구 · 호수</button>
+          <button type="button" data-region="3" aria-pressed="false">초원 · 숲 · 광산</button>
+          <button type="button" data-region="4" aria-pressed="false">변경 · 성채</button>
+        </div>
+      </header>
+      <div id="towns"></div>
+    </section>
+    <div class="shortcuts" aria-label="키보드 단축키">
+      <span><kbd>Space</kbd> 재생 · 일시정지</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> 10초 이동</span>
+      <span><kbd>M</kbd> 음소거</span>
+    </div>
+    <noscript>사운드트랙을 들으려면 JavaScript를 켜 주세요.</noscript>
+  </main>
+  <dialog id="lightbox" aria-labelledby="art-title">
+    <img src="media/ost/art/main-theme.jpg" alt="">
+    <div><h2 id="art-title">Wings over the Kingdom</h2>
+      <button type="button" id="close" aria-label="일러스트 닫기" data-icon="close" autofocus></button>
+    </div>
+  </dialog>
+  <aside id="mini" aria-label="간편 재생" hidden>
+    <a href="#player" id="return" title="플레이어로 이동"><span data-icon="up"></span><span id="mini-title"></span></a>
+    <button type="button" id="mini-weather" hidden></button>
+    <button type="button" id="mini-play" aria-label="재생"></button>
+    <button type="button" id="mini-next" aria-label="다음 트랙" data-icon="next"></button>
+  </aside>
+</body>
+</html>
