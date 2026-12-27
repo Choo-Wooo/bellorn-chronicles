@@ -63,3 +63,56 @@
  #realm-links .realm-download-menu{display:block;min-height:44px;padding:13px 8px;border-top:1px solid #4e5848;color:var(--gold);font:700 15px/1.3 var(--sans);text-decoration:none}
  #realm-links .realm-download-menu[aria-current=page]{background:#28352b}
 }
+
+/* Season 1 pre-registration announcement */
+html:has(.prereg-modal[open]){overflow:hidden}
+.prereg-modal{
+  --gutter:clamp(18px,5vw,30px);
+  width:92vw;max-width:min(500px,92vw);max-height:92vh;max-height:92dvh;
+  margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  border:1px solid #ae9161;border-radius:6px;box-shadow:0 20px 80px #000b;
+  background:var(--obsidian);color:var(--paper);font:14px/1.5 var(--sans);
+  text-align:center;word-break:keep-all;overflow-wrap:anywhere
+}
+.prereg-modal::backdrop{background:#040a09bf;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.prereg-art{position:relative;height:clamp(115px,22dvh,165px);background:var(--slate)}
+.prereg-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.prereg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 36%,#10161559 60%,var(--obsidian));pointer-events:none}
+.prereg-art span{
+  position:absolute;z-index:1;bottom:12px;left:50%;transform:translateX(-50%);
+  width:max-content;max-width:100%;padding:5px 13px;border:1px solid #ffe4ad;border-radius:99px;
+  background:var(--gold);color:var(--obsidian);font:750 13px/1.35 var(--sans);box-shadow:0 3px 15px #0006
+}
+.prereg-modal .prereg-x{
+  position:absolute;z-index:1;top:10px;right:10px;display:grid;place-items:center;
+  width:44px;height:44px;padding:0;border:1px solid #e5c38b88;border-radius:50%;
+  background:#101615d9;color:var(--paper);font:26px/1 var(--sans);outline-offset:-5px
+}
+.prereg-modal .prereg-x:hover{background:var(--slate);color:var(--gold);border-color:currentColor}
+.prereg-copy{padding:4px var(--gutter) 20px}
+.prereg-season{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;color:var(--emerald);font:600 11px/1.5 var(--mono);letter-spacing:.13em}
+.prereg-season::before,.prereg-season::after{content:"";width:28px;height:1px;background:currentColor;opacity:.55}
+.prereg-modal h2{margin:7px 0;color:var(--paper);font:700 clamp(24px,6.7vw,34px)/1.25 var(--serif);letter-spacing:-.055em}
+.prereg-modal h2 em{font-style:normal;color:var(--gold)}
+#prereg-modal-lead{margin:0;color:var(--mist);text-wrap:balance}
+.prereg-rewards{margin:18px 0;padding:0 15px;list-style:none;text-align:left;background:var(--slate);border-block:1px solid #64593f}
+.prereg-rewards li{display:flex;gap:13px;align-items:center;padding:10px 0}
+.prereg-rewards li+li{border-top:1px solid var(--line)}
+.prereg-rewards svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--gold);stroke-linejoin:round;stroke-linecap:round;stroke-width:1.5}
+.prereg-rewards li:last-child svg{stroke:var(--emerald)}
+.prereg-rewards strong{display:block;color:var(--paper);font:700 15px/1.5 var(--sans)}
+.prereg-rewards span{display:block;color:var(--mist);font-size:13px;text-wrap:pretty}
+.prereg-rewards span span{display:inline-block}
+.prereg-modal .prereg-cta{width:100%;min-height:48px;font-size:16px;border-radius:3px}
+.prereg-tools{display:flex;justify-content:space-between;gap:8px;padding:2px calc(var(--gutter) - 10px);border-top:1px solid var(--line);background:#0d1211}
+.prereg-tools button{min-width:48px;min-height:44px;padding:8px 10px;background:transparent;border:0;color:var(--mist);font:600 14px/1.4 var(--sans);outline-offset:-2px}
+.prereg-tools button:hover,.prereg-tools button:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:420px){
+  .prereg-rewards{padding-inline:12px}
+  .prereg-rewards li{gap:10px}
+  .prereg-season{font-size:10px;gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .prereg-modal[open]{animation:prereg-enter .22s ease-out}
+  @keyframes prereg-enter{from{opacity:0;transform:translateY(8px)}}
+}

@@ -174,4 +174,11 @@
       if(media && media.tagName==='VIDEO' && !media.muted && media.volume>0) ostHost.pauseForMedia();
     }, true);
   }
+
+  if(page !== 'preregister' && window.parent === window) {
+    const popup = document.createElement('script');
+    popup.defer = true;
+    popup.src = 'assets/prereg-popup.js';
+    document.head.append(popup);
+  }
 })();
