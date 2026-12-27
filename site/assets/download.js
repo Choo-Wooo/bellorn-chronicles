@@ -67,4 +67,39 @@
       notify(copied ? '서버 주소를 복사했습니다.' : '선택된 주소를 Ctrl+C 또는 ⌘C로 복사하세요.');
     });
   }
+
+  // Keep displayed launcher & pack version labels automatically synced with R2 manifest.
+  const RELEASE_API = 'https://bellorn-prereg.bellorn-chronicles.workers.dev/api/latest-release';
+  fetch(RELEASE_API, { method: 'GET', mode: 'cors', cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || !data.ok) return;
+      const lv = data.launcherVersion;
+      const pv = data.packVersion;
+      if (lv && pv) {
+        for (const el of document.querySelectorAll('[data-release-badge]')) {
+          el.textContent = `LAUNCHER ${lv} · PACK ${pv}`;
+        }
+      }
+      if (lv) {
+        for (const el of document.querySelectorAll('[data-release-title]')) {
+          el.textContent = `Bellorn Chronicles Launcher v${lv}`;
+        }
+        for (const el of document.querySelectorAll('[data-release-tag]')) {
+          el.textContent = `launcher-v${lv}`;
+        }
+      }
+      if (data.files) {
+        for (const el of document.querySelectorAll('[data-release-file]')) {
+          const name = data.files[el.dataset.releaseFile];
+          if (name) el.textContent = name;
+        }
+      }
+      if (data.serverAddress) {
+        for (const el of document.querySelectorAll('[data-release-address]')) {
+          el.textContent = data.serverAddress;
+        }
+      }
+    })
+    .catch(() => {});
 })();

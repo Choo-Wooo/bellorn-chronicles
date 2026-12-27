@@ -28,7 +28,7 @@ PREREG_CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-i
 
 
 def expected_csp(path):
-    return PREREG_CSP if path.name == "preregister.html" else CSP
+    return PREREG_CSP if path.name in {"preregister.html", "download.html"} else CSP
 FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%23101615%22 d=%22M0 0h32v32H0z%22/%3E%3Cpath fill=%22%23e5c38b%22 d=%22m16 3 11 7-2 12-9 7-9-7-2-12z%22/%3E%3Cpath fill=%22%23213730%22 d=%22m16 8 6 4-1 8-5 4-5-4-1-8z%22/%3E%3C/svg%3E">'
 POLICY = re.compile(r'<meta\s+http-equiv="Content-Security-Policy"[^>]*>', re.I)
 STYLE_URL = re.compile(r'url\(\s*(["\']?)(.*?)\1\s*\)', re.I)
