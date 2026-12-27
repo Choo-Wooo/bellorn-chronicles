@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101615">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; frame-src 'self'; connect-src https://bellorn-prereg.bellorn-chronicles.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>사전 예약 · 벨로른 연대기</title>
+<meta property="og:image" content="media/ost/art/main-theme.jpg">
+<meta name="description" content="벨로른 연대기 시즌 1 사전 예약에 참여하고 S급 치장 뽑기 상자(상의·하의), S급 가구 뽑기 상자, 스타트업 패키지를 받으세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%23101615%22 d=%22M0 0h32v32H0z%22/%3E%3Cpath fill=%22%23e5c38b%22 d=%22m16 3 11 7-2 12-9 7-9-7-2-12z%22/%3E%3Cpath fill=%22%23213730%22 d=%22m16 8 6 4-1 8-5 4-5-4-1-8z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/preregister.css">
+<script defer src="assets/site-shell.js"></script>
+<script defer src="assets/preregister.js"></script>
+</head>
+<body data-page="preregister" id="top">
+<main class="pr-main">
+  <header class="pr-hero">
+    <img src="media/ost/art/main-theme.jpg" alt="벨로른 성 전경 컨셉 아트">
+    <div class="pr-wrap">
+      <div class="pr-hero-copy">
+        <p class="pr-kicker"><i></i> SEASON 1 PRE-REGISTRATION · JAVA 1.21.1</p>
+        <h1>벨로른 연대기<br><em>사전 예약</em></h1>
+        <p class="pr-lead">정식 오픈 전 Mojang ID를 미리 등록하세요. 사전 예약자 전원에게 <strong>S급 치장 뽑기 상자(상의·하의)</strong>, <strong>S급 가구 뽑기 상자</strong>, 그리고 첫날 모험을 여는 <strong>초기 정착 스타트업 패키지</strong>를 지급합니다.</p>
+        <div class="pr-hero-actions">
+          <a class="realm-action" href="#apply">지금 사전 예약하기 <span aria-hidden="true">↓</span></a>
+          <a class="realm-secondary" href="#rewards">보상 구성 보기</a>
+          <a class="realm-secondary" href="download.html">접속 방법 미리보기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="pr-counter" id="pr-counter" aria-live="polite">
+          <span class="pr-dot" aria-hidden="true"></span>
+          <span>현재 사전 예약 참여</span>
+          <strong id="pr-count-num">—</strong>
+          <span>명</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="pr-section" id="rewards" aria-labelledby="rewards-heading">
+    <div class="pr-wrap">
+      <div class="realm-section-head">
+        <div>
+          <p class="realm-over">Startup package rewards</p>
+          <h2 class="realm-h" id="rewards-heading">사전 예약 스타트업 패키지</h2>
+          <p class="realm-sub">사전 예약에 참여한 모든 정품 Java 계정으로 정식 오픈 당일 지급됩니다.</p>
+        </div>
+        <span class="pr-badge-gold">1계정 1회 · 전원 지급</span>
+      </div>
+
+      <div class="pr-featured-grid">
+        <article class="pr-s-card">
+          <div class="pr-s-head">
+            <span class="tier tier-S">S급</span>
+            <small>SPECIAL COSMETICS GACHA</small>
+          </div>
+          <h3>스페셜 치장 뽑기 상자 <em>(상의 1 · 하의 1)</em></h3>
+          <p>벨로른 스페셜 치장 뽑기 라인업(상의 103종 · 하의 66종)에서 나만의 캐릭터를 완성하는 <strong>상의 1개</strong>와 <strong>하의 1개</strong>를 획득할 수 있는 S급 뽑기 상자입니다.</p>
+          <ul class="pr-s-list">
+            <li>S급 스페셜 치장 뽑기 상자 [상의] × 1</li>
+            <li>S급 스페셜 치장 뽑기 상자 [하의] × 1</li>
+          </ul>
+          <a class="pr-card-link" href="cosmetics.html">치장템 도감 995종 미리보기 <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="pr-s-card">
+          <div class="pr-s-head">
+            <span class="tier tier-S">S급</span>
+            <small>SPECIAL HOME DECOR GACHA</small>
+          </div>
+          <h3>스페셜 가구 뽑기 상자 <em>(1개)</em></h3>
+          <p>내 집 꾸미기를 위한 장인 의뢰 <strong>스페셜 가구 랜덤 뽑기 상자</strong>입니다. 가구 도감 1,310종 중 스페셜 등급 인테리어 가구를 획득해 거점을 꾸밀 수 있습니다.</p>
+          <ul class="pr-s-list">
+            <li>S급 스페셜 가구 뽑기 상자 [집 꾸미기] × 1</li>
+            <li>가구 도감 3D 입체 미리보기 지원</li>
+          </ul>
+          <a class="pr-card-link" href="furniture.html">가구 도감 1,310종 미리보기 <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+
+      <div class="pr-starter-grid" aria-label="초기 정착 지원품">
+        <article class="pr-loot">
+          <span class="pr-loot-qty">1,000 주화</span>
+          <h4>초기 정착 지원금</h4>
+          <p>왕도 상점, 교역소, 생활 도구 구매와 초반 이동에 바로 활용할 수 있는 정착 자금.</p>
+        </article>
+        <article class="pr-loot">
+          <span class="pr-loot-qty">× 3장</span>
+          <h4>도시 귀환 주문서</h4>
+          <p>대륙 탐험 중 언제든 안전 거점으로 즉시 귀환할 수 있는 필수 이동 주문서.</p>
+        </article>
+        <article class="pr-loot">
+          <span class="pr-loot-qty">× 3개</span>
+          <h4>일반 포획 그물</h4>
+          <p>필드에서 야생 동물과 탈것을 직접 포획해 길들이기 시작할 수 있는 조련 그물.</p>
+        </article>
+        <article class="pr-loot">
+          <span class="pr-loot-qty">× 16 + 칭호</span>
+          <h4>고급 요리 &amp; 선구자 칭호</h4>
+          <p>초반 사냥과 던전을 든든히 버티는 고급 요리 16개와 사전 예약 한정 칭호 <strong>《벨로른의 선구자》</strong>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pr-section pr-apply-section" id="apply" aria-labelledby="apply-heading">
+    <div class="pr-wrap">
+      <div class="pr-apply-grid">
+        <div class="pr-form-card">
+          <p class="realm-over">Register now</p>
+          <h2 class="realm-h" id="apply-heading">사전 예약 신청</h2>
+          <p class="realm-sub">Minecraft Java Edition 정품 닉네임(Mojang ID)과 안내받을 이메일을 입력해 주세요.</p>
+
+          <form id="prereg-form" novalidate data-endpoint="https://bellorn-prereg.bellorn-chronicles.workers.dev/api/register" data-stats="https://bellorn-prereg.bellorn-chronicles.workers.dev/api/stats">
+            <div class="pr-honeypot" aria-hidden="true">
+              <label for="pr-website">Website</label>
+              <input id="pr-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="pr-field">
+              <label for="pr-mojang">Mojang ID (마인크래프트 Java 닉네임) <span class="pr-req" aria-hidden="true">*</span></label>
+              <input id="pr-mojang" name="mojangId" type="text" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="username" spellcheck="false" placeholder="예: Bellorn_Hero">
+              <small id="pr-mojang-help">영문·숫자·밑줄(_) 조합 3~16자. 오픈 당일 화이트리스트 등록 및 보상 지급 기준입니다.</small>
+            </div>
+
+            <div class="pr-field">
+              <label for="pr-name">이름 (또는 호칭) <span class="pr-req" aria-hidden="true">*</span></label>
+              <input id="pr-name" name="name" type="text" required maxlength="40" autocomplete="name" placeholder="예: 홍길동">
+              <small>운영자 확인 및 오픈 안내 메일 발송에 사용됩니다.</small>
+            </div>
+
+            <div class="pr-field">
+              <label for="pr-email">이메일 주소 <span class="pr-req" aria-hidden="true">*</span></label>
+              <input id="pr-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="example@email.com">
+              <small>정식 오픈 일정, 전용 접속기 안내, 화이트리스트 등록 완료 알림을 보내 드립니다.</small>
+            </div>
+
+            <div class="pr-consent-box">
+              <label class="pr-checkbox">
+                <input id="pr-consent" name="consent" type="checkbox" required>
+                <span><strong>[필수]</strong> 사전 예약 접수, 오픈 일정 안내 및 인게임 보상 지급을 위한 개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <details class="pr-privacy-details">
+                <summary>개인정보 수집·이용 및 파기 안내 보기</summary>
+                <ul>
+                  <li><strong>수집 항목:</strong> Mojang ID(Java Edition 닉네임), 이름(호칭), 이메일 주소</li>
+                  <li><strong>이용 목적:</strong> 화이트리스트 사전 등록, 정식 오픈 안내 이메일 발송, 사전 예약 스타트업 패키지 지급</li>
+                  <li><strong>보유 및 파기:</strong> 정식 오픈 후 보상 지급 완료 시 또는 신청자의 삭제 요청 시 지체 없이 파기합니다.</li>
+                  <li><strong>보안 처리:</strong> 중복 신청 방지용 접속 기록은 원문 IP를 저장하지 않고 단방향 암호화 해시로만 처리합니다.</li>
+                </ul>
+              </details>
+            </div>
+
+            <div id="pr-error" class="pr-alert pr-alert-error" role="alert" hidden></div>
+
+            <button type="submit" id="pr-submit" class="realm-action pr-submit-btn">
+              <span class="pr-btn-label">사전 예약 완료하고 스타트업 패키지 예약하기</span>
+            </button>
+          </form>
+
+          <div id="pr-done" class="pr-done" hidden tabindex="-1" aria-live="polite">
+            <div class="pr-done-badge">✓ PRE-REGISTRATION COMPLETE</div>
+            <h3>사전 예약이 완료되었습니다</h3>
+            <p class="pr-done-sub">정식 오픈 당일 아래 Mojang ID로 접속하시면 스타트업 패키지가 지급됩니다.</p>
+            <dl class="pr-receipt">
+              <div><dt>예약 번호</dt><dd id="pr-res-code">—</dd></div>
+              <div><dt>등록된 Mojang ID</dt><dd id="pr-res-mojang">—</dd></div>
+              <div><dt>예약 보상</dt><dd>S급 치장 상자(상·하의) + S급 가구 상자 + 스타트업 패키지</dd></div>
+            </dl>
+            <div class="pr-done-actions">
+              <a class="realm-action" href="download.html">전용 접속기 미리 설치하기 <span aria-hidden="true">↗</span></a>
+              <a class="realm-secondary" href="classes.html">아홉 직업 미리 살펴보기</a>
+              <button type="button" class="realm-plain" id="pr-reset-btn">다른 계정으로 신청</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="pr-aside">
+          <div class="pr-info-box">
+            <h3>진행 절차</h3>
+            <ol class="pr-steps">
+              <li>
+                <span>01</span>
+                <div>
+                  <strong>사전 예약 접수</strong>
+                  <p>Mojang ID·이름·이메일을 입력하면 즉시 예약 번호가 발급됩니다.</p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <strong>화이트리스트 &amp; 오픈 안내</strong>
+                  <p>정식 오픈 전 입력하신 이메일로 일정과 전용 접속기 가이드를 보내 드립니다.</p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <strong>오픈 당일 보상 수령</strong>
+                  <p>등록한 Mojang ID로 서버에 접속하면 S급 뽑기 상자와 스타트업 패키지를 받습니다.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="pr-info-box">
+            <h3>유의 사항</h3>
+            <ul class="pr-notes">
+              <li>본 서버는 <strong>Minecraft Java Edition 1.21.1</strong> 정품 계정 전용입니다. (Bedrock·비정품 불가)</li>
+              <li>Mojang ID와 이메일 기준으로 <strong>1인 1회</strong>만 신청할 수 있습니다.</li>
+              <li>오픈 전 마인크래프트 닉네임을 변경하실 경우, 기존 예약 번호와 함께 운영자에게 알려 주세요.</li>
+              <li>사전 예약 보상 구성은 정식 오픈 밸런스에 따라 동등 이상의 혜택으로 조정될 수 있습니다.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

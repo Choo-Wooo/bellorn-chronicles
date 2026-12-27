@@ -21,6 +21,14 @@ MOVED_STYLES = ("portal.css", "download.css")
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob:; media-src 'self' blob: data:; frame-src 'self'; "
        "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+PREREG_CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+              "img-src 'self' data: blob:; media-src 'self' blob: data:; frame-src 'self'; "
+              "connect-src https://bellorn-prereg.bellorn-chronicles.workers.dev; "
+              "object-src 'none'; base-uri 'none'; form-action 'none'")
+
+
+def expected_csp(path):
+    return PREREG_CSP if path.name == "preregister.html" else CSP
 FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%23101615%22 d=%22M0 0h32v32H0z%22/%3E%3Cpath fill=%22%23e5c38b%22 d=%22m16 3 11 7-2 12-9 7-9-7-2-12z%22/%3E%3Cpath fill=%22%23213730%22 d=%22m16 8 6 4-1 8-5 4-5-4-1-8z%22/%3E%3C/svg%3E">'
 POLICY = re.compile(r'<meta\s+http-equiv="Content-Security-Policy"[^>]*>', re.I)
 STYLE_URL = re.compile(r'url\(\s*(["\']?)(.*?)\1\s*\)', re.I)
@@ -38,7 +46,7 @@ def prepare_text(path, text):
                                 'id="player" controls playsinline preload="auto"')
         for name in MOVED_STYLES:
             text = text.replace('href="assets/' + name + '"', 'href="' + name + '"')
-        tag = '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">'
+        tag = '<meta http-equiv="Content-Security-Policy" content="' + expected_csp(path) + '">'
         if POLICY.search(text):
             text = POLICY.sub(tag, text)
         else:
@@ -101,7 +109,7 @@ def check_url(root, page, url):
 
 def validate(site):
     pages = {"index", "classes", "weapons", "armor", "guide", "cp-calculator", "cosmetics",
-             "furniture", "download", "world"}
+             "furniture", "download", "world", "preregister"}
     if not all((site / (name + ".html")).is_file() for name in pages) or not (site / ".nojekyll").is_file():
         raise ValueError("Incomplete public site")
     count = total = maximum = 0
@@ -129,7 +137,7 @@ def validate(site):
         if file.suffix == ".html":
             refs = References()
             refs.feed(text)
-            if refs.csp != CSP:
+            if refs.csp != expected_csp(file):
                 raise ValueError(f"Missing HTTPS content policy: {file}")
             for url in refs.urls:
                 check_url(site, file, url)
