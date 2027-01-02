@@ -5,7 +5,7 @@
 
 /* Server profile and comparison tabs */
 .profile-tabs {display:flex;max-width:1320px;margin-top:18px;border-bottom:1px solid var(--line)}
-.profile-tabs button {padding:12px 20px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mist);font:600 15px var(--sans)}
+.profile-tabs button {word-break:keep-all;padding:12px 20px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mist);font:600 15px var(--sans)}
 .profile-tabs button[aria-selected=true] {color:var(--gold);border-color:var(--gold);background:linear-gradient(transparent,#e5c38b10)}
 #profile-panel {font-variant-numeric:tabular-nums}
 .profile-result {position:sticky;top:88px;overflow-wrap:anywhere}
@@ -35,7 +35,7 @@
   .profile-tabs button {padding:12px 10px;font-size:14px}
   #profile-axes {gap:10px 15px}
   #profile-axes label,#profile-axes b {font-size:12px}
-  #profile-points {font-size:14px}
+  #profile-points {font-size:14px;white-space:nowrap}
   #profile-paths button {flex:auto;padding:9px}
   #profile-panel .cp-subhead {flex-wrap:wrap}
   #profile-panel .profile-inputs :is(input[type=number],select) {font-size:16px}

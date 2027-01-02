@@ -24,7 +24,7 @@
 <main>
 <div class="profile-tabs realm-wrap" role="tablist" aria-label="CP 계산 방식">
   <button type="button" role="tab" id="gear-tab" aria-controls="gear-panel" aria-selected="true">장비 비교</button>
-  <button type="button" role="tab" id="profile-tab" aria-controls="profile-panel" aria-selected="false" tabindex="-1">서버 프로필 · 발자취 예상</button>
+  <button type="button" role="tab" id="profile-tab" aria-controls="profile-panel" aria-selected="false" tabindex="-1">서버 프로필 · 영웅의 서</button>
 </div>
 <div id="gear-panel" role="tabpanel" aria-labelledby="gear-tab" class="cp-layout realm-wrap">
 <aside class="cp-character-panel"><div class="cp-stage"><div class="cp-stage-head"><p class="realm-over">Character</p><h2 id="cp-portrait-name">모험가의 장비</h2><span id="cp-portrait-role"></span></div>
@@ -48,10 +48,10 @@
     <div class="cp-score" aria-live="polite"><strong id="profile-final">—</strong><span class="gain" id="profile-gain"></span></div>
     <dl>
       <div><dt>기준 CP (C₀)</dt><dd id="profile-base"></dd></div>
-      <div><dt>발자취 비중 <small>상한 18%</small></dt><dd id="profile-share"></dd></div>
+      <div><dt>영웅의 가호 비중 <small>상한 18%</small></dt><dd id="profile-share"></dd></div>
       <div><dt>보정 계수 K</dt><dd id="profile-k"></dd></div>
     </dl>
-    <h3>발자취 효과</h3>
+    <h3>영웅의 가호</h3>
     <dl class="profile-effects">
       <div><dt id="profile-stat">주력</dt><dd id="profile-u"></dd></div>
       <div><dt>최대 체력</dt><dd id="profile-hp"></dd></div>
@@ -75,14 +75,14 @@
       </div>
       <p class="cp-note" id="profile-equipment"></p>
       <details><summary>기준 능력치 입력 방법</summary>
-        <p>발자취와 일시 효과를 뺀 상태에서 장비와 수련 랭크를 포함한 값을 입력하세요. 워로드는 0.85 보정 후 공격력, 팔라딘은 마력을 사용합니다. 최대 체력은 하트 한 칸당 2입니다.</p>
+        <p>영웅의 가호와 일시 효과를 뺀 상태에서 장비와 수련 랭크를 포함한 값을 입력하세요. 워로드는 0.85 보정 후 공격력, 팔라딘은 마력을 사용합니다. 최대 체력은 하트 한 칸당 2입니다.</p>
         <p>자원 회복 가산은 장비 수치와 자원 수련 랭크당 0.2의 합입니다. 기본 회복 5와 정신력 배율은 제외하며, 사제 계열에서만 CP에 반영합니다.</p>
         <p>프리셋은 전투 Lv.30, 수련 29점, S급 주손과 방어구 네 부위 +15 기준입니다. 화면에 표시한 소수보다 정밀한 원래 값으로 계산합니다.</p>
       </details>
     </section>
     <section class="cp-panel">
-      <div class="cp-subhead"><h2>벨로른의 발자취</h2><strong id="profile-points"></strong></div>
-      <div id="profile-paths" aria-label="발자취 점수 예시">
+      <div class="cp-subhead"><h2>영웅의 서</h2><strong id="profile-points"></strong></div>
+      <div id="profile-paths" aria-label="영웅 점수 예시">
         <button type="button" data-points="0">0점</button><button type="button" data-points="100">100점</button>
         <button type="button" data-points="300">300점 핵심★</button><button type="button" data-points="600">600점</button>
         <button type="button" data-points="1000">1,000점 완성</button>

@@ -117,13 +117,13 @@
       value.textContent = slider.value + ' / ' + slider.max;
       return slider.valueAsNumber;
     });
-    el('points').textContent = format(sum(points)) + ' / 1,000점';
+    el('points').textContent = '영웅 점수 ' + format(sum(points)) + ' / 1,000점';
     for (const btn of buttons) {
       btn.setAttribute('aria-pressed', points.every((p,i) => p === paths[btn.dataset.points][i]));
     }
     // Keep full precision for each unedited preset field, even after other inputs change.
     const custom = fields.some(key => el(key).dataset.edited);
-    el('equipment').textContent = custom ? '직접 입력 · 장비와 수련을 포함한 발자취 적용 전 수치'
+    el('equipment').textContent = custom ? '직접 입력 · 장비와 수련을 포함한 영웅의 가호 적용 전 수치'
       : 'S급 +15 · ' + jobs.find(j => j.id === id).set + ' 4세트 · 수련 29점';
     for (const field of fields) {
       if (el(field).dataset.edited) input[field] = el(field).valueAsNumber;
@@ -136,14 +136,14 @@
     const {base,final,share,k,cause,effects} = calculate(id,input,points);
     el('base').textContent = format(base);
     el('final').textContent = format(final);
-    el('gain').textContent = '발자취 +' + format(final-base);
+    el('gain').textContent = '영웅의 가호 +' + format(final-base);
     el('share').textContent = share.toFixed(2) + '%';
     el('k').textContent = (cause ? cause + ' 보정 · ' : '') + format(k,4) + ' (' + format(100*k,1) + '%)';
     ['u','hp','ar','t','g'].forEach((key,i) => {
       el(key).textContent = '+' + format(effects[i], i === 4 ? 4 : 2);
     });
     el('hp').textContent += ' (하트 ' + format(effects[1]/2) + '칸)';
-    el('tip').textContent = '발자취 비중은 증가한 CP를 최종 CP로 나눈 값입니다. 장비 비교 점수와 합산하지 않습니다.';
+    el('tip').textContent = '영웅의 가호 비중은 증가한 CP를 최종 CP로 나눈 값입니다. 장비 비교 점수와 합산하지 않습니다.';
   }
   function loadPreset() {
     for (const [key,value] of Object.entries(preset(+job.value))) {
